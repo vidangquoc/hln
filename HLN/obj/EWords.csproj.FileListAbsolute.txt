@@ -1,0 +1,10 @@
+D:\Projects\EWords\EWords\obj\Debug\ResolveAssemblyReference.cache
+D:\Projects\EWords\EWords\obj\Debug\EWords.Properties.Resources.resources
+D:\Projects\EWords\EWords\obj\Debug\EWords.csproj.GenerateResource.Cache
+D:\Projects\EWords\EWords\bin\Debug\EWords.exe
+D:\Projects\EWords\EWords\bin\Debug\EWords.pdb
+D:\Projects\EWords\EWords\obj\Debug\EWords.exe
+D:\Projects\EWords\EWords\obj\Debug\EWords.pdb
+D:\Projects\EWords\EWords\bin\Debug\System.Data.SQLite.dll
+D:\Projects\EWords\EWords\bin\Debug\System.Data.SQLite.xml
+D:\Projects\EWords\EWords\obj\Debug\EWords.MainForm.resources

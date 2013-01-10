@@ -1,0 +1,84 @@
+﻿using System;
+using System.Windows.Forms;
+using HLN.Classes;
+using HLN.Forms;
+using System.Net.NetworkInformation;
+
+
+namespace HLN
+{
+    public partial class MainForm : Form
+    {
+        NetworkAvailabilityChangedEventHandler networkChangeHandler = null;
+
+        public MainForm()
+        {           
+            Common.theMainForm = this;
+            Common.configuration = Common.configuration.Load();        
+            InitializeComponent();
+            this.Initialize();
+        }       
+
+        private void Initialize()
+        {
+            this.ucWordEdit.Initialize();
+            this.ucReviewWord.Initialize();                
+            this.CheckNetworkAvailability();        
+        }
+
+        private void CheckNetworkAvailability() 
+        {
+            //event handler for network availability changes
+            networkChangeHandler = new NetworkAvailabilityChangedEventHandler(NetworkChange_NetworkAvailabilityChanged);
+            NetworkChange.NetworkAvailabilityChanged += networkChangeHandler;
+            //Check if network connection is available
+            Common.NetworkAvailable = NetworkInterface.GetIsNetworkAvailable();            
+        }
+
+        private void NetworkChange_NetworkAvailabilityChanged(object sender, NetworkAvailabilityEventArgs e)
+        {
+            Common.NetworkAvailable = e.IsAvailable;            
+        }
+
+        protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
+        {
+            this.ucReviewWord.ParentFormClosing();
+            NetworkChange.NetworkAvailabilityChanged -= networkChangeHandler;
+            //save data
+            Common.DataConnector.SaveWordData();
+        }                     
+
+        private void newWord_Enter(object sender, EventArgs e)
+        {
+            this.ucWordEdit.Initialize();
+        }
+
+        private void reviewWord_Enter(object sender, EventArgs e)
+        {
+            this.ucReviewWord.LoadCategories();
+            this.ucReviewWord.RemoveDeletedWords();
+        }
+
+        private void searchWord_Enter(object sender, EventArgs e)
+        {
+            this.ucSearchWord.Initialize();
+        }
+
+        private void categoryList_Enter(object sender, EventArgs e)
+        {            
+            this.ucCategoryList.Initialize();
+        }
+
+        private void MainForm_Resize(object sender, EventArgs e)
+        {
+            if(FormWindowState.Minimized == WindowState)
+            {
+                ucReviewWord.ParentFormMinimized();        
+            }
+            else
+            {
+                ucReviewWord.ParentFormUnMinimized();
+            }
+        }        
+    }
+}

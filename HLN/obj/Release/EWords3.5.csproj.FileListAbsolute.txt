@@ -1,0 +1,3 @@
+D:\Projects\EWords3.5\EWords\bin\Release\EWords.exe.config
+D:\Projects\EWords3.5\EWords\obj\Release\EWords.exe
+D:\Projects\EWords3.5\EWords\obj\Release\EWords.pdb

@@ -1,0 +1,279 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+using HLN.Classes;
+using System.Threading;
+
+namespace HLN.Forms
+{
+    public partial class FormTip : Form
+    {
+        delegate void DisplayWordCallBack(Word word);
+        delegate void PlaySoundCallBack(byte[] soundBytes);
+        private IrrKlang.ISoundEngine SoundEngine;
+        private IrrKlang.ISound CurrentPlayingSound;
+        private Graphics graphics = null;
+        private SolidBrush textBrush = null;
+        private SolidBrush shadowBrush = null;
+        private WordList ListOfWords = null;
+        private int CurrentWordIndex = 0;
+        private Thread PlaySoundThread = null;
+        private Thread PlayWordThread = null;
+        private Thread SetTimeToDrawWordThread = null;
+        private bool PauseSlide = false;
+
+        private int InitWidth = 0;
+        private int InitHeight = 0;
+        private int deltaX = 0;
+        private int deltaY = 0;
+
+        private bool Initialized = false;
+       
+        public FormTip()
+        {
+            InitializeComponent();
+            Initialize();
+        }
+
+        private void Initialize()
+        {                    
+            SoundEngine = new IrrKlang.ISoundEngine();            
+            ListOfWords = new WordList();
+            ListOfWords.GetRandomWords(2000);
+            this.SetConfiguration();
+            //
+            this.InitWidth = this.Width;
+            this.InitHeight = this.Height;
+            //            
+            this.OrganizeComponents();
+            //
+            this.Initialized = true;
+        }
+       
+        public void SetConfiguration()
+        {
+            //position word wall
+            this.SetBounds(Common.configuration.WallPositionX, Common.configuration.WallPositionY, Common.configuration.WallWidth, Common.configuration.WallHeight);
+            //Set configuration           
+            this.panelDisplayWord.BackColor = Color.FromArgb(Common.configuration.WordPlayingBackColor);
+            Color textColor = Color.FromArgb(Common.configuration.WordPlayingForeColor);
+            this.shadowBrush = new SolidBrush(Color.FromArgb(Common.configuration.WordPlayingShadowColor));
+            this.textBrush = new SolidBrush(textColor);
+            this.panelDisplayWord.Font = Utils.ChangeFontSize(this.Font, Common.configuration.WordPlayingFontSize);
+            graphics = this.panelDisplayWord.CreateGraphics();            
+        }
+
+        private void AutoSlide()
+        {
+            if (this.CurrentWordIndex == 0) Thread.Sleep(100);
+            //display words in current word list
+            while (true)
+            {
+                while (PauseSlide) //if slide is paused
+                {
+                    Thread.Sleep(500);
+                }                
+                Word word = this.ListOfWords.Words[this.CurrentWordIndex];
+                DisplayWordCallBack cb = new DisplayWordCallBack(DisplayWord);
+                if (!this.IsDisposed) this.Invoke(cb, word);
+                Thread.Sleep(TimeSpan.FromSeconds(5));
+                this.CurrentWordIndex++;
+                if (this.CurrentWordIndex >= this.ListOfWords.Words.Count)
+                {
+                    this.CurrentWordIndex = 0;
+                }
+            }
+        }
+        private void SetTimeToDrawWord(int milliseconds = 1000)
+        {
+            if (SetTimeToDrawWordThread != null) SetTimeToDrawWordThread.Abort();
+            SetTimeToDrawWordThread = new Thread(SetTimeToDrawWordWorker);
+            SetTimeToDrawWordThread.Start(milliseconds);
+        }
+        private void SetTimeToDrawWordWorker(object millisecond)
+        {
+            Thread.Sleep(Convert.ToInt32(millisecond));
+            Word word = this.ListOfWords.Words[this.CurrentWordIndex];
+            DisplayWordCallBack cb = new DisplayWordCallBack(DisplayWord);
+            if (!this.IsDisposed) this.Invoke(cb, word);
+            SetTimeToDrawWordThread.Abort();            
+        }
+        private void buttonPrevious_Click(object sender, EventArgs e)
+        {
+            if (ListOfWords.Words.Count == 0) return;
+            this.DisplayWord(this.ListOfWords.Words[CurrentWordIndex]);
+        }
+
+        private void DisplayWord(Word word)
+        {                        
+            this.DrawWord(word.EnglishWord);
+            //if (this.PlaySoundThread != null) this.PlaySoundThread.Abort();
+            //this.PlaySoundThread = new Thread(this.PlayWordSound2);
+            //this.PlaySoundThread.Start(word);
+        }      
+        private void OrganizeComponents()
+        {            
+            int innerWidth = this.Width - this.deltaX;
+            int innerHeight = this.Height - this.deltaY;
+            if (this.FormBorderStyle == System.Windows.Forms.FormBorderStyle.None)
+            {
+                innerWidth = this.Width;
+                innerHeight = this.Height;
+            }
+            this.panelDisplayWord.SetBounds(0, 0, innerWidth, innerHeight);
+            this.panelControl.SetBounds((innerWidth - panelControl.Width) / 2, panelDisplayWord.Height - this.panelControl.Height, this.panelControl.Width, this.panelControl.Height);
+            if (this.graphics != null) this.graphics.Dispose();
+            this.graphics = panelDisplayWord.CreateGraphics();
+            this.DisplayWord(this.ListOfWords.Words[CurrentWordIndex]);            
+        }
+
+        private void DrawWord(string word)
+        {
+            Font font = this.panelDisplayWord.Font;
+            //calculate form size
+            SizeF size = graphics.MeasureString(word, font);
+            //clear graphic interface
+            graphics.Clear(Color.FromArgb(Common.configuration.WordPlayingBackColor));
+            if (word != "")
+            {
+                //draw string                        
+                if (size.Width > this.panelDisplayWord.Width)
+                {
+                    int fontSize = Convert.ToInt32(this.panelDisplayWord.Width * font.Size / size.Width);
+                    font = Utils.ChangeFontSize(font, fontSize);
+                    size = graphics.MeasureString(word, font);
+                }
+                int x = Convert.ToInt32((this.panelDisplayWord.Width - size.Width) / 2);
+                int y = Convert.ToInt32((this.panelDisplayWord.Height - size.Height) / 2);
+                Utils.Draw3DText(graphics, shadowBrush, textBrush, font, word, x, y, Common.configuration.WordPlayingType, Common.configuration.WordPlayingEffect, Common.configuration.WordPlayingEffectColor, Common.configuration.WordPlayingBackColor);
+            }
+        }       
+
+        private void PlayWordSound(object inWord)
+        {
+            Word word = (Word)inWord;
+            if (word.Sound1 == "") // try to reload sound data first
+            {
+                word = word.Load(word.Id);
+                word.GetWordSoundBytes();
+            }
+            PlaySoundCallBack cb = new PlaySoundCallBack(PlaySound);
+            //play sound1
+            if (word.ByteSound1.Length != 0)
+            {
+                if (!this.IsDisposed) this.Invoke(cb, word.ByteSound1);
+            }
+            //play sound2
+            if (word.ByteSound2.Length != 0)
+            {
+                if (!this.IsDisposed) this.Invoke(cb, word.ByteSound2);
+            }
+        }
+
+        private void PlaySound(byte[] soundBytes)
+        {
+            SoundEngine.RemoveAllSoundSources();
+            IrrKlang.ISoundSource source = SoundEngine.AddSoundSourceFromMemory(soundBytes, "source");
+            CurrentPlayingSound = SoundEngine.Play2D("source");            
+        }
+
+        private void buttonNext_Click(object sender, EventArgs e)
+        {
+            if (ListOfWords.Words.Count == 0) return;
+            this.CurrentWordIndex++;
+            if (this.CurrentWordIndex >= this.ListOfWords.Words.Count)
+            {                
+                this.CurrentWordIndex = 0;
+            }
+            this.DisplayWord(this.ListOfWords.Words[this.CurrentWordIndex]);
+        }
+        
+        private void FormTip_Activated(object sender, EventArgs e)
+        {            
+            this.PauseSlide = true;
+            this.FormBorderStyle = FormBorderStyle.SizableToolWindow;
+            this.panelControl.Visible = true;
+            if (this.deltaX == 0)
+            {
+                this.deltaX = this.Width - this.InitWidth;
+                this.deltaY = this.Height - this.InitHeight;
+                this.OrganizeComponents();
+                this.SetTimeToDrawWord(100);
+            }            
+        }
+
+        private void FormTip_Deactivate(object sender, EventArgs e)
+        {            
+            this.PauseSlide = false;
+            this.FormBorderStyle = FormBorderStyle.None;
+            this.panelControl.Visible = false;
+            this.DrawWord(this.ListOfWords.Words[this.CurrentWordIndex].EnglishWord);
+        }
+
+        private void FormTip_Resize(object sender, EventArgs e)
+        {
+            if (this.Initialized)
+            {
+                this.OrganizeComponents();                
+            }
+        }
+
+        private void FormTip_Load(object sender, EventArgs e)
+        {            
+            //play words
+            if (PlayWordThread != null) PlayWordThread.Abort();
+            PlayWordThread = new Thread(AutoSlide);
+            PlayWordThread.Start();
+        }
+
+        private void buttonRead_Click(object sender, EventArgs e)
+        {
+            if (ListOfWords.Words.Count == 0) return;
+            Word word = this.ListOfWords.Words[this.CurrentWordIndex];
+            word.GetWordSoundBytes();
+            this.PlayWordSound(word);            
+        }
+
+        private void buttonView_Click(object sender, EventArgs e)
+        {
+            if (ListOfWords.Words.Count == 0) return;
+            Point point = new Point();
+            point.X = Cursor.Position.X - this.Left;
+            point.Y = Cursor.Position.Y - this.Top - 30;
+            Word word = this.ListOfWords.Words[this.CurrentWordIndex];
+            toolTip.Show(word.MotherLangMeaning, this, point);
+        }
+
+        private void buttonView_MouseLeave(object sender, EventArgs e)
+        {
+            toolTip.Hide(this);
+        }
+
+        private void SaveWallConfig(int positionX, int positionY, int width, int height)
+        {
+            Common.configuration.WallPositionX = positionX;
+            Common.configuration.WallPositionY = positionY;
+            Common.configuration.WallWidth = width;
+            Common.configuration.WallHeight = height;
+            Common.configuration.Save();
+        }
+
+        private void FormTip_ResizeEnd(object sender, EventArgs e)
+        {
+            if (this.Initialized)
+            {                
+                this.SaveWallConfig(this.Bounds.X, this.Bounds.Y, this.Bounds.Width, this.Bounds.Height);
+            }
+        }
+
+        private void FormTip_Move(object sender, EventArgs e)
+        {
+            this.SaveWallConfig(this.Bounds.X, this.Bounds.Y, this.Bounds.Width, this.Bounds.Height);
+        }
+    }
+}
