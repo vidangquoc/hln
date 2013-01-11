@@ -11,7 +11,7 @@
     <group_name>review_list_item</group_name>
     <name>review_list_item_right_click</name>
     <instruction_message>Nhấp chuột phải để hiển thị menu lệnh</instruction_message>
-    <implement_times>0</implement_times>
+    <implement_times>1</implement_times>
     <max_implement_times>2</max_implement_times>
   </instruction>
   <instruction>
@@ -36,13 +36,6 @@
     <max_implement_times>2</max_implement_times>
   </instruction>
   <instruction>
-    <group_name>review_next_word</group_name>
-    <name>review_next_word</name>
-    <instruction_message>Hiển thị từ tiếp theo</instruction_message>
-    <implement_times>0</implement_times>
-    <max_implement_times>2</max_implement_times>
-  </instruction>
-  <instruction>
     <group_name>review_read_word</group_name>
     <name>review_read_word</name>
     <instruction_message>Đọc phát âm của từ</instruction_message>
@@ -53,6 +46,13 @@
     <group_name>review_view_meaning</group_name>
     <name>review_view_meaning</name>
     <instruction_message>Xem nghĩa của từ</instruction_message>
+    <implement_times>0</implement_times>
+    <max_implement_times>2</max_implement_times>
+  </instruction>
+  <instruction>
+    <group_name>review_view_word</group_name>
+    <name>review_view_word</name>
+    <instruction_message>Xem từ</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>2</max_implement_times>
   </instruction>

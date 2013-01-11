@@ -64,6 +64,13 @@
     <max_implement_times>2</max_implement_times>
   </instruction>
   <instruction>
+    <group_name>review_view_word</group_name>
+    <name>review_view_word</name>
+    <instruction_message>Xem từ</instruction_message>
+    <implement_times>0</implement_times>
+    <max_implement_times>2</max_implement_times>
+  </instruction>
+  <instruction>
     <group_name>review_open_large_screen</group_name>
     <name>review_open_large_screen</name>
     <instruction_message>Nhấp đúp chuột để chuyển sang chế độ màn hình lớn</instruction_message>

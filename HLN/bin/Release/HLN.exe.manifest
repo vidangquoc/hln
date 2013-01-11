@@ -59,7 +59,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>w/Gnl+sMGWJyHbCc+o+J9wQ/9yE=</dsig:DigestValue>
+        <dsig:DigestValue>YOQbtKuhiEfCa1Ceep0xZ82tQc8=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -114,13 +114,13 @@
       <dsig:DigestValue>4GgjvgSZW94YrSGAaNcfGyUDmck=</dsig:DigestValue>
     </hash>
   </file>
-  <file name="XML\instructions.xml" size="3782" writeableType="applicationData">
+  <file name="XML\instructions.xml" size="4048" writeableType="applicationData">
     <hash>
       <dsig:Transforms>
         <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-      <dsig:DigestValue>PPvI7uV3D6yJx9gDUx2DwIAAU+c=</dsig:DigestValue>
+      <dsig:DigestValue>GDcW05mA6xbo0J7oGSwcpwUQ+fs=</dsig:DigestValue>
     </hash>
   </file>
 </asmv1:assembly>

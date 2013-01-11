@@ -621,21 +621,11 @@ namespace HLN.Forms
             int id = Convert.ToInt32(cell.Value);
             Word word = new Word();
             word = word.Load(id);            
-            //toolTip.Show(word.MotherLangMeaning, Common.theMainForm, point);
-            toolTip.Show(this.revealWord(word), Common.theMainForm, point);
-            //this.DrawWord(word.EnglishWord);
+            toolTip.Show(this.revealWord(word), Common.theMainForm, point);            
             this.DrawWord(this.displayOfWordOnScreen(word));
             this.IndexTracker.RecordNotMemorizedWord(e.RowIndex);
             Instruction.IncreaseImplementTimes("review_list_item_click");
-        }       
-
-        /*private void dataGridWordList_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
-        {
-            DataGridViewCell cell = dataGridWordList.Rows[e.RowIndex].Cells["Id"];
-            int wordId = Convert.ToInt32(cell.Value);
-            EditedWordRealIndex = e.RowIndex;
-            this.OpenEditForm(wordId);
-        }*/
+        }               
 
         private void OpenEditForm(int wordId)
         {
@@ -668,7 +658,7 @@ namespace HLN.Forms
 
         private void panelDisplayWord_DoubleClick(object sender, EventArgs e)
         {           
-            if (this.ListOfWords.Words.Count > 0)
+            if (this.IsListPresent())
             {
                 this.MaxForm.Show();
                 this.IsMaximized = true;
@@ -736,6 +726,7 @@ namespace HLN.Forms
                 this.PlaySoundThread = new Thread(this.PlayWordSound2);
                 this.PlaySoundThread.Start(word);
             }
+            this.IndexTracker.RecordNotMemorizedWord(dataGridWordList.SelectedCells[0].RowIndex);
             Instruction.IncreaseImplementTimes("review_read_word");
         }
 
@@ -755,7 +746,7 @@ namespace HLN.Forms
                 pictureBoxWordImage.Visible = true;
                 richTextBoxWordExampleFull.Visible = false;
                 this.ExampleShown = true;
-                //                               
+                //
                 richTextBoxWordExamplePartial.Text = word.Example;
                 richTextBoxWordExamplePartial.BackColor = Color.FromArgb(Common.configuration.WordPlayingBackColor);
                 richTextBoxWordExamplePartial.ForeColor = Color.FromArgb(Common.configuration.WordPlayingForeColor);
@@ -779,7 +770,8 @@ namespace HLN.Forms
             }
             //update no memorized word
             this.IndexTracker.RecordNotMemorizedWord(dataGridWordList.SelectedCells[0].RowIndex);
-            Instruction.IncreaseImplementTimes("review_view_meaning");
+            string instruction = this.currentReviewMode == ReviewMode.EnToVi ? "review_view_meaning" : "review_view_word";
+            Instruction.IncreaseImplementTimes(instruction);
         }
 
         private Word GetSelectedWord()
@@ -864,8 +856,10 @@ namespace HLN.Forms
             //
             if (e.ClickedItem.Name == "Delete")
             {
-                // delete word
-                word.Delete();
+                // delete word and remove it from word list 
+                MessageBox.Show(ListOfWords.Words.Count.ToString());
+                ListOfWords.Delete(word);
+                MessageBox.Show(ListOfWords.Words.Count.ToString());
                 // remove word from word list
                 this.RemoveWordFromList(selectedCell.RowIndex);                
             }
@@ -880,6 +874,7 @@ namespace HLN.Forms
                 if (this.PlaySoundThread != null) this.PlaySoundThread.Abort();
                 this.PlaySoundThread = new Thread(this.PlayWordSound2);
                 this.PlaySoundThread.Start(word);
+                this.IndexTracker.RecordNotMemorizedWord(selectedCell.RowIndex);
             }
         }
 
@@ -898,8 +893,7 @@ namespace HLN.Forms
                     DataGridViewCell nextSelectedCell = dataGridWordList.Rows[NextSelectedIndex].Cells["Content"];
                     nextSelectedCell.Selected = true;
                     dataGridWordList.Rows[RowIndex].Visible = false;
-                    Word nextSelectedWord = this.ListOfWords.Words[nextSelectedCell.RowIndex];
-                    //this.DrawWord(nextSelectedWord.EnglishWord);
+                    Word nextSelectedWord = this.ListOfWords.Words[nextSelectedCell.RowIndex];                    
                     this.DrawWord(this.displayOfWordOnScreen(nextSelectedWord));
                 }
             }
@@ -940,27 +934,40 @@ namespace HLN.Forms
 
         private void buttonPrevious_MouseEnter(object sender, EventArgs e)
         {
-            Instruction.ShowInstructions("review_previous_word", toolTip, Common.theMainForm);
+            if (this.IsListPresent())
+            {
+                Instruction.ShowInstructions("review_previous_word", toolTip, Common.theMainForm);
+            }
         }
 
         private void buttonNext_MouseEnter(object sender, EventArgs e)
         {
-            Instruction.ShowInstructions("review_next_word", toolTip, Common.theMainForm);
+            if (this.IsListPresent())
+            {
+                Instruction.ShowInstructions("review_next_word", toolTip, Common.theMainForm);
+            }
         }
 
         private void buttonRead_MouseEnter(object sender, EventArgs e)
         {
-            Instruction.ShowInstructions("review_read_word", toolTip, Common.theMainForm);
+            if (this.IsListPresent())
+            {
+                Instruction.ShowInstructions("review_read_word", toolTip, Common.theMainForm);
+            }
         }
 
         private void buttonView_MouseEnter(object sender, EventArgs e)
-        {
-            Instruction.ShowInstructions("review_view_meaning", toolTip, Common.theMainForm);
+        {            
+            if (this.IsListPresent())
+            {
+                string instruction = currentReviewMode == ReviewMode.EnToVi ? "review_view_meaning" : "review_view_word";
+                Instruction.ShowInstructions(instruction, toolTip, Common.theMainForm);
+            }
         }        
         
         private void panelDisplayWord_MouseEnter(object sender, EventArgs e)
         {
-            if (this.ListOfWords.Words.Count > 0)
+            if (this.IsListPresent())
             {
                 Instruction.ShowInstructions("review_open_large_screen", toolTip, Common.theMainForm);
             }
@@ -1036,6 +1043,10 @@ namespace HLN.Forms
             }
         }
 
+        private bool IsListPresent()
+        {
+            return this.ListOfWords.Words.Count > 0;
+        }
           
 
     }

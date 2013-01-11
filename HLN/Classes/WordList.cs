@@ -41,9 +41,12 @@ namespace HLN.Classes
             foreach (Word word in this.Words) 
             {
                 Word freshWord = word.Load(word.Id);
-                int NotRecallTimes = NotRecalledTimes.ContainsKey(freshWord.Id) ? NotRecalledTimes[freshWord.Id] : 0;
-                freshWord.UpdateLearntTimes(NotRecallTimes);
-                if( freshWord != null ) freshWord.Save();
+                if (freshWord != null)
+                {
+                    int NotRecallTimes = NotRecalledTimes.ContainsKey(freshWord.Id) ? NotRecalledTimes[freshWord.Id] : 0;
+                    freshWord.UpdateLearntTimes(NotRecallTimes);
+                    freshWord.Save();
+                }
             }
             Common.DataConnector.SaveWordData();
         }
@@ -74,6 +77,18 @@ namespace HLN.Classes
                     }
                 }
             }
+        }
+
+        public void Delete(Word word)
+        {
+            foreach (Word item in this.Words) {
+                if (item.Id == word.Id)
+                {
+                    this.Words.Remove(item);
+                    break;
+                }
+            }             
+            word.Delete();
         }
 
         /*public void ReloadWord(int wordId) 

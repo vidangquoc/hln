@@ -98,7 +98,7 @@
             this.Delete});
             this.contextMenuStrip.Name = "contextMenuStrip";
             this.contextMenuStrip.ShowImageMargin = false;
-            this.contextMenuStrip.Size = new System.Drawing.Size(88, 70);
+            this.contextMenuStrip.Size = new System.Drawing.Size(128, 92);
             this.contextMenuStrip.Closing += new System.Windows.Forms.ToolStripDropDownClosingEventHandler(this.contextMenuStrip_Closing);
             this.contextMenuStrip.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip_Opening);
             this.contextMenuStrip.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.contextMenuStrip_ItemClicked);
@@ -106,19 +106,19 @@
             // Edit
             // 
             this.Edit.Name = "Edit";
-            this.Edit.Size = new System.Drawing.Size(87, 22);
+            this.Edit.Size = new System.Drawing.Size(127, 22);
             this.Edit.Text = "Chỉnh";
             // 
             // Read
             // 
             this.Read.Name = "Read";
-            this.Read.Size = new System.Drawing.Size(87, 22);
+            this.Read.Size = new System.Drawing.Size(127, 22);
             this.Read.Text = "Đọc";
             // 
             // Delete
             // 
             this.Delete.Name = "Delete";
-            this.Delete.Size = new System.Drawing.Size(87, 22);
+            this.Delete.Size = new System.Drawing.Size(127, 22);
             this.Delete.Text = "Xóa";
             // 
             // panelControl
@@ -334,7 +334,7 @@
             this.comboBoxReviewMode.Name = "comboBoxReviewMode";
             this.comboBoxReviewMode.Size = new System.Drawing.Size(86, 21);
             this.comboBoxReviewMode.TabIndex = 23;
-            this.comboBoxReviewMode.SelectedIndexChanged += new System.EventHandler(this.comboBoxReviewMode_SelectedIndexChanged);           
+            this.comboBoxReviewMode.SelectedIndexChanged += new System.EventHandler(this.comboBoxReviewMode_SelectedIndexChanged);
             // 
             // UCReviewWord
             // 

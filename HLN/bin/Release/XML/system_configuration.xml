@@ -5,8 +5,8 @@
   <word_sound_url>http://hoclanho.com/windowclient/getsound?word={{{word}}}&amp;act=GetWordSound</word_sound_url>
   <word_sound_url1>http://hoclanho.com/windowclient/getsound?word={{{word}}}_1&amp;act=GetWordSound</word_sound_url1>
   <word_sound_url2>http://hoclanho.com/windowclient/getsound?word={{{word}}}_2&amp;act=GetWordSound</word_sound_url2>
-  <expression_sound_url>http://hoclanho.com/windowclient/getsound?word={{{word}}}&amp;act=GetExpressionSound</expression_sound_url>
-  <sound_source_change_number>1</sound_source_change_number>
+  <expression_sound_url>http://translate.google.com/translate_tts?ie=UTF-8&amp;q={{{word}}}&amp;tl=en&amp;prev=input</expression_sound_url>
+  <sound_source_change_number>2</sound_source_change_number>
   <ad_shown>true</ad_shown>
   <ad_image_src>Images\bar.png</ad_image_src>
   <ad_link>http://google.com</ad_link>
