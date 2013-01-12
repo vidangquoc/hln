@@ -1,0 +1,27 @@
+A. Font end
+
+* Tuong tac voi client
+* Trang chu
+* Goi thieu
+* Download
+* Dang ki ( ok )
+* Dang nhap
+* Moi ban
+* Huong dan su dung
+* Gui email xac nhan ( real - email)
+
+
+B. Backend
+
+* Tuong tac giua chuong trinh va server
+    + lay file am thanh ( dua du lieu cho client: ok, lay du lieu: kiem tra lai )
+    + thay doi cau hinh (ok)
+
+
+C. Mo rong
+
++ special links
+http:/{server_domain}/windowclient/login
+http://{server_domain}/windowclient/commands
+http://{server_domain}/register
+

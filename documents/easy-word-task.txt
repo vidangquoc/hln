@@ -1,0 +1,86 @@
++ xoa danh muc (?)
++ them tu loai: dong tu, danh tu ...(?)
++ tao nguoi dung
+. form dang ki (ok)
+
+
++ o che do ( en -> vi ), khi doc thu -> tu do duoc doi xu nhu chua thuoc ???
++ chuyen che do review -> giu nguen du lieu hoc
++ xoa mot tu, chuyen che do review -> loi
++ o che do on tap, dang doc list tu dong -> doc 1 tu -> khong doc tu do ma doc tu ke tiep
++ khi nhap tu, khi nguoi dung nhap vao nut luu, disable it
++ hoi nguoi dung truoc khi xoa tu
++ khi xem vi du, khong cho textarea o che do co the dieu chinh, khi chinh tu xong -> cap nhat vi du dang duoc hien thi
++ xoa, hop nhat thu muc ( -> di chuyen file hinh )
++ xoa tu -> file hinh
++ chuyen media file ve dung thu muc khi chuyen thu muc cho tu -> file hinh
++ quan ly du lieu
++ tu dong backup du lieu
++ huong dan su dung
++ Cho chon hinh minh hoa, khi nguoi dung xem nghia cua tu, hien thi luon hinh anh neu co ( dang lam ), xuat, nhap du lieu -> hinh anh
++ nhap chuot phai o tab review, tab search word, tab danh muc -> chuyen selection den tu duoc nhap
++ danh muc tu, khong cho select san danh muc dau tien
++ them chuc nang lien ket cho tu ( link den trang html )
++ chinh lai ngay hoc tiep theo doi voi tu duoc hoc truoc ( ? )
++ hien thi cau chuc mung mot cach ngau nhien
++ them che do chi nghe, hien thi tieng anh, tieng Viet o chuc nang on tu
++ doi du lieu qua sqllight
++ on tu -> merge danh muc -> on tu --> list bien mat
++ doc lan luot cac tu da duoc hoc
++ hien thi 1 tu len man hinh theo 1 khoang thoi gian nhat dinh ( dang lam )
++ o phan on tu ( on het moi load tu moi, neu khi load sot tu can on < 10, load not nhung tu con lai. Khi on het tu -> on tiep hoac hoc tu moi )
++ luu du lieu tren server ( BIG )
+
+
++ o phan on tu ( cho thay doi giua 2 che do , viet -> anh hoac anh -> viet ) (ok)
++ o che do on tap, xoa tu -> da thuoc -> loi (ok)
++ o che do on tap, sau khi xoa 1 tu giong voi 1 tu khac -> khong doc duoc phat am khi nhan vao nut 'doc' ( ok )
+
+
++ tap lenh tu server
+.. doi url lay tu ( tu 1, tu 2, thanh ngu )  ( ok )
+.. thay hinh quang cao ( hinh, link )    ( ok )
+
+
+Note:
+1: mo code luu lai loi cua chuong trinh khi releases
+2: mo code kiem tra co internet moi lay file am thanh
+3: chinh lai code kiem tra dang nhap
+
+
+
+
+
++ Tieu chi quyet dinh tu can phai hoc:
+- Dinh nghia
+.. so lan hoc hieu qua la so lan hoc duoc cho la hieu qua, mot lan hoc hieu qua la lan hoc cach it nhat
+1 ngay so voi thoi gian hoc cuoi cung.
+.. tu chua hoc: tu chua duoc hoc lan nao
+.. tu nen on: tu co ngay on tap nho hon ngay hien tai
+.. tu chua can on: tu co so lan hoc hieu qua lon hon 1 va co ngay on tap lon hon ngay hien tai
+- Tieu chi
+.. tu can phai on: tu chua hoc hoac tu can phai on co so lan hoc hieu qua 1-10
+
+
+
++ Thu tu uu tien:
+
+.. uu tien 1: tu can phai on
+.. uu tien 2: tu chua hoc
+.. uu tien 3: tu chua can on
+.. uu tien 4: tu da hoc trong ngay
+
+
++ Tap lenh tu server
+
+.. doi url lay tu ( tu 1, tu 2, thanh ngu )
+.. thay hinh quang cao ( hinh, link )
+
+
+
+
+
+
+
+
+
