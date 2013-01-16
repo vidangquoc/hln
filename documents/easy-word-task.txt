@@ -4,9 +4,11 @@
 . form dang ki (ok)
 
 
-+ o che do ( en -> vi ), khi doc thu -> tu do duoc doi xu nhu chua thuoc ???
++ o che do ( vi -> en ), doc, xem tu -> hien thi tu tieng anh tren screen
++ o che do ( en -> vi ), xoa 1 vai tu -> chuyen che do -> xuat hien tu moi trong list
 + chuyen che do review -> giu nguen du lieu hoc
 + xoa mot tu, chuyen che do review -> loi
++ xoa 1 tu, doc tiep -> IndexOutOfRangeException
 + o che do on tap, dang doc list tu dong -> doc 1 tu -> khong doc tu do ma doc tu ke tiep
 + khi nhap tu, khi nguoi dung nhap vao nut luu, disable it
 + hoi nguoi dung truoc khi xoa tu

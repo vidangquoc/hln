@@ -726,7 +726,10 @@ namespace HLN.Forms
                 this.PlaySoundThread = new Thread(this.PlayWordSound2);
                 this.PlaySoundThread.Start(word);
             }
-            this.IndexTracker.RecordNotMemorizedWord(dataGridWordList.SelectedCells[0].RowIndex);
+            if (this.currentReviewMode == ReviewMode.ViToEn)
+            {
+                this.IndexTracker.RecordNotMemorizedWord(dataGridWordList.SelectedCells[0].RowIndex);
+            }
             Instruction.IncreaseImplementTimes("review_read_word");
         }
 
@@ -856,10 +859,8 @@ namespace HLN.Forms
             //
             if (e.ClickedItem.Name == "Delete")
             {
-                // delete word and remove it from word list 
-                MessageBox.Show(ListOfWords.Words.Count.ToString());
-                ListOfWords.Delete(word);
-                MessageBox.Show(ListOfWords.Words.Count.ToString());
+                // delete word and remove it from word list                 
+                ListOfWords.Delete(word);                
                 // remove word from word list
                 this.RemoveWordFromList(selectedCell.RowIndex);                
             }

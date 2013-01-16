@@ -4,7 +4,7 @@
     <group_name>review_list_item</group_name>
     <name>review_list_item_click</name>
     <instruction_message>Nhấp chuột để xem nghĩa của từ</instruction_message>
-    <implement_times>0</implement_times>
+    <implement_times>1</implement_times>
     <max_implement_times>2</max_implement_times>
   </instruction>
   <instruction>
@@ -29,9 +29,23 @@
     <max_implement_times>1</max_implement_times>
   </instruction>
   <instruction>
+    <group_name>review_start_review</group_name>
+    <name>review_start_review</name>
+    <instruction_message>Bắt đầu học, ôn</instruction_message>
+    <implement_times>1</implement_times>
+    <max_implement_times>2</max_implement_times>
+  </instruction>
+  <instruction>
     <group_name>review_previous_word</group_name>
     <name>review_previous_word</name>
     <instruction_message>Hiển thị từ trước</instruction_message>
+    <implement_times>0</implement_times>
+    <max_implement_times>2</max_implement_times>
+  </instruction>
+  <instruction>
+    <group_name>review_next_word</group_name>
+    <name>review_next_word</name>
+    <instruction_message>Hiển thị từ tiếp theo</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>2</max_implement_times>
   </instruction>
