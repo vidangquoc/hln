@@ -40,8 +40,9 @@ namespace HLN.Forms
         private SolidBrush shadowBrush = null;
         private bool MenuStripOpened = false;
         private WordIndexTracker IndexTracker = null;
-        private bool ExampleShown = false;       
-        private int currentReviewMode = ReviewMode.ViToEn;
+        private bool ExampleShown = false; // flag, specify whether Word Example is shown on screen
+        private bool EnglishWordShown = false;// flag, specify whether EnglishWord is shown on screen
+        private int CurrentReviewMode = ReviewMode.ViToEn;
 
         public UCReviewWord()
         {
@@ -67,7 +68,7 @@ namespace HLN.Forms
             foreach (ReviewMode mode in ReviewMode.modes())
             {
                 comboBoxReviewMode.Items.Add(mode);
-                if (mode.value == this.currentReviewMode)
+                if (mode.value == this.CurrentReviewMode)
                 {
                     comboBoxReviewMode.SelectedItem = mode;
                 }
@@ -131,9 +132,9 @@ namespace HLN.Forms
             this.IsMinimized = false;
         }
 
-        public void RemoveDeletedWords()
-        {
-            List<int> deletedWords = Common.GetDeletedWords("review");
+        public void ExcludeDeletedWords()
+        {            
+            List<int> deletedWords = Common.GetDeletedWords();
             foreach (int deletedWordId in deletedWords)
             {
                 foreach (DataGridViewRow row in dataGridWordList.Rows)
@@ -142,8 +143,7 @@ namespace HLN.Forms
                     int wordId = Convert.ToInt32(cell.Value);
                     if (wordId == deletedWordId)
                     {
-                        this.RemoveWordFromList(row.Index);
-                        Common.RemoveDeletedWord(deletedWordId);
+                        this.HideWord(row.Index);         
                     }
                 }
             }
@@ -162,8 +162,7 @@ namespace HLN.Forms
                 //load word list
                 ListOfWords = new WordList();
                 Category selectedCategory = (Category)comboBoxCategory.SelectedItem;
-                //Get list of words excluding words that have been learnt in current day
-                //ListOfWords.GetWords(selectedCategory.Id, "", true, true, Common.configuration.WordPlayingMaxNumberOfWords);
+                //Get list of words excluding words that have been learnt in current day                
                 ListOfWords.GetWords(selectedCategory.Id, "", true, false, Common.configuration.WordPlayingMaxNumberOfWords);
                 this.CurrentCategoryId = selectedCategory.Id;
                 //Shuffle words
@@ -195,22 +194,27 @@ namespace HLN.Forms
             }
         }
 
-        private void DisplayListOfWords( bool drawCongrats = false)
+        private void DisplayListOfWords(bool drawCongrats = false, bool changeReviewMode = false)
         {
             this.SlideStarted = false;
             this.StopPlayingSound = true;
             this.buttonPlayPause.Text = "Đọc";            
-            //this.CurrentWordIndex = 0;            
             this.EnableReviewButtons();
-            this.IndexTracker = new WordIndexTracker(this.ListOfWords);
+            if (changeReviewMode) 
+            {
+                this.SlideStarted = true;
+            }
+            else
+            {
+                this.IndexTracker = new WordIndexTracker(this.ListOfWords);
+            }
             this.DrawWord("");// clear word display
             //load sound date into memory
             this.ListOfWords.GetWordSoundBytes();
             //initialize word datagrid
             dataGridWordList.Columns.Clear();            
             dataGridWordList.AutoGenerateColumns = false;
-            DataGridViewTextBoxColumn column = new DataGridViewTextBoxColumn();
-            //column.DataPropertyName = "EnglishWord";
+            DataGridViewTextBoxColumn column = new DataGridViewTextBoxColumn();            
             column.DataPropertyName = this.displayOfWordOnList();
             column.Name = "Content";
             dataGridWordList.Columns.Add(column);
@@ -232,12 +236,21 @@ namespace HLN.Forms
             else
             {
                 buttonAlreadyLearnt.Enabled = true;
-                buttonPlayPause.Enabled = (currentReviewMode == ReviewMode.EnToVi);
+                buttonPlayPause.Enabled = (CurrentReviewMode == ReviewMode.EnToVi);
                 buttonSoundExport.Enabled = true;
-                //Display first word
-                Word word = ListOfWords.Words[0];
-                //this.DrawWord(word.EnglishWord);
-                this.DrawWord(this.displayOfWordOnScreen(word));
+                if (changeReviewMode)
+                {
+                    //display current word
+                    Word word = ListOfWords.Words[this.IndexTracker.Current()];
+                    this.DrawWord(this.displayOfWordOnScreen(word));
+                }
+                else 
+                {
+                    //Display first word
+                    Word word = ListOfWords.Words[0];
+                    this.DrawWord(this.displayOfWordOnScreen(word));
+                }
+                
             }       
             //play words
             if (playWordThread != null) playWordThread.Abort();
@@ -262,9 +275,7 @@ namespace HLN.Forms
         }
 
         private void AutoSlide()
-        {
-            //reset 
-            //CurrentWordIndex = 0;            
+        {            
             if (CurrentPlayingSound != null)
             {
                 CurrentPlayingSound.Stop();
@@ -288,7 +299,7 @@ namespace HLN.Forms
                 }
                 Word word = this.ListOfWords.Words[WordIndex];
 
-                DisplayWordCallBack cb = new DisplayWordCallBack(DisplayWord);
+                DisplayWordCallBack cb = new DisplayWordCallBack(SlideDisplayWord);
                 if(!this.IsDisposed) this.Invoke(cb, word);
                 // repaint background color of rows
                 this.RedrawRowBackColor(this.IndexTracker.GetNotMemoriedWords());
@@ -316,9 +327,9 @@ namespace HLN.Forms
             }
         }        
 
-        private void DisplayWord(Word word)
+        private void SlideDisplayWord(Word word)
         {
-            this.SlideStarted = true;
+            this.SlideStarted = true;            
             for (int i = 0; i < dataGridWordList.Rows.Count; i++)
             {
                 DataGridViewCell IdCell = (DataGridViewCell)dataGridWordList.Rows[i].Cells["Id"];
@@ -374,6 +385,8 @@ namespace HLN.Forms
         private void DisplayWord2(Word word)
         {
             this.SlideStarted = true;
+            this.EnglishWordShown = false;
+            this.ExampleShown = false;
             for (int i = 0; i < dataGridWordList.Rows.Count; i++)
             {
                 DataGridViewCell IdCell = (DataGridViewCell)dataGridWordList.Rows[i].Cells["Id"];
@@ -383,9 +396,9 @@ namespace HLN.Forms
                     ContentCell.Selected = true;
                 }
             }
-            //this.DrawWord(word.EnglishWord);            
+            
             this.DrawWord(this.displayOfWordOnScreen(word));
-            if (currentReviewMode == ReviewMode.EnToVi)// read out word if review mode is English to Vietnamease
+            if (CurrentReviewMode == ReviewMode.EnToVi)// read out word if review mode is English to Vietnamease
             {
                 if (this.PlaySoundThread != null) this.PlaySoundThread.Abort();
                 this.PlaySoundThread = new Thread(this.PlayWordSound2);
@@ -506,7 +519,9 @@ namespace HLN.Forms
         private void ReloadWord() 
         {
             Word oldWord = this.ListOfWords.Words[this.EditedWordRealIndex];
+            //Word newWord = oldWord.Load(oldWord.Id);
             this.ListOfWords.Words[this.EditedWordRealIndex] = oldWord.Load(oldWord.Id);
+            //this.ListOfWords.Words[this.EditedWordRealIndex] = newWord;
             if (oldWord.EnglishWord != this.ListOfWords.Words[this.EditedWordRealIndex].EnglishWord)
             {
                 //update datagrid
@@ -521,6 +536,15 @@ namespace HLN.Forms
                 }
                 //erase sound data
                 this.ListOfWords.Words[this.EditedWordRealIndex].EraseSoundData();
+            }
+            //update example
+            if (this.ExampleShown)
+            {
+                this.ShowWordExample(this.ListOfWords.Words[this.EditedWordRealIndex]);
+            }
+            else
+            {
+                this.DrawWord(this.displayOfWordOnScreen(this.ListOfWords.Words[this.EditedWordRealIndex]));
             }
             // reload sound data
             this.ListOfWords.Words[this.EditedWordRealIndex].GetWordSoundBytes();            
@@ -715,7 +739,7 @@ namespace HLN.Forms
             Word word = new Word();
             word = word.Load(wordId);
             word.GetWordSoundBytes();
-            if (this.ExampleShown)
+            if (this.ExampleShown) // if example is being shown, hide it and display word
             {
                 this.DisplayWord2(word);
                 this.ExampleShown = false;
@@ -726,9 +750,14 @@ namespace HLN.Forms
                 this.PlaySoundThread = new Thread(this.PlayWordSound2);
                 this.PlaySoundThread.Start(word);
             }
-            if (this.currentReviewMode == ReviewMode.ViToEn)
+            if (this.CurrentReviewMode == ReviewMode.ViToEn)
             {
                 this.IndexTracker.RecordNotMemorizedWord(dataGridWordList.SelectedCells[0].RowIndex);
+                if (!this.EnglishWordShown)
+                {
+                    this.DrawWord(word.EnglishWord);
+                    this.EnglishWordShown = true;
+                }
             }
             Instruction.IncreaseImplementTimes("review_read_word");
         }
@@ -742,7 +771,7 @@ namespace HLN.Forms
             Word word = this.GetSelectedWord();            
             toolTip.Show( this.revealWord(word), Common.theMainForm, point);
             //show example/image
-            if ( (word.Example != "" && word.Image != "") || word.Image != "")
+            /*if ( (word.Example != "" && word.Image != "") || word.Image != "")
             {
                 panelWordExample.Visible = true;
                 richTextBoxWordExamplePartial.Visible = true;
@@ -770,11 +799,55 @@ namespace HLN.Forms
             else
             {
                 panelWordExample.Visible = false;
-            }
+                if (this.CurrentReviewMode == ReviewMode.ViToEn && !this.EnglishWordShown) 
+                {
+                    this.DrawWord(word.EnglishWord);
+                    this.EnglishWordShown = true;
+                }
+            }*/
+            this.ShowWordExample(word);
             //update no memorized word
             this.IndexTracker.RecordNotMemorizedWord(dataGridWordList.SelectedCells[0].RowIndex);
-            string instruction = this.currentReviewMode == ReviewMode.EnToVi ? "review_view_meaning" : "review_view_word";
+            string instruction = this.CurrentReviewMode == ReviewMode.EnToVi ? "review_view_meaning" : "review_view_word";
             Instruction.IncreaseImplementTimes(instruction);
+        }
+
+        private void ShowWordExample(Word word) 
+        {
+            if ((word.Example != "" && word.Image != "") || word.Image != "")
+            {
+                panelWordExample.Visible = true;
+                richTextBoxWordExamplePartial.Visible = true;
+                pictureBoxWordImage.Visible = true;
+                richTextBoxWordExampleFull.Visible = false;
+                this.ExampleShown = true;
+                //
+                richTextBoxWordExamplePartial.Text = word.Example;
+                richTextBoxWordExamplePartial.BackColor = Color.FromArgb(Common.configuration.WordPlayingBackColor);
+                richTextBoxWordExamplePartial.ForeColor = Color.FromArgb(Common.configuration.WordPlayingForeColor);
+                pictureBoxWordImage.Image = Image.FromFile(Path.Combine(Common.LiveDataPath, word.Image));
+            }
+            else if (word.Example != "")
+            {
+                panelWordExample.Visible = true;
+                richTextBoxWordExamplePartial.Visible = false;
+                pictureBoxWordImage.Visible = false;
+                richTextBoxWordExampleFull.Visible = true;
+                this.ExampleShown = true;
+                //                                
+                richTextBoxWordExampleFull.Text = word.Example;
+                richTextBoxWordExampleFull.BackColor = Color.FromArgb(Common.configuration.WordPlayingBackColor);
+                richTextBoxWordExampleFull.ForeColor = Color.FromArgb(Common.configuration.WordPlayingForeColor);
+            }
+            else
+            {
+                panelWordExample.Visible = false;
+                if (this.CurrentReviewMode == ReviewMode.ViToEn && !this.EnglishWordShown)
+                {
+                    this.DrawWord(word.EnglishWord);
+                    this.EnglishWordShown = true;
+                }
+            }
         }
 
         private Word GetSelectedWord()
@@ -858,11 +931,11 @@ namespace HLN.Forms
             Word word = this.GetSelectedWord();
             //
             if (e.ClickedItem.Name == "Delete")
-            {
-                // delete word and remove it from word list                 
-                ListOfWords.Delete(word);                
-                // remove word from word list
-                this.RemoveWordFromList(selectedCell.RowIndex);                
+            {                
+                word.Delete();
+                // remove word from current list
+                this.HideWord(selectedCell.RowIndex);                
+                Common.RecordDeletedWord(word.Id, "review");
             }
             else if (e.ClickedItem.Name == "Edit")
             {
@@ -879,7 +952,7 @@ namespace HLN.Forms
             }
         }
 
-        private void RemoveWordFromList(int RowIndex)
+        private void HideWord(int RowIndex)
         {
             int NextSelectedIndex = this.IndexTracker.Exclude(RowIndex);
             if (this.IndexTracker.IsAllIndexesExcluded())
@@ -961,7 +1034,7 @@ namespace HLN.Forms
         {            
             if (this.IsListPresent())
             {
-                string instruction = currentReviewMode == ReviewMode.EnToVi ? "review_view_meaning" : "review_view_word";
+                string instruction = CurrentReviewMode == ReviewMode.EnToVi ? "review_view_meaning" : "review_view_word";
                 Instruction.ShowInstructions(instruction, toolTip, Common.theMainForm);
             }
         }        
@@ -977,7 +1050,7 @@ namespace HLN.Forms
         private void contextMenuStrip_Closing(object sender, ToolStripDropDownClosingEventArgs e)
         {
             this.MenuStripOpened = false;
-            this.MouseOverWordList = false;
+            //this.MouseOverWordList = false;
         }
 
         private void contextMenuStripSelectReviewMode_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
@@ -1005,12 +1078,13 @@ namespace HLN.Forms
 
         private void comboBoxReviewMode_SelectedIndexChanged(object sender, EventArgs e)
         {
-            this.currentReviewMode = ((ReviewMode)comboBoxReviewMode.SelectedItem).value;
-            this.DisplayListOfWords();            
+            this.CurrentReviewMode = ((ReviewMode)comboBoxReviewMode.SelectedItem).value;
+            this.DisplayListOfWords(false,true);
+            this.ExcludeDeletedWords();
         }           
         
         private string displayOfWordOnList(){
-            if (this.currentReviewMode == ReviewMode.EnToVi)
+            if (this.CurrentReviewMode == ReviewMode.EnToVi)
             {
                 return "EnglishWord";
             }
@@ -1022,7 +1096,7 @@ namespace HLN.Forms
 
         private string displayOfWordOnScreen(Word word)
         {
-            if (this.currentReviewMode == ReviewMode.EnToVi)
+            if (this.CurrentReviewMode == ReviewMode.EnToVi)
             {
                 return word.EnglishWord;
             }
@@ -1034,7 +1108,7 @@ namespace HLN.Forms
 
         private string revealWord(Word word)
         {
-            if (this.currentReviewMode == ReviewMode.EnToVi)
+            if (this.CurrentReviewMode == ReviewMode.EnToVi)
             {
                 return word.MotherLangMeaning;
             }
@@ -1048,8 +1122,7 @@ namespace HLN.Forms
         {
             return this.ListOfWords.Words.Count > 0;
         }
-          
-
+        
     }
 
     public class ReviewMode
@@ -1201,7 +1274,10 @@ namespace HLN.Forms
                     }
                 }                
             }
-            this.ExcludedIndexes.Add(WordIndex, true);
+            if (!this.IsIndexExcluded(WordIndex))
+            {
+                this.ExcludedIndexes.Add(WordIndex, true);
+            }
             return NextSelectedIndex;
         }
 
@@ -1262,6 +1338,13 @@ namespace HLN.Forms
                 }
                 return list;
             }
+        }
+
+        public void ResetTurn()
+        {
+            this.SubIndex = 0;
+            this.Turn = 1;
+            this.NotMemorizedWords.Clear();
         }
     }
 }

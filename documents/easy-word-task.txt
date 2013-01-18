@@ -4,15 +4,14 @@
 . form dang ki (ok)
 
 
-+ o che do ( vi -> en ), doc, xem tu -> hien thi tu tieng anh tren screen
-+ o che do ( en -> vi ), xoa 1 vai tu -> chuyen che do -> xuat hien tu moi trong list
-+ chuyen che do review -> giu nguen du lieu hoc
-+ xoa mot tu, chuyen che do review -> loi
-+ xoa 1 tu, doc tiep -> IndexOutOfRangeException
++ o che do ( vi -> en ), doc, xem tu -> hien thi tu tieng anh tren screen ( ok )
++ chuyen che do review -> giu nguyen du lieu hoc(ok)
++ khi xem vi du, khong cho textarea o che do co the dieu chinh, khi chinh tu xong -> cap nhat vi du dang duoc hien thi (ok)
++ chuyen che do review, hien thi sai tu hien tai tren man hinh ( tu dau tien thay vi tu hien tai ) (ok)
+
++ chay thu tren cac he dieu hanh khac nhau (windowXP, window7, window8 ( 32, 64 ) bit )
+
 + o che do on tap, dang doc list tu dong -> doc 1 tu -> khong doc tu do ma doc tu ke tiep
-+ khi nhap tu, khi nguoi dung nhap vao nut luu, disable it
-+ hoi nguoi dung truoc khi xoa tu
-+ khi xem vi du, khong cho textarea o che do co the dieu chinh, khi chinh tu xong -> cap nhat vi du dang duoc hien thi
 + xoa, hop nhat thu muc ( -> di chuyen file hinh )
 + xoa tu -> file hinh
 + chuyen media file ve dung thu muc khi chuyen thu muc cho tu -> file hinh
@@ -31,6 +30,8 @@
 + doc lan luot cac tu da duoc hoc
 + hien thi 1 tu len man hinh theo 1 khoang thoi gian nhat dinh ( dang lam )
 + o phan on tu ( on het moi load tu moi, neu khi load sot tu can on < 10, load not nhung tu con lai. Khi on het tu -> on tiep hoac hoc tu moi )
++ khi nhap tu, khi nguoi dung nhap vao nut luu, disable it
++ hoi nguoi dung truoc khi xoa tu
 + luu du lieu tren server ( BIG )
 
 

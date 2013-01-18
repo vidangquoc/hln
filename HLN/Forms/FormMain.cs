@@ -56,7 +56,7 @@ namespace HLN
         private void reviewWord_Enter(object sender, EventArgs e)
         {
             this.ucReviewWord.LoadCategories();
-            this.ucReviewWord.RemoveDeletedWords();
+            this.ucReviewWord.ExcludeDeletedWords();
         }
 
         private void searchWord_Enter(object sender, EventArgs e)

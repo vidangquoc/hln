@@ -43,15 +43,12 @@ namespace HLN.Classes
             Common.DeletedWords.Remove(wordId);
         }
 
-        public static List<int> GetDeletedWords(string excludeSource)
+        public static List<int> GetDeletedWords()
         {
             List<int> deletedWords = new List<int>();
             foreach (KeyValuePair<int, string> pair in Common.DeletedWords)
-            {
-                if (pair.Value != excludeSource)
-                {
-                    deletedWords.Add(pair.Key);
-                }
+            {                
+               deletedWords.Add(pair.Key);             
             }
             return deletedWords;
         }       
