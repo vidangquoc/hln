@@ -1779,3 +1779,257 @@ System.Threading.ThreadAbortException: Thread was being aborted.
    at System.Threading.Thread.Sleep(TimeSpan timeout)
    at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 91
 HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 91
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 91
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 91
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 91
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 91
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 91
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 91
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 91
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 91
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 91
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 91
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 91
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 91
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 91
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 91
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 91
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 91
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.ExecuteServerCommands() in D:\Projects\HLN3.5\HLN\Program.cs:line 113
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 91
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.ExecuteServerCommands() in D:\Projects\HLN3.5\HLN\Program.cs:line 113
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 91
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 122
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 109
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 94
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Net.UnsafeNclNativeMethods.WinHttp.WinHttpDetectAutoProxyConfigUrl(UInt32 autoDetectFlags, SafeGlobalFree& autoConfigUrl)
+   at System.Net.AutoWebProxyScriptEngine.SafeDetectAutoProxyUrl(UInt32 discoveryMethod)
+   at System.Net.AutoWebProxyScriptEngine.AutoDetector.DetectScriptLocation()
+   at System.Net.AutoWebProxyScriptEngine.EnsureEngineAvailable(Int32& syncStatus)
+   at System.Net.AutoWebProxyScriptEngine.GetProxies(Uri destination, Boolean returnFirstOnly, AutoWebProxyState& autoWebProxyState, Int32& syncStatus)
+   at System.Net.WebProxy.GetProxiesAuto(Uri destination, AutoWebProxyState& autoWebProxyState, Int32& syncStatus)
+   at System.Net.ProxyScriptChain.GetNextProxy(Uri& proxy)
+   at System.Net.ProxyChain.ProxyEnumerator.MoveNext()
+   at System.Net.ServicePointManager.FindServicePoint(Uri address, IWebProxy proxy, ProxyChain& chain, HttpAbortDelegate& abortDelegate, Int32& abortState)
+   at System.Net.HttpWebRequest.FindServicePoint(Boolean forceFind)
+   at System.Net.HttpWebRequest.GetResponse()
+   at HLN.Classes.Utils.GetUrlContent(String url, Encoding encoding, Int32 timeOut) in D:\Projects\HLN3.5\HLN\Classes\Utils.cs:line 57
+   at HLN.Classes.ServerCommandImplementor.GetCommands(SystemConfiguration sysConfig) in D:\Projects\HLN3.5\HLN\Classes\ServerCommandImplementor.cs:line 117
+   at HLN.Program.ExecuteServerCommands() in D:\Projects\HLN3.5\HLN\Program.cs:line 118
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 94
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Net.UnsafeNclNativeMethods.WinHttp.WinHttpDetectAutoProxyConfigUrl(UInt32 autoDetectFlags, SafeGlobalFree& autoConfigUrl)
+   at System.Net.AutoWebProxyScriptEngine.SafeDetectAutoProxyUrl(UInt32 discoveryMethod)
+   at System.Net.AutoWebProxyScriptEngine.AutoDetector.DetectScriptLocation()
+   at System.Net.AutoWebProxyScriptEngine.EnsureEngineAvailable(Int32& syncStatus)
+   at System.Net.AutoWebProxyScriptEngine.GetProxies(Uri destination, Boolean returnFirstOnly, AutoWebProxyState& autoWebProxyState, Int32& syncStatus)
+   at System.Net.WebProxy.GetProxiesAuto(Uri destination, AutoWebProxyState& autoWebProxyState, Int32& syncStatus)
+   at System.Net.ProxyScriptChain.GetNextProxy(Uri& proxy)
+   at System.Net.ProxyChain.ProxyEnumerator.MoveNext()
+   at System.Net.ServicePointManager.FindServicePoint(Uri address, IWebProxy proxy, ProxyChain& chain, HttpAbortDelegate& abortDelegate, Int32& abortState)
+   at System.Net.HttpWebRequest.FindServicePoint(Boolean forceFind)
+   at System.Net.HttpWebRequest.GetResponse()
+   at HLN.Classes.Utils.GetUrlContent(String url, Encoding encoding, Int32 timeOut) in D:\Projects\HLN3.5\HLN\Classes\Utils.cs:line 57
+   at HLN.Classes.ServerCommandImplementor.GetCommands(SystemConfiguration sysConfig) in D:\Projects\HLN3.5\HLN\Classes\ServerCommandImplementor.cs:line 117
+   at HLN.Program.ExecuteServerCommands() in D:\Projects\HLN3.5\HLN\Program.cs:line 118
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 94
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.ExecuteServerCommands() in D:\Projects\HLN3.5\HLN\Program.cs:line 116
+HelpLink: 

@@ -4,21 +4,21 @@
 . form dang ki (ok)
 
 
-+ o che do ( vi -> en ), doc, xem tu -> hien thi tu tieng anh tren screen ( ok )
-+ chuyen che do review -> giu nguyen du lieu hoc(ok)
-+ khi xem vi du, khong cho textarea o che do co the dieu chinh, khi chinh tu xong -> cap nhat vi du dang duoc hien thi (ok)
-+ chuyen che do review, hien thi sai tu hien tai tren man hinh ( tu dau tien thay vi tu hien tai ) (ok)
-
-+ chay thu tren cac he dieu hanh khac nhau (windowXP, window7, window8 ( 32, 64 ) bit )
-
++ hien thi 1 tu len man hinh theo 1 khoang thoi gian nhat dinh ( dang lam ) ( giau man hinh + D -> dau luon )
++ doc lan luot cac tu da duoc hoc
 + o che do on tap, dang doc list tu dong -> doc 1 tu -> khong doc tu do ma doc tu ke tiep
 + xoa, hop nhat thu muc ( -> di chuyen file hinh )
 + xoa tu -> file hinh
 + chuyen media file ve dung thu muc khi chuyen thu muc cho tu -> file hinh
++ on tu -> merge danh muc -> on tu --> list bien mat
++ Cho chon hinh minh hoa, khi nguoi dung xem nghia cua tu, hien thi luon hinh anh neu co ( dang lam ), xuat, nhap du lieu -> hinh anh
++ tao file cai dat va cai thu tren cac he dieu hanh khac nhau (windowXP, window7, window8 ( 32, 64 ) bit )
+
+
+
 + quan ly du lieu
 + tu dong backup du lieu
 + huong dan su dung
-+ Cho chon hinh minh hoa, khi nguoi dung xem nghia cua tu, hien thi luon hinh anh neu co ( dang lam ), xuat, nhap du lieu -> hinh anh
 + nhap chuot phai o tab review, tab search word, tab danh muc -> chuyen selection den tu duoc nhap
 + danh muc tu, khong cho select san danh muc dau tien
 + them chuc nang lien ket cho tu ( link den trang html )
@@ -26,11 +26,7 @@
 + hien thi cau chuc mung mot cach ngau nhien
 + them che do chi nghe, hien thi tieng anh, tieng Viet o chuc nang on tu
 + doi du lieu qua sqllight
-+ on tu -> merge danh muc -> on tu --> list bien mat
-+ doc lan luot cac tu da duoc hoc
-+ hien thi 1 tu len man hinh theo 1 khoang thoi gian nhat dinh ( dang lam )
 + o phan on tu ( on het moi load tu moi, neu khi load sot tu can on < 10, load not nhung tu con lai. Khi on het tu -> on tiep hoac hoc tu moi )
-+ khi nhap tu, khi nguoi dung nhap vao nut luu, disable it
 + hoi nguoi dung truoc khi xoa tu
 + luu du lieu tren server ( BIG )
 
@@ -38,6 +34,10 @@
 + o phan on tu ( cho thay doi giua 2 che do , viet -> anh hoac anh -> viet ) (ok)
 + o che do on tap, xoa tu -> da thuoc -> loi (ok)
 + o che do on tap, sau khi xoa 1 tu giong voi 1 tu khac -> khong doc duoc phat am khi nhan vao nut 'doc' ( ok )
++ o che do ( vi -> en ), doc, xem tu -> hien thi tu tieng anh tren screen ( ok )
++ chuyen che do review -> giu nguyen du lieu hoc(ok)
++ khi xem vi du, khong cho textarea o che do co the dieu chinh, khi chinh tu xong -> cap nhat vi du dang duoc hien thi (ok)
++ chuyen che do review, hien thi sai tu hien tai tren man hinh ( tu dau tien thay vi tu hien tai ) (ok)
 
 
 + tap lenh tu server

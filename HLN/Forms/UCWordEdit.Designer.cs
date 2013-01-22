@@ -51,7 +51,6 @@
             this.buttonClose = new System.Windows.Forms.Button();
             this.richTextExample = new System.Windows.Forms.RichTextBox();
             this.buttonSave2 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
             this.linkLabelWebLink = new System.Windows.Forms.LinkLabel();
             this.linkLabelSearchImage = new System.Windows.Forms.LinkLabel();
             this.linkLabelGetSoundFile = new System.Windows.Forms.LinkLabel();
@@ -278,17 +277,6 @@
             this.buttonSave2.UseVisualStyleBackColor = true;
             this.buttonSave2.Click += new System.EventHandler(this.buttonSave_Click);
             // 
-            // button2
-            // 
-            this.button2.Location = new System.Drawing.Point(559, 433);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(98, 23);
-            this.button2.TabIndex = 44;
-            this.button2.Text = "Test Word Wall";
-            this.button2.UseVisualStyleBackColor = true;
-            this.button2.Visible = false;
-            this.button2.Click += new System.EventHandler(this.button2_Click);
-            // 
             // linkLabelWebLink
             // 
             this.linkLabelWebLink.AutoSize = true;
@@ -310,7 +298,6 @@
             this.linkLabelSearchImage.TabIndex = 46;
             this.linkLabelSearchImage.TabStop = true;
             this.linkLabelSearchImage.Text = "Tìm hình ảnh";
-            this.linkLabelSearchImage.Visible = false;
             this.linkLabelSearchImage.VisitedLinkColor = System.Drawing.Color.Blue;
             this.linkLabelSearchImage.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabelSearchImage_LinkClicked);
             // 
@@ -333,7 +320,6 @@
             this.Controls.Add(this.linkLabelGetSoundFile);
             this.Controls.Add(this.linkLabelSearchImage);
             this.Controls.Add(this.linkLabelWebLink);
-            this.Controls.Add(this.button2);
             this.Controls.Add(this.richTextExample);
             this.Controls.Add(this.buttonClose);
             this.Controls.Add(this.buttonDeleteSound2);
@@ -389,7 +375,6 @@
         private System.Windows.Forms.Button buttonClose;
         private System.Windows.Forms.RichTextBox richTextExample;
         private System.Windows.Forms.Button buttonSave2;
-        private System.Windows.Forms.Button button2;
         private System.Windows.Forms.LinkLabel linkLabelWebLink;
         private System.Windows.Forms.LinkLabel linkLabelSearchImage;
         private System.Windows.Forms.LinkLabel linkLabelGetSoundFile;

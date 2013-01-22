@@ -79,6 +79,32 @@ namespace HLN
             {
                 ucReviewWord.ParentFormUnMinimized();
             }
+        }
+
+        private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
+        {            
+            this.Hide();
+            e.Cancel = true; // this cancels the close event.
+        }        
+
+        private void notifyIcon_DoubleClick(object sender, EventArgs e)
+        {            
+            Common.theMainForm.Show();
+        }
+
+        private void contextMenuStrip_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {            
+            if (e.ClickedItem.Name == "exit")
+            {
+                Common.theMainForm.Dispose();
+            }
+            if (e.ClickedItem.Name == "wall")
+            {
+                FormTip form = new FormTip();
+                form.Owner = null;
+                form.SetConfiguration();
+                form.Show(); 
+            }
         }        
     }
 }

@@ -375,16 +375,7 @@ namespace HLN.Forms
                 link = Path.Combine(Common.LiveDataPath, this.CurrentWord.Link);               
             }
             System.Diagnostics.Process.Start(link);
-        }
-
-        private void button2_Click(object sender, EventArgs e)
-        {
-            FormTip form = new FormTip();
-            //form.SetConfiguration();
-            form.Show();
-            //this.Focus();
-            //form.Focus();
-        }
+        }       
 
         private void linkLabelSearchImage_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {

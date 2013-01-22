@@ -58,34 +58,37 @@
             // 
             // buttonView
             // 
+            this.buttonView.BackColor = System.Drawing.SystemColors.Control;
             this.buttonView.Location = new System.Drawing.Point(66, 1);
             this.buttonView.Name = "buttonView";
             this.buttonView.Size = new System.Drawing.Size(24, 23);
             this.buttonView.TabIndex = 5;
             this.buttonView.Text = "?";
-            this.buttonView.UseVisualStyleBackColor = true;
+            this.buttonView.UseVisualStyleBackColor = false;
             this.buttonView.Click += new System.EventHandler(this.buttonView_Click);
             this.buttonView.MouseLeave += new System.EventHandler(this.buttonView_MouseLeave);
             // 
             // buttonRead
             // 
+            this.buttonRead.BackColor = System.Drawing.SystemColors.Control;
             this.buttonRead.Location = new System.Drawing.Point(28, 1);
             this.buttonRead.Margin = new System.Windows.Forms.Padding(0);
             this.buttonRead.Name = "buttonRead";
             this.buttonRead.Size = new System.Drawing.Size(35, 23);
             this.buttonRead.TabIndex = 4;
             this.buttonRead.Text = "Đọc";
-            this.buttonRead.UseVisualStyleBackColor = true;
+            this.buttonRead.UseVisualStyleBackColor = false;
             this.buttonRead.Click += new System.EventHandler(this.buttonRead_Click);
             // 
             // buttonNext
             // 
+            this.buttonNext.BackColor = System.Drawing.SystemColors.Control;
             this.buttonNext.Location = new System.Drawing.Point(1, 1);
             this.buttonNext.Name = "buttonNext";
             this.buttonNext.Size = new System.Drawing.Size(24, 23);
             this.buttonNext.TabIndex = 2;
             this.buttonNext.Text = ">";
-            this.buttonNext.UseVisualStyleBackColor = true;
+            this.buttonNext.UseVisualStyleBackColor = false;
             this.buttonNext.Click += new System.EventHandler(this.buttonNext_Click);
             // 
             // FormTip
@@ -96,11 +99,13 @@
             this.Controls.Add(this.panelControl);
             this.Controls.Add(this.panelDisplayWord);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.MinimizeBox = false;
             this.Name = "FormTip";
+            this.ShowInTaskbar = false;
             this.Activated += new System.EventHandler(this.FormTip_Activated);
             this.Deactivate += new System.EventHandler(this.FormTip_Deactivate);
             this.Load += new System.EventHandler(this.FormTip_Load);
-            this.ResizeEnd += new System.EventHandler(this.FormTip_ResizeEnd);
+            this.ResizeEnd += new System.EventHandler(this.FormTip_ResizeEnd);            
             this.Move += new System.EventHandler(this.FormTip_Move);
             this.Resize += new System.EventHandler(this.FormTip_Resize);
             this.panelControl.ResumeLayout(false);

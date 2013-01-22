@@ -117,6 +117,108 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <metadata name="notifyIcon.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
+  <metadata name="contextMenuStrip.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>118, 17</value>
+  </metadata>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="notifyIcon.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        AAABAAIAEBAAAAAAIABoBAAAJgAAACAgAAAAACAAqBAAAI4EAAAoAAAAEAAAACAAAAABACAAAAAAAEAE
+        AAAAAAAAAAAAAAAAAAAAAAAA/fr9/+39/P/Y8+3/ZbOi/8rz7P/3/f7/+v38//v+/f/9+/7///n+///5
+        ////+f///vv+//3////+/v7//v7+//L6+f+V28z/U7md/0LCof99u6r/qb64//bs3v/ty7b/5sSu//DU
+        wP/46d//9/n4//j7/P///f7///7+//7+/v+t49f/StSz/yfDlv8/zKH/nuTL/6nj1P+cbz//0GUg/+Vs
+        Hf/yfTL/7pRf/++3m//44Nr//vn7///9/v/9/v7/pd3R/1jJs/9EuZ7/KrSP/1S6mP9r37z/cJ5o/7et
+        cP/lwIb/8Lh9/96dYv/jpGr/5KyQ//fVu//++vT/9f3+/+r9+/+n6tr/PdSr/w/Qof8azqX/Jceg/2mp
+        kf/e7ub/sbK3/9vZ2v/69uP/6dmt/9y2lv/stnv/89PA//b7/f+/6OH/WeCz/xDooP8X26P/OcKm/3rL
+        wP+6zMT/5uXf/+7p7P/v7/T/xcjM//f09//r29L/2LB1/+icd//76uL/reva/1/v1f8exqX/FcaZ/1i1
+        lf+Iybv/0uTj//Lw8P/++/j/8/j0/+fv8f/a2ub/4d3c/+HEkf/he0D/+b+o/93t3P+q9O7/TNrO/yfY
+        sP832ab/P8Wg/63Y1P/1+v3/+fj0//v99f/3+/P/6+nn/+zn5f/t377/3nQk//aOZv/49PL/0Nu2/6rf
+        pv+W6MH/acmy/5TTwf/q/Pn/9vf5/6Wdnv/p5uT/9Pfz//v69v+1qrD/08m6/9h4Gv/xajb/8/b4/+Pd
+        lP/TrSj/tLB1/9ra5v/v9vf/+Pn2/8fCw//Mxcj/tbW4/+fs7P/z9fP/49nk/93Y0P/WeBb/8GYy//38
+        +P/37sX/5b8o/7+OQv/n3Nr/2NrV/8jAxf/t6u7/9vn7/+Lo6f/JzMv/0MvK/8a+x//Uw5v/63UP/+eE
+        Xf/4/PP//fjt/+XFQf/UqTv/xKuX/9Lk2//T3dX/6Ojj//z59f/8+Pn/ysXO//Hv+//p2tj/1Jg5/+Z6
+        Cf/vxLP/+f7y//v87v/y6J//6NUy/7uaUf/Lt7n/0NXI/+nx6f+kqaz/sbG4/9zY0v/g2MD/0qFh/+qP
+        Dv/XnUj//fbx//799//7+/v/+/n1/+Xibv/s0kn/zKtj/7yabf/exK//x7Ww/9bCtf/jv47/zZU4/+WR
+        Ff/hmC3/8e3Q//n9+P/3+P7//v38//f8/P/4+u//8N6V/+PQSf/t02b/zqtN/8KYOv+9kSz/0Zkn/+Wh
+        If/osEf/+e7D//P99//5/fv/6P73///+9f/8/vr/7v3y//z59P/28tD/59yR//PZc//911v//dNa/+rL
+        dP/y4K7/9fnp//j7+v/8/O3/+/j6/wAA//8AAP//AAD//wAA//8AAP//AAD//wAA//8AAP//AAD//wAA
+        //8AAP//AAD//wAA//8AAP//AAD//wAA//8oAAAAIAAAAEAAAAABACAAAAAAAIAQAAAAAAAAAAAAAAAA
+        AAAAAAAA//z///78/v/6/v7/8//+//X+/P/o9fH/jcS4/2y0pv/G8+v/5v79//P+/v/7/v///f3+//z+
+        /f/9/f7//f3///37///++v////n////4////+f////n////5////+v////v///7+///7/////P////3+
+        /v/9/v7////////////++f3/+Pf5/+r59//e/vz/2v/5/6nZzP9iu6b/OZqE/53bzv/d/vn/8v7+//r7
+        /P/6/fz/9v76//j/+//7/v3/+/39//78/f//+v3///n+///5////+P////j////5///99/7//v3///3/
+        ///+/////v7+//7+/v/+/v7//v7+//75/f/x+Pf/1/n1/6Pn2f9ot6X/VKmT/0zEpv8poIL/VJ+L/3Oc
+        kv+zx8T/8vn4//3++f/8/vL//fzw///+8v////P///7z///88///+/X///36//36+//1+Pr/9fv9//b7
+        /v///f7///3+///+/v///v////////7+/v/9/v7/+vz8/+D69v+Kzr//UL6j/0vGpv9Cu5n/Pcul/1fa
+        t/+H2MD/p9rK/3eZkP+Jnpf/6OLT//fSu//pp4z/zopr/8iEZP/Sj23/3KGA/+i3mv/syLD/+ubW//r3
+        8P/3+/n/7vb2///9/v///P3///z9///+/v///v7//v7+//3+/v/e+PP/mtTH/2/Xvv9B06//JL+U/zTD
+        mf81z6P/Vtqy/5bny/+38d3/yPrv/4u6q/98YkX/vFUq/9NbKv/dYir/52ks//N1Nf/3gEL/+I9W//We
+        bv/tqoX/5rac//LTw//87uX///n6///8/v///P////3+///9/f/+/v7//P///7bn3v+F2cb/Vdi5/yLP
+        pP8hz6D/JLqL/zbPoP86uZD/hNK0/6jn0P+w8+H/oOTV/4qUZf+vcSj/w24c/8xpEf/WaAn/5GsK/+xw
+        E//sdB7/53oy/+2PVv/yonr/86+T//C7rP/23t7/++/z///7/f///f7///z9//3+/v/7////odzO/4vj
+        z/9T0rX/Jcuk/x28k/8kqoH/OMmf/yCgeP9KoID/iNi9/4Pgxv+B5sr/ebJ5/318K/+YgCf/s4cr/86P
+        L//hkTD/6Y0v/+OCKv/gfzH/5opI/+qWYP/voHL/7qqM/9+zrv/z19L///fs///9+f///P3/+/7+//j/
+        ///B4tr/p9PM/4HDuv9mxbj/Wbep/3bJuv9Aw6f/EaN//yqfev9T0qv/U92y/1basP9RqYD/eKB6/7PI
+        p//d48j/8O/Z//Tz3v/67tb/+uLD/+nJof/Hom7/z6Vm/+O1bv/js3f/36GP//C0kv/705z//vTf//z7
+        /P/x+v//7v7//+z++//n/Pr/2f/5/7P89P914sr/Tcmu/yfQqf8Ju5L/I8qi/yjRp/8izqH/Ns6l/zmb
+        e/+dyLT/1fDk/+Dv7P/b4uX/sLC4/9XT1v/8/Pf///zq//z10v/hz5z/zrBy/9u+h//1vKj/5aR2//m/
+        ef/w0bP///j2//b6/f/v/f7/8P79/+j8+v+25db/Wsak/yrUnv8H0pb/Adif/wzcqv8MzqX/Es6p/xbG
+        o/8muZj/LYNq/6C+rP/e7eH/5Ovn/8rKzf9tanH/qKWq//Hv8P/18uv/9/Tj//774P/46cX/y6yK/9Ww
+        nv/qw5X/6bFp/+WohP/32tP/+/n8//f9/v/t/f3/td7U/2zEpf9D4qj/D+KZ/wTqnv8P56T/Hd2r/xjG
+        ov8gvqP/MLKe/1WqnP+65Nn/g4+D/+/w6f/29fH/8u/w/9fR1//e2+L/8PH3/+fp7P+3trX//fr3//32
+        7//38ef/waCQ/9i6iv/aqGL/7KN3/++0of/+7Ob//v76/8308P+P08L/d+fF/z/yuf8V6qX/Fuul/w7d
+        nf8izp7/Tsep/128qf+S2M//0fj2/+b38//FxsD/ubWv//z49f/9+vr/8evt//v6/f/x9fn/sbi+/8TK
+        0P/t7fn/9vL8//71+v/05tj/z65+/+CuaP/biFL/6pJz//TFtv//+vH/uvTq/4/jzP91687/O+nB/ybk
+        t/8hzp//H+Ww/w6wgv9huJr/fbSh/7Df1P/Z/vz/6f38//j6+f/Y1NP//fv5//329f/+/Pr/+Pn4//D1
+        9v/P2Nv/6vP5/+fq9//u6/v/6OLr/+/r3//dyZ//269s/8xyNP/zil3/+aeN//7v4f/P8+P/neHN/4j4
+        6f9F793/KdG//weUf/8i37r/BaZ2/zu4jf9HsYz/R6mM/1Cdj/+Erqr/4uzu//T1+P///f3///z5//7+
+        +v/z9e//8/v1//T9+//s9Pb/6+70/6iksf+5srv/9vTp//nvzP/Vq23/4oU+/+JrMP/zhGD/+uHP/+v2
+        4v/D6df/rvvz/2jr5/9D2tf/G6mf/xrPsP8QwpL/LtSf/zXUof9A1ar/SL+j/2Slnf/a7O7/9fv+//r8
+        /v/8+vf/+fry//z+9f/4/fT/+f74//L38v/Z2tj/29bZ//Tt7//08+3/9PHZ/97Ajf/ljDz/4GEY//Jw
+        P//6xaz/8vjl/9fe0f/d8ev/tfjz/4D27P9R7tb/POzI/zXltv863qv/QN2s/zzOo/85sZH/j9LH/+f9
+        /v/v9/z/+Pr8//v5+P/08+7//v72//v99P/2+vD/+v30//v69P/9+/b/+PDt/9DMy//39Ob/7tar/9uL
+        N//ZWAb/8WAm//yliP/9+/f/7efe/9nZxv/S89T/uP3Z/5n51P+M9dT/eu/L/2rlw/9f2rn/VsCi/5fc
+        x//W+vT/7P39//P4+//8/P3/4Nvc/6SenP/18u7/+fnz//X48f/5/PT/+Pfx//r38v/g2Nb/npOa/7+5
+        tf/y4b7/2pM6/9pbAP/rUhH/+5Bv//nz/f/9+/T/+Pjb/52oY/+ftWL/ttOH/8byvP+Nyar/crSn/2mv
+        p/94sab/6//1//T++f/x+/r/8vT2//n19/+5rbD/WExO/7uztP/7+vr//P39/+jt6v/8/fv//f37/+HZ
+        2/90Y3P/rqeu/+3lyP/KjDD/4WcA/+dKAv/5fFj/6vP8//Lz7v///9X/u7NK/8muMP/Opzb/vsFx/6W7
+        nv/O1Nv/vcra/+L09//y/Pb/+f33//r9+v/y7+//vbGz/6manv+ypav/lYuR/8vIzf/u8PT/9vv8//P3
+        +P/u8PL/5+Dp/7WiuP/k3er/3tjC/7+IKP/iagD/6UcA//l+V//z9f///Pz3////2v/UxVf/27gj/9qn
+        Gf+McBD/4NS1/+7f6P/v6/r/8PP6//f09P/49PP/9/X0/766u/+xrK7/4N3f//X3+P/Bxcb/tby8/8bP
+        zP/w9/P/9Pbw//f48P/89fb/9uv8/+Hf6P/SzK3/z4su/+ljAf/mQQD/+JFw///8/f///f3///7s/+fV
+        eP/auyT/8cUk/6t5Df/QqIT/9ODk/+rp7//z9PT/0cbH/+fZ3f/FvsL/1tPW//L09f/x+Pr/8fz8/+z5
+        +P+xv7v/foqD/9ne1f/Z2M7/lY+C/+jl4P/17/n/5OPf/8KygP/agiP/9mUH/+ZEBv/3uaD/+v7t//77
+        +///9/v/+O+2/9OwLf/3zCz/yJAe/7qGWf/q0Mj/09XM/669rf/v8u3/vrq9/7ivt//07/T/+PL3//r3
+        +v/9+/3/9fT4//f2+f/b2t7/8+/3//jy+f/c1N3/ioGN/7KmtP/q28H/w51N/+iEEf/1ZwP/0UYN//DL
+        wP/3/+v//Pr6//7z///799X/27pG/+m+H//2ykr/nGUk/8qnlP/SzcL/5PXo/7zSx/+tt7L/6+zq/9HN
+        zf/9+fj/+/f2//749//++fr//ff6/8rDzP/q5PH/9/L9/+7q/P/38Pz/z7+//926hf/OkCH/8IUD/+Zq
+        CP/kg1j//OXl//b+8P/1+/f//fn///784P/v3nv/4b4l//bVQv/Jnz7/pXtV/8+9s//i6uj/xd/V/+T4
+        7P/Q2c3/1tzQ//z89f/7+fL//vz3//77+f/49PX/ysXL/6mnr//x8fn/7fD8/+vl6//007n/y4w5/9yJ
+        Bf/3kgn/zGgQ/+CxlP//9Pn/9/7y//T88v/7/vb//fvj//z0tP/mzUz/68wl//XgS/+1jTv/q4lz/8e3
+        w//b4eT/5PLp/7vKuf/r+Ov/8Pry/7K5tf+eoqT/lZic/9LT1//6+fv/jo6M/93e1//3+O//7uDI/9KW
+        WP/gjBz/6o4A/9+HCf/OkEj/+ejX///6/f/9//P//P/x//n/8P/5+PH///3n/+nhlf/YzTD/6Nwm/+XV
+        V/+nfED/uY2H/9C4tf/Eu7D/3N7O/+zw5v/d4eD/h4yS/7m9x/99for/4N3k//v38//s4s//u66L//Dd
+        rv+/mFf/yXUO/+6NC//vlxD/xIgo/+zUp///+/b///v6////8//+//H/+//0//r5/v/99/z//vzj/+Lj
+        b//Uzxv/7946//TYbf/Cm2T/pHVR/8moi//hzLb/7NrP/+LT0/+zqLD/rKSw/7att//k1db/+OXT//jZ
+        sP/ivn7/wY89/8B+GP/ylRb/8JAP/9KIG//bwoX//Pnm//n7+//9/fb///v8///9+//+/vz/+vj+//f2
+        ///6+ff/+PnI/+TcZf/awTL/8tBL//vicf/RuWT/qH4x/592Qv/GoXj/48Kk/9zAqf/jyrb/4siv/9u9
+        mf/TqnP/yJND/759Ff/TiQ//8JwX//KVEP/hjBz/4r5w//v62//x/vz/8vz8//3+8//69v///fn+///8
+        /v/+/P7/9/r+//P6/v/5+/T//PnS/+zahf/hwEr/58c6/+nWRP/06nz/5sBr/6d7K/+acSX/mnIp/5pz
+        K/+YcCP/nnIc/6h0Ev/IiRf/45sZ/++gE//plwz/5Zwr/+rFd//9+c7/+f30/+f6+v/0/v7//f74/+73
+        ///4+v////38///+9v/8//f/9P79//L7///5+Pn///rj//Pkov/iz2D/29JH/+TQT//30mP//up9//nY
+        aP/uw1D/5rlD/9utN//ktDv/7bg//+WtNP/nqzL/3J4l/9yvSP/3353///3b///87P/8/vf/8P35//T8
+        +v/9+v7/4v38//P++v///vb///72//7++P/4//r/7/35//L6+P/59/P///vq//nzx//i4Jb/29B1/9e+
+        Xf/my2L/9tJg//vVW//+0FH//tFR//vIT//ptkj/1qZI/+W+cP/p0pD/+/LG//j+6v/4/PT///z5//38
+        7//4+ez/+Pv3//33/v/a//P/8P/x////8P///Pn///z8//v/+P/v/+7/6v7q//n7+P//9f3///j7///7
+        6P/49sn/7+un//Xrlv/623H//Nxm///ZXP//11v//t1t//fnj//y6K///PXO///96//++/b/5Pv9/+37
+        /v/9+/3//v7v//v76P/6+/T/+/T+/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+</value>
+  </data>
   <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>49</value>
   </metadata>

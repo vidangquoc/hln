@@ -20,6 +20,8 @@ namespace HLN
         [STAThread]
         static void Main(string[] args)
         {
+            
+
             /*try
             {*/
                 //Application.EnableVisualStyles();
@@ -41,7 +43,8 @@ namespace HLN
                 // Check current user's data path
                 CheckUserDataPath();
                 //initialize data connector
-                Common.DataConnector = new XmlConnector();
+                Common.DataConnector = new XmlConnector();          
+
                 //start thread to get sound files
                 Thread t1 = new Thread(GetSounds);
                 t1.Name = "Get Sound Files Thread";
@@ -181,6 +184,7 @@ namespace HLN
                 // Create an instance of the main form and set it in the application; 
                 // but don't try to run it.
                 this.MainForm = new MainForm();
+                Common.theMainForm = (MainForm)this.MainForm;
 
                 // We want to pass along the command-line arguments to this first instance
 
