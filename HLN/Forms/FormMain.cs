@@ -3,6 +3,7 @@ using System.Windows.Forms;
 using HLN.Classes;
 using HLN.Forms;
 using System.Net.NetworkInformation;
+using System.Drawing;
 
 
 namespace HLN
@@ -99,11 +100,8 @@ namespace HLN
                 Common.theMainForm.Dispose();
             }
             if (e.ClickedItem.Name == "wall")
-            {
-                FormTip form = new FormTip();
-                form.Owner = null;
-                form.SetConfiguration();
-                form.Show(); 
+            {                
+                (new FormTip()).Show();
             }
         }        
     }

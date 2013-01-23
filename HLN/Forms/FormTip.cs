@@ -32,8 +32,8 @@ namespace HLN.Forms
 
         private int InitWidth = 0;
         private int InitHeight = 0;
-        private int deltaX = 0;
-        private int deltaY = 0;
+        private int deltaX = -1;
+        private int deltaY = -1;
 
         private bool Initialized = false;
        
@@ -47,28 +47,23 @@ namespace HLN.Forms
         {                    
             SoundEngine = new IrrKlang.ISoundEngine();            
             ListOfWords = new WordList();
-            ListOfWords.GetRandomWords(2000, false);
-            this.SetConfiguration();
-            //
+            ListOfWords.GetRandomWords(2000, false);            
+            this.ApplyConfiguration();
             this.InitWidth = this.Width;
-            this.InitHeight = this.Height;
-            //            
+            this.InitHeight = this.Height;            
             this.OrganizeComponents();
-            //
-            this.Initialized = true;
-            //
             this.BackColor = Color.Lime;
             this.TransparencyKey = Color.Lime;
-            this.panelDisplayWord.BackColor = Color.Lime;     
+            this.panelDisplayWord.BackColor = Color.Lime;
+            this.Initialized = true;            
         }
-       
-        public void SetConfiguration()
+
+        public void ApplyConfiguration()
         {
-            //position word wall
-            this.SetBounds(Common.configuration.WallPositionX, Common.configuration.WallPositionY, Common.configuration.WallWidth, Common.configuration.WallHeight);
-            //Set configuration
-            this.panelDisplayWord.BackColor = Color.Lime;            
-            //this.panelDisplayWord.BackColor = Color.FromArgb(Common.configuration.WordPlayingBackColor);
+            //position word wall            
+            this.SetBounds(0, 0, Common.configuration.WallWidth, Common.configuration.WallHeight);
+            this.DesktopLocation = new Point(Common.configuration.WallPositionX, Common.configuration.WallPositionY);            
+            //Set configuration            
             Color textColor = Color.FromArgb(Common.configuration.WordPlayingForeColor);
             this.shadowBrush = new SolidBrush(Color.FromArgb(Common.configuration.WordPlayingShadowColor));
             this.textBrush = new SolidBrush(textColor);
@@ -105,14 +100,12 @@ namespace HLN.Forms
         }
         private void SetTimeToDrawWordWorker(object millisecond)
         {
-            if (this.ListOfWords.Words.Count > 0)
-            {
-                Thread.Sleep(Convert.ToInt32(millisecond));
-                Word word = this.ListOfWords.Words[this.CurrentWordIndex];
-                DisplayWordCallBack cb = new DisplayWordCallBack(DisplayWord);
-                if (!this.IsDisposed) this.Invoke(cb, word);
-                SetTimeToDrawWordThread.Abort();
-            }
+            if (ListOfWords.Words.Count == 0) return;           
+            Thread.Sleep(Convert.ToInt32(millisecond));
+            Word word = this.ListOfWords.Words[this.CurrentWordIndex];
+            DisplayWordCallBack cb = new DisplayWordCallBack(DisplayWord);
+            if (!this.IsDisposed) this.Invoke(cb, word);
+            SetTimeToDrawWordThread.Abort();           
         }
         private void buttonPrevious_Click(object sender, EventArgs e)
         {
@@ -125,7 +118,8 @@ namespace HLN.Forms
             this.DrawWord(word.EnglishWord);            
         }      
         private void OrganizeComponents()
-        {            
+        {           
+
             int innerWidth = this.Width - this.deltaX;
             int innerHeight = this.Height - this.deltaY;
             if (this.FormBorderStyle == System.Windows.Forms.FormBorderStyle.None)
@@ -145,8 +139,7 @@ namespace HLN.Forms
             Font font = this.panelDisplayWord.Font;
             //calculate form size
             SizeF size = graphics.MeasureString(word, font);
-            //clear graphic interface
-            //graphics.Clear(Color.FromArgb(Common.configuration.WordPlayingBackColor));
+            //clear graphic interface            
             graphics.Clear(Color.Lime);
             if (word != "")
             {
@@ -200,37 +193,7 @@ namespace HLN.Forms
                 this.CurrentWordIndex = 0;
             }
             this.DisplayWord(this.ListOfWords.Words[this.CurrentWordIndex]);
-        }
-        
-        private void FormTip_Activated(object sender, EventArgs e)
-        {            
-            this.PauseSlide = true;
-            this.FormBorderStyle = FormBorderStyle.SizableToolWindow;
-            this.panelControl.Visible = true;
-            //refresh desktop
-            SHChangeNotify(0x8000000, 0x1000, IntPtr.Zero, IntPtr.Zero);
-
-            if (this.deltaX == 0)
-            {
-                this.deltaX = this.Width - this.InitWidth;
-                this.deltaY = this.Height - this.InitHeight;
-                this.OrganizeComponents();
-                this.SetTimeToDrawWord(100);
-            }              
-            //this.SendToBack();            
-        }
-
-        private void FormTip_Deactivate(object sender, EventArgs e)
-        {
-            if (ListOfWords.Words.Count == 0) return;             
-            this.PauseSlide = false;
-            this.FormBorderStyle = FormBorderStyle.None;
-            this.panelControl.Visible = false;
-            this.DrawWord(this.ListOfWords.Words[this.CurrentWordIndex].EnglishWord); 
-            //refresh desktop
-            SHChangeNotify(0x8000000, 0x1000, IntPtr.Zero, IntPtr.Zero);
-            this.SetTimeToDrawWord(100);          
-        }
+        }               
 
         private void FormTip_Resize(object sender, EventArgs e)
         {
@@ -258,7 +221,7 @@ namespace HLN.Forms
         }
 
         private void buttonView_Click(object sender, EventArgs e)
-        {
+        {          
             if (ListOfWords.Words.Count == 0) return;
             Point point = new Point();
             point.X = Cursor.Position.X - this.Left;
@@ -272,12 +235,13 @@ namespace HLN.Forms
             toolTip.Hide(this);
         }
 
-        private void SaveWallConfig(int positionX, int positionY, int width, int height)
+        private void SaveWallConfig()
         {
-            Common.configuration.WallPositionX = positionX;
-            Common.configuration.WallPositionY = positionY;
-            Common.configuration.WallWidth = width;
-            Common.configuration.WallHeight = height;
+            Point desktopLocation = this.DesktopLocation;
+            Common.configuration.WallPositionX = desktopLocation.X;
+            Common.configuration.WallPositionY = desktopLocation.Y;
+            Common.configuration.WallWidth = this.Bounds.Width;
+            Common.configuration.WallHeight = this.Bounds.Height;
             Common.configuration.Save();
         }
 
@@ -285,13 +249,56 @@ namespace HLN.Forms
         {
             if (this.Initialized)
             {                
-                this.SaveWallConfig(this.Bounds.X, this.Bounds.Y, this.Bounds.Width, this.Bounds.Height);
+                this.SaveWallConfig();
             }
         }
 
         private void FormTip_Move(object sender, EventArgs e)
+        {            
+            if (this.Initialized)
+            {
+                this.SaveWallConfig();
+            }
+        }
+
+        private void FormTip_Activated(object sender, EventArgs e)
         {
-            this.SaveWallConfig(this.Bounds.X, this.Bounds.Y, this.Bounds.Width, this.Bounds.Height);
+            this.PauseSlide = true;            
+            if (this.deltaX == -1)
+            {
+                this.FormBorderStyle = FormBorderStyle.SizableToolWindow;
+                this.deltaX = this.Width - this.InitWidth;
+                this.deltaY = this.Height - this.InitHeight;
+                this.OrganizeComponents();
+                this.SetTimeToDrawWord(100);
+                this.FormBorderStyle = FormBorderStyle.None;
+            }            
+            //this.SendToBack();            
+        }
+
+        private void FormTip_Deactivate(object sender, EventArgs e)
+        {
+            if (ListOfWords.Words.Count == 0) return;
+            this.PauseSlide = false;
+            this.FormBorderStyle = FormBorderStyle.None;
+            this.panelControl.Visible = false;
+            this.DrawWord(this.ListOfWords.Words[this.CurrentWordIndex].EnglishWord);
+            //refresh desktop
+            SHChangeNotify(0x8000000, 0x1000, IntPtr.Zero, IntPtr.Zero);
+            this.SetTimeToDrawWord(100);
+        }
+
+        private void panelDisplayWord_Click(object sender, EventArgs e)
+        {
+            if (this.FormBorderStyle == FormBorderStyle.None)
+            {
+                this.PauseSlide = true;
+                this.FormBorderStyle = FormBorderStyle.SizableToolWindow;
+                this.panelControl.Visible = true;
+                //refresh desktop
+                SHChangeNotify(0x8000000, 0x1000, IntPtr.Zero, IntPtr.Zero);
+                this.SetTimeToDrawWord(100);
+            }
         }       
     }
 }

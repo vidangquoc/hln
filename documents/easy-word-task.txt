@@ -4,7 +4,17 @@
 . form dang ki (ok)
 
 
-+ hien thi 1 tu len man hinh theo 1 khoang thoi gian nhat dinh ( dang lam ) ( giau man hinh + D -> dau luon )
++ hien thi 1 tu len man hinh theo 1 khoang thoi gian nhat dinh ( dang lam )   
+  . ghi nho vi tri, kich thuoc cua wall ( ok )
+  . click text -> show border, activate -> khong show border ( ok )
+  . mouse over text -> hien thi nghia
+  . hien thi khong dung nghia khi click vao ? -> hint: activeating then deactivating form causes this  
+  . Xem tu phia truoc
+  . Doc tu tu dong
+  . Mouse over text -> pause
+  .( giau man hinh + D -> dau luon )
+
+  
 + doc lan luot cac tu da duoc hoc
 + o che do on tap, dang doc list tu dong -> doc 1 tu -> khong doc tu do ma doc tu ke tiep
 + xoa, hop nhat thu muc ( -> di chuyen file hinh )
