@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<users>
+  <user>
+    <id>1</id>
+    <user_name>vidaica</user_name>
+    <data_path>vidaica</data_path>
+  </user>
+  <user>
+    <id>2</id>
+    <user_name>cam</user_name>
+    <data_path>cam</data_path>
+  </user>
+</users>

@@ -68,14 +68,17 @@
     <SignManifests>true</SignManifests>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Gma.UserActivityMonitor">
-      <HintPath>..\..\code_snipets\GlobalHook\Gma.UserActivityMonitor\bin\Release\Gma.UserActivityMonitor.dll</HintPath>
+    <Reference Include="Gma.UserActivityMonitor, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\libraries\GlobalHook\Gma.UserActivityMonitor.dll</HintPath>
     </Reference>
-    <Reference Include="ICSharpCode.SharpZipLib">
-      <HintPath>..\..\CSharp-dlls\SharpZipLib\net-20\ICSharpCode.SharpZipLib.dll</HintPath>
+    <Reference Include="ICSharpCode.SharpZipLib, Version=0.86.0.518, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\libraries\SharpZipLib\net-20\ICSharpCode.SharpZipLib.dll</HintPath>
     </Reference>
-    <Reference Include="irrKlang.NET">
-      <HintPath>..\..\CSharp-dlls\IRR-Klang\irrKlang-1.3.0\bin\dotnet-1.1\irrKlang.NET.dll</HintPath>
+    <Reference Include="irrKlang.NET, Version=1.3.0.0, Culture=neutral, PublicKeyToken=a854741bd80517c7">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\libraries\IRR-Klang\irrKlang.NET.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.VisualBasic">
       <Private>False</Private>

@@ -71,7 +71,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>nG06NM22KgsWKP0twxAI+a8hKfg=</dsig:DigestValue>
+        <dsig:DigestValue>TI60DSJs0AHLYVlqMJ6ZoGUMhGE=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

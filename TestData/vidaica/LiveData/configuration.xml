@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <word_playing_pause_time>0</word_playing_pause_time>
+  <word_playing_font_size>72</word_playing_font_size>
+  <word_playing_back_color>-12550016</word_playing_back_color>
+  <word_playing_effect>false</word_playing_effect>
+  <word_playing_fore_color>-65281</word_playing_fore_color>
+  <word_playing_shadow_color>-8323073</word_playing_shadow_color>
+  <word_playing_effect_color>-16744193</word_playing_effect_color>
+  <word_playing_max_number_of_words>5</word_playing_max_number_of_words>
+  <save_word_default_category>1</save_word_default_category>
+  <word_max_length>100</word_max_length>
+  <word_playing_type>1</word_playing_type>
+  <wall_position_x>234</wall_position_x>
+  <wall_position_y>14</wall_position_y>
+  <wall_width>721</wall_width>
+  <wall_height>392</wall_height>
+</configuration>

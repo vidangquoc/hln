@@ -10,7 +10,6 @@ D:\Projects\HLN3.5\HLN\bin\Release\HLN.exe.manifest
 D:\Projects\HLN3.5\HLN\bin\Release\HLN.application
 D:\Projects\HLN3.5\HLN\bin\Release\HLN.exe
 D:\Projects\HLN3.5\HLN\bin\Release\HLN.pdb
-D:\Projects\HLN3.5\HLN\bin\Release\ICSharpCode.SharpZipLib.dll
 D:\Projects\HLN3.5\HLN\bin\Release\irrKlang.NET.dll
 D:\Projects\HLN3.5\HLN\obj\Release\ResolveAssemblyReference.cache
 D:\Projects\HLN3.5\HLN\obj\Release\HLN.CategoryForm.resources

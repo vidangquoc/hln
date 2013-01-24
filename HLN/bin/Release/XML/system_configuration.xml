@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <configuration>
-  <data_path>D:\Projects\Ewords_data</data_path>
+  <data_path>D:\Projects\HLN3.5\TestData</data_path>
   <server_domain>hoclanho.com</server_domain>
   <word_sound_url>http://hoclanho.com/windowclient/getsound?word={{{word}}}&amp;act=GetWordSound</word_sound_url>
   <word_sound_url1>http://hoclanho.com/windowclient/getsound?word={{{word}}}_1&amp;act=GetWordSound</word_sound_url1>
