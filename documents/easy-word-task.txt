@@ -4,14 +4,16 @@
 . form dang ki (ok)
 
 
-+ hien thi 1 tu len man hinh theo 1 khoang thoi gian nhat dinh ( dang lam )   
-  . ghi nho vi tri, kich thuoc cua wall ( ok )
-  . click text -> show border, activate -> khong show border ( ok )
-  . mouse over text -> hien thi nghia
-  . hien thi khong dung nghia khi click vao ? -> hint: activeating then deactivating form causes this  
-  . Xem tu phia truoc
++ tao portable chay thu -> gui cho chu Khanh
++ move associated library into project folder
+ 
+
++ hien thi 1 tu len man hinh theo 1 khoang thoi gian nhat dinh ( dang lam )
+  . mouse move -> move drawing rectangle ( ok )
+  . Xem tu phia truoc ( ok )
   . Doc tu tu dong
-  . Mouse over text -> pause
+  . Mac dinh form o goc tren ben phai, rong 500, cao 400
+  . hien thi khong dung nghia khi click vao ? -> hint: activeating then deactivating form causes this    
   .( giau man hinh + D -> dau luon )
 
   

@@ -11,6 +11,7 @@ namespace HLN
     public partial class MainForm : Form
     {
         NetworkAvailabilityChangedEventHandler networkChangeHandler = null;
+        FormTip tipForm = null;
 
         public MainForm()
         {           
@@ -100,8 +101,12 @@ namespace HLN
                 Common.theMainForm.Dispose();
             }
             if (e.ClickedItem.Name == "wall")
-            {                
-                (new FormTip()).Show();
+            {
+                if (this.tipForm == null || this.tipForm.IsDisposed)
+                {
+                    this.tipForm = new FormTip();
+                }
+                this.tipForm.Show();
             }
         }        
     }

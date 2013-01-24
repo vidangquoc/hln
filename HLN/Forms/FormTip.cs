@@ -8,6 +8,7 @@ using System.Text;
 using System.Windows.Forms;
 using HLN.Classes;
 using System.Threading;
+using Gma.UserActivityMonitor;
 
 namespace HLN.Forms
 {
@@ -32,8 +33,10 @@ namespace HLN.Forms
 
         private int InitWidth = 0;
         private int InitHeight = 0;
-        private int deltaX = -1;
-        private int deltaY = -1;
+        private int widthOfBorders = -1;// total width of borders
+        private int heightOfBorders = -1;// total heights of borders
+        private bool meaningShown = false; // flag specifying if word meaning is shown at least once
+        private Rectangle drawingRectangle = new Rectangle();
 
         private bool Initialized = false;
        
@@ -54,8 +57,9 @@ namespace HLN.Forms
             this.OrganizeComponents();
             this.BackColor = Color.Lime;
             this.TransparencyKey = Color.Lime;
-            this.panelDisplayWord.BackColor = Color.Lime;
-            this.Initialized = true;            
+            this.panelDisplayWord.BackColor = Color.Lime;            
+            HookManager.MouseMove += HookManager_MouseMove;            
+            this.Initialized = true;
         }
 
         public void ApplyConfiguration()
@@ -106,12 +110,7 @@ namespace HLN.Forms
             DisplayWordCallBack cb = new DisplayWordCallBack(DisplayWord);
             if (!this.IsDisposed) this.Invoke(cb, word);
             SetTimeToDrawWordThread.Abort();           
-        }
-        private void buttonPrevious_Click(object sender, EventArgs e)
-        {
-            if (ListOfWords.Words.Count == 0) return;
-            this.DisplayWord(this.ListOfWords.Words[CurrentWordIndex]);
-        }
+        }        
 
         private void DisplayWord(Word word)
         {                        
@@ -120,8 +119,8 @@ namespace HLN.Forms
         private void OrganizeComponents()
         {           
 
-            int innerWidth = this.Width - this.deltaX;
-            int innerHeight = this.Height - this.deltaY;
+            int innerWidth = this.Width - this.widthOfBorders;
+            int innerHeight = this.Height - this.heightOfBorders;
             if (this.FormBorderStyle == System.Windows.Forms.FormBorderStyle.None)
             {
                 innerWidth = this.Width;
@@ -153,6 +152,11 @@ namespace HLN.Forms
                 int x = Convert.ToInt32((this.panelDisplayWord.Width - size.Width) / 2);
                 int y = Convert.ToInt32((this.panelDisplayWord.Height - size.Height) / 2);
                 Utils.Draw3DText(graphics, shadowBrush, textBrush, font, word, x, y, Common.configuration.WordPlayingType, Common.configuration.WordPlayingEffect, Common.configuration.WordPlayingEffectColor, Common.configuration.WordPlayingBackColor);
+                //
+                this.drawingRectangle.X = this.Location.X + this.panelDisplayWord.Location.X + x;
+                this.drawingRectangle.Y = this.Location.Y + this.panelDisplayWord.Location.Y + y;                
+                this.drawingRectangle.Width = Convert.ToInt32(size.Width);
+                this.drawingRectangle.Height = Convert.ToInt32(size.Height);
             }
         }       
 
@@ -193,7 +197,18 @@ namespace HLN.Forms
                 this.CurrentWordIndex = 0;
             }
             this.DisplayWord(this.ListOfWords.Words[this.CurrentWordIndex]);
-        }               
+        }
+
+        private void buttonPrevious_Click(object sender, EventArgs e)
+        {
+            if (ListOfWords.Words.Count == 0) return;            
+            this.CurrentWordIndex--;
+            if (this.CurrentWordIndex < 0 )
+            {
+                this.CurrentWordIndex = this.ListOfWords.Words.Count - 1;
+            }
+            this.DisplayWord(this.ListOfWords.Words[this.CurrentWordIndex]);
+        }
 
         private void FormTip_Resize(object sender, EventArgs e)
         {
@@ -258,22 +273,21 @@ namespace HLN.Forms
             if (this.Initialized)
             {
                 this.SaveWallConfig();
+                this.SetTimeToDrawWord(100);// re-draw word so that the drawing area is updated
             }
         }
 
         private void FormTip_Activated(object sender, EventArgs e)
-        {
-            this.PauseSlide = true;            
-            if (this.deltaX == -1)
+        {            
+            if (this.widthOfBorders == -1) // when form is initialized
             {
                 this.FormBorderStyle = FormBorderStyle.SizableToolWindow;
-                this.deltaX = this.Width - this.InitWidth;
-                this.deltaY = this.Height - this.InitHeight;
+                this.widthOfBorders = this.Width - this.InitWidth;
+                this.heightOfBorders = this.Height - this.InitHeight;
                 this.OrganizeComponents();
                 this.SetTimeToDrawWord(100);
                 this.FormBorderStyle = FormBorderStyle.None;
-            }            
-            //this.SendToBack();            
+            }
         }
 
         private void FormTip_Deactivate(object sender, EventArgs e)
@@ -282,23 +296,55 @@ namespace HLN.Forms
             this.PauseSlide = false;
             this.FormBorderStyle = FormBorderStyle.None;
             this.panelControl.Visible = false;
-            this.DrawWord(this.ListOfWords.Words[this.CurrentWordIndex].EnglishWord);
+            this.labelWordMeaning.Visible = false;
             //refresh desktop
             SHChangeNotify(0x8000000, 0x1000, IntPtr.Zero, IntPtr.Zero);
-            this.SetTimeToDrawWord(100);
+            this.SetTimeToDrawWord(100);// re-draw word
         }
 
         private void panelDisplayWord_Click(object sender, EventArgs e)
         {
-            if (this.FormBorderStyle == FormBorderStyle.None)
+            if (this.FormBorderStyle == FormBorderStyle.None) // if form is not active
             {
                 this.PauseSlide = true;
                 this.FormBorderStyle = FormBorderStyle.SizableToolWindow;
                 this.panelControl.Visible = true;
                 //refresh desktop
                 SHChangeNotify(0x8000000, 0x1000, IntPtr.Zero, IntPtr.Zero);
-                this.SetTimeToDrawWord(100);
+                this.SetTimeToDrawWord(100);// re-draw word
             }
-        }       
+        }        
+
+        private void HookManager_MouseMove(object sender, MouseEventArgs e)
+        {            
+            if (ListOfWords.Words.Count == 0 || this.IsDisposed) return;
+            
+            if (drawingRectangle.Contains(Cursor.Position)) // if mouse is moving inside drawing area
+            {                                
+                this.PauseSlide = true;
+                Point point = new Point();
+                point.X = drawingRectangle.Location.X - this.Left + 18;
+                point.Y = drawingRectangle.Location.Y - this.Top - 5;
+                labelWordMeaning.Location = point;
+                Word word = this.ListOfWords.Words[this.CurrentWordIndex];
+                labelWordMeaning.Text = word.MotherLangMeaning;                
+                labelWordMeaning.Visible = true;
+                if (!this.meaningShown)
+                {
+                    this.meaningShown = true;
+                    this.SetTimeToDrawWord(100); // re-draw word
+                }
+            }
+            else // if mouse is moving ouside drawing area
+            {
+                labelWordMeaning.Visible = false;
+                if (this.FormBorderStyle == FormBorderStyle.None) // if form is not active
+                {
+                    this.PauseSlide = false;
+                }
+            }
+        }
+
+            
     }
 }
