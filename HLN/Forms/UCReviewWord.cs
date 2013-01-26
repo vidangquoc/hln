@@ -29,7 +29,7 @@ namespace HLN.Forms
         public float CurrentSoundVolum = 1;
         private int CurrentCategoryId = -1;
         private int EditedWordRealIndex = 0;
-        private bool PlaySecondSound = false;
+        private bool SlidePlaySecondSound = false;
         private bool IsMinimized = false;
         private bool IsMaximized = false;
         private bool SlideStarted = false;
@@ -289,7 +289,7 @@ namespace HLN.Forms
                 }
                                 
                 int WordIndex = -1;
-                if (!this.SlideStarted || this.PlaySecondSound)
+                if (!this.SlideStarted || this.SlidePlaySecondSound)
                 {
                     WordIndex = this.IndexTracker.Current();
                 }
@@ -315,13 +315,13 @@ namespace HLN.Forms
                     }
                 }
 
-                if (!this.PlaySecondSound && word.Sound2 != "")// if current word has two sound files
+                if (!this.SlidePlaySecondSound && word.Sound2 != "")// if current word has two sound files
                 {
-                    this.PlaySecondSound = true; //play second sound of the current word
+                    this.SlidePlaySecondSound = true; //play second sound of the current word
                 }
                 else
                 {
-                    this.PlaySecondSound = false;//play first sound of the next word
+                    this.SlidePlaySecondSound = false;//play first sound of the next word
                 }
                 Thread.Sleep(TimeSpan.FromSeconds(Common.configuration.WordPlayingPauseTime));
             }
@@ -351,10 +351,10 @@ namespace HLN.Forms
             {
                 this.DrawWord(this.displayOfWordOnScreen(word));
             }
-            this.PlayWordSound(word);            
+            this.SlidePlayWordSound(word);            
         }               
 
-        private void PlayWordSound(Word word)
+        private void SlidePlayWordSound(Word word)
         {
             if (word.Sound1 == "") // try to reload sound data first
             {
@@ -364,11 +364,11 @@ namespace HLN.Forms
             //specify which sound file to play
             byte[] soundBytes = new byte[0];
 
-            if (!this.PlaySecondSound && word.ByteSound1.Length != 0)
+            if (!this.SlidePlaySecondSound && word.ByteSound1.Length != 0)
             {                
                 soundBytes = word.ByteSound1;
             }
-            else if (this.PlaySecondSound && word.ByteSound2.Length != 0)
+            else if (this.SlidePlaySecondSound && word.ByteSound2.Length != 0)
             {                
                 soundBytes = word.ByteSound2;
             }
@@ -382,7 +382,7 @@ namespace HLN.Forms
             }
         }
 
-        private void DisplayWord2(Word word)
+        private void ManualDisplayWord(Word word)
         {
             this.SlideStarted = true;
             this.EnglishWordShown = false;
@@ -401,18 +401,12 @@ namespace HLN.Forms
             if (CurrentReviewMode == ReviewMode.EnToVi)// read out word if review mode is English to Vietnamease
             {
                 if (this.PlaySoundThread != null) this.PlaySoundThread.Abort();
-                this.PlaySoundThread = new Thread(this.PlayWordSound2);
+                this.PlaySoundThread = new Thread(this.ManualPlayWordSound);
                 this.PlaySoundThread.Start(word);
             }
-        }
+        }        
 
-        private void SetSelectedRow(int index)
-        {
-            DataGridViewCell ContentCell = (DataGridViewCell)dataGridWordList.Rows[index].Cells["Content"];
-            ContentCell.Selected = true;
-        }
-
-        private void PlayWordSound2(object inWord)
+        private void ManualPlayWordSound(object inWord)
         {
             Word word = (Word)inWord;
             if (word.Sound1 == "") // try to reload sound data first
@@ -719,7 +713,7 @@ namespace HLN.Forms
                 WordIndex = this.IndexTracker.Next();
             }
             this.RedrawRowBackColor(this.IndexTracker.GetNotMemoriedWords());
-            this.DisplayWord2(this.ListOfWords.Words[WordIndex]);
+            this.ManualDisplayWord(this.ListOfWords.Words[WordIndex]);
             Instruction.IncreaseImplementTimes("review_next_word");
         }
                 
@@ -727,7 +721,7 @@ namespace HLN.Forms
         {
             if (ListOfWords.Words.Count == 0) return;            
             int WordIndex = this.IndexTracker.Previous();
-            this.DisplayWord2(this.ListOfWords.Words[WordIndex]);
+            this.ManualDisplayWord(this.ListOfWords.Words[WordIndex]);
             Instruction.IncreaseImplementTimes("review_previous_word");
         }        
 
@@ -741,13 +735,13 @@ namespace HLN.Forms
             word.GetWordSoundBytes();
             if (this.ExampleShown) // if example is being shown, hide it and display word
             {
-                this.DisplayWord2(word);
+                this.ManualDisplayWord(word);
                 this.ExampleShown = false;
             }
             else
             {                
                 if (this.PlaySoundThread != null) this.PlaySoundThread.Abort();
-                this.PlaySoundThread = new Thread(this.PlayWordSound2);
+                this.PlaySoundThread = new Thread(this.ManualPlayWordSound);
                 this.PlaySoundThread.Start(word);
             }
             if (this.CurrentReviewMode == ReviewMode.ViToEn)
@@ -946,7 +940,7 @@ namespace HLN.Forms
             {                
                 word.GetWordSoundBytes();
                 if (this.PlaySoundThread != null) this.PlaySoundThread.Abort();
-                this.PlaySoundThread = new Thread(this.PlayWordSound2);
+                this.PlaySoundThread = new Thread(this.ManualPlayWordSound);
                 this.PlaySoundThread.Start(word);
                 this.IndexTracker.RecordNotMemorizedWord(selectedCell.RowIndex);
             }
@@ -1126,11 +1120,7 @@ namespace HLN.Forms
     }
 
     public class ReviewMode
-    {
-        //public static int WordSound = 1;
-        //public static int WordOnly = 2;
-        //public static int MeaningOnly = 3;
-        //
+    {        
         public int value { get; set; }
         public string display { get; set; }
         //

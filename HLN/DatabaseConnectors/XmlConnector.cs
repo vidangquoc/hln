@@ -586,11 +586,13 @@ namespace HLN.DatabaseConnectors
         public Configuration LoadConfiguration() 
         {            
             XElement configElem = XmlConnector.ConfigurationDom.Element("configuration");
-            if (configElem != null)
+            return this.XlementToConfiguration(configElem);
+            /*if (configElem != null)
             {
                 return this.XlementToConfiguration(configElem);
             }
-            return null;            
+            return new Configuration();
+             * */
         }
         public void SaveConfiguration(Configuration config) 
         {
@@ -790,10 +792,10 @@ namespace HLN.DatabaseConnectors
             config.SaveWordDefaultCategory = XmlUtil.GetIntValue(configElem, "save_word_default_category", config.SaveWordDefaultCategory);            
             config.WordMaxLength = XmlUtil.GetIntValue(configElem, "word_max_length", config.WordMaxLength);
             config.WordPlayingType = XmlUtil.GetIntValue(configElem, "word_playing_type", config.WordPlayingType);
-            config.WallPositionX = XmlUtil.GetIntValue(configElem, "wall_position_x", config.WallPositionX);
-            config.WallPositionY = XmlUtil.GetIntValue(configElem, "wall_position_y", config.WallPositionY);
-            config.WallWidth = XmlUtil.GetIntValue(configElem, "wall_width", config.WallWidth);
-            config.WallHeight = XmlUtil.GetIntValue(configElem, "wall_height", config.WallHeight);
+            config.WallPositionX = XmlUtil.GetDoubleValue(configElem, "wall_position_x", config.WallPositionX);
+            config.WallPositionY = XmlUtil.GetDoubleValue(configElem, "wall_position_y", config.WallPositionY);
+            config.WallWidth = XmlUtil.GetDoubleValue(configElem, "wall_width", config.WallWidth);
+            config.WallHeight = XmlUtil.GetDoubleValue(configElem, "wall_height", config.WallHeight);
             return config;
         }                
     }

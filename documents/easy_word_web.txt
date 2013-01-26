@@ -24,4 +24,3 @@ C. Mo rong
 http:/{server_domain}/windowclient/login
 http://{server_domain}/windowclient/commands
 http://{server_domain}/register
-

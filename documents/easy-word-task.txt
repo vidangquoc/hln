@@ -1,22 +1,24 @@
 + xoa danh muc (?)
 + them tu loai: dong tu, danh tu ...(?)
++ them phien am
 + tao nguoi dung
 . form dang ki (ok)
 
 
 + tao portable chay thu -> gui cho chu Khanh
-+ move associated library into project folder
  
 
 + hien thi 1 tu len man hinh theo 1 khoang thoi gian nhat dinh ( dang lam )
-  . mouse move -> move drawing rectangle ( ok )
-  . Xem tu phia truoc ( ok )
-  . Doc tu tu dong
-  . Mac dinh form o goc tren ben phai, rong 500, cao 400
+  . Khi moi moi, form bi chay len tren
+  . chinh tu, nghia -> tu
+  . man hinh thay doi do phan giai -> giu nguyen vi tri tuong doi khi khoi dong
   . hien thi khong dung nghia khi click vao ? -> hint: activeating then deactivating form causes this    
   .( giau man hinh + D -> dau luon )
+  . loi -> Attempting managed execution inside OS Loader lock. Do not attempt to run managed code inside a DllMain or image initialization function since doing so can cause the application to hang.
+  . di chuyen vi tri form ra xa goc tren man hinh sau do mo lai form, form hoi bi lech so voi vi tri ban dau
 
-  
+
++ click next 2 lan o tu dau tien
 + doc lan luot cac tu da duoc hoc
 + o che do on tap, dang doc list tu dong -> doc 1 tu -> khong doc tu do ma doc tu ke tiep
 + xoa, hop nhat thu muc ( -> di chuyen file hinh )

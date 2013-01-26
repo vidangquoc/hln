@@ -64,14 +64,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="HLN.exe" size="173056">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="HLN.exe" size="174080">
       <assemblyIdentity name="HLN" version="1.0.0.0" language="neutral" processorArchitecture="x86" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>TI60DSJs0AHLYVlqMJ6ZoGUMhGE=</dsig:DigestValue>
+        <dsig:DigestValue>bN7nhYcawesQsXzAn9loWK06+7k=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

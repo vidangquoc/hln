@@ -31,12 +31,12 @@
             this.components = new System.ComponentModel.Container();
             this.panelDisplayWord = new System.Windows.Forms.Panel();
             this.panelControl = new System.Windows.Forms.Panel();
+            this.buttonPrevious = new System.Windows.Forms.Button();
             this.buttonView = new System.Windows.Forms.Button();
             this.buttonRead = new System.Windows.Forms.Button();
             this.buttonNext = new System.Windows.Forms.Button();
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
             this.labelWordMeaning = new System.Windows.Forms.Label();
-            this.buttonPrevious = new System.Windows.Forms.Button();
             this.panelControl.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -45,8 +45,8 @@
             this.panelDisplayWord.Location = new System.Drawing.Point(4, 2);
             this.panelDisplayWord.Name = "panelDisplayWord";
             this.panelDisplayWord.Size = new System.Drawing.Size(426, 153);
-            this.panelDisplayWord.TabIndex = 0;
-            this.panelDisplayWord.Click += new System.EventHandler(this.panelDisplayWord_Click);
+            this.panelDisplayWord.TabIndex = 0;            
+            this.panelDisplayWord.MouseClick += new System.Windows.Forms.MouseEventHandler(this.panelDisplayWord_MouseClick);
             // 
             // panelControl
             // 
@@ -60,6 +60,17 @@
             this.panelControl.Size = new System.Drawing.Size(118, 25);
             this.panelControl.TabIndex = 1;
             this.panelControl.Visible = false;
+            // 
+            // buttonPrevious
+            // 
+            this.buttonPrevious.BackColor = System.Drawing.SystemColors.Control;
+            this.buttonPrevious.Location = new System.Drawing.Point(1, 1);
+            this.buttonPrevious.Name = "buttonPrevious";
+            this.buttonPrevious.Size = new System.Drawing.Size(24, 23);
+            this.buttonPrevious.TabIndex = 6;
+            this.buttonPrevious.Text = "<";
+            this.buttonPrevious.UseVisualStyleBackColor = false;
+            this.buttonPrevious.Click += new System.EventHandler(this.buttonPrevious_Click);
             // 
             // buttonView
             // 
@@ -110,17 +121,6 @@
             this.labelWordMeaning.TabIndex = 2;
             this.labelWordMeaning.Text = "labelWordMeaning";
             this.labelWordMeaning.Visible = false;
-            // 
-            // buttonPrevious
-            // 
-            this.buttonPrevious.BackColor = System.Drawing.SystemColors.Control;
-            this.buttonPrevious.Location = new System.Drawing.Point(1, 1);
-            this.buttonPrevious.Name = "buttonPrevious";
-            this.buttonPrevious.Size = new System.Drawing.Size(24, 23);
-            this.buttonPrevious.TabIndex = 6;
-            this.buttonPrevious.Text = "<";
-            this.buttonPrevious.UseVisualStyleBackColor = false;
-            this.buttonPrevious.Click += new System.EventHandler(this.buttonPrevious_Click);
             // 
             // FormTip
             // 
