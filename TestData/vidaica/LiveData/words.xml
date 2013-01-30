@@ -5,15 +5,15 @@
     <cid>1</cid>
     <ew>overturn</ew>
     <em></em>
-    <mlm>lat do</mlm>
+    <mlm>do</mlm>
     <ex></ex>
     <lk></lk>
     <lt>0</lt>
     <elt>0</elt>
     <nr>25/01/2013</nr>
     <ll>25/01/2013</ll>
-    <sn1>sounds\1\overturn_1.mp3</sn1>
-    <sn2>sounds\1\overturn_2.mp3</sn2>
+    <sn1>sounds\1\overturn.mp3</sn1>
+    <sn2></sn2>
     <im></im>
     <exs></exs>
     <mls></mls>
@@ -25,16 +25,38 @@
   <word>
     <id>2</id>
     <cid>1</cid>
-    <ew>one</ew>
+    <ew>three</ew>
     <em></em>
-    <mlm>mot</mlm>
+    <mlm>ba</mlm>
     <ex></ex>
     <lk></lk>
     <lt>0</lt>
     <elt>0</elt>
     <nr>25/01/2013</nr>
     <ll>25/01/2013</ll>
-    <sn1>sounds\1\one.mp3</sn1>
+    <sn1>sounds\1\three.mp3</sn1>
+    <sn2></sn2>
+    <im></im>
+    <exs></exs>
+    <mls></mls>
+    <gws>1</gws>
+    <ges>0</ges>
+    <at>1</at>
+    <eat>0</eat>
+  </word>
+  <word>
+    <id>3</id>
+    <cid>1</cid>
+    <ew>eleven</ew>
+    <em></em>
+    <mlm>muoi mot</mlm>
+    <ex></ex>
+    <lk></lk>
+    <lt>0</lt>
+    <elt>0</elt>
+    <nr>30/01/2013</nr>
+    <ll>30/01/2013</ll>
+    <sn1>sounds\1\eleven.mp3</sn1>
     <sn2></sn2>
     <im></im>
     <exs></exs>

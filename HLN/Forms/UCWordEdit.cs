@@ -125,6 +125,9 @@ namespace HLN.Forms
             this.CurrentWord.MotherLangMeaning = textMotherLangMeaning.Text;
             this.CurrentWord.Example = richTextExample.Text;            
             this.CurrentWord.Save();
+
+            List<Word> words = Common.DataConnector.NoSoundWordList(10, 5);
+
             Common.NeedRecalculateWordCounts = true; // set flag for recalating word counts in category tab
             //Save current category if new word is being added
             if (this.CurrentWordId == 0 && Common.configuration.SaveWordDefaultCategory != this.CurrentWord.CategoryId)

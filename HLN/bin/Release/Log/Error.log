@@ -2188,3 +2188,15 @@ System.Threading.ThreadAbortException: Thread was being aborted.
    at System.Threading.Thread.Sleep(TimeSpan timeout)
    at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 94
 HelpLink: 
+
+-----------------
+
+System.IO.IOException: The process cannot access the file 'D:\Projects\HLN3.5\TestData\vidaica\LiveData\sounds\1\eleven.mp3' because it is being used by another process.
+   at System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   at System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy)
+   at System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, FileOptions options, String msgPath, Boolean bFromProxy)
+   at System.IO.FileStream..ctor(String path, FileMode mode)
+   at HLN.Classes.Utils.WriteBytesToFile(Byte[] bytes, String filePath) in D:\Projects\HLN3.5\HLN\Classes\Utils.cs:line 82
+   at HLN.Classes.SoundProcessor.GetSoundFiles(Word word, Boolean egnoreChecking) in D:\Projects\HLN3.5\HLN\Classes\SoundProcessor.cs:line 68
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 92
+HelpLink: 

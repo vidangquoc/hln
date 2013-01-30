@@ -30,16 +30,12 @@ namespace HLN.Forms
         private Thread AutoSlideThread = null;
         private Thread SetTimeToDrawWordThread = null;
         private bool PauseSlide = false;
-        private bool SlidePlaySecondSound = false;
-        private int InitWidth = 0;
-        private int InitHeight = 0;
+        private bool SlidePlaySecondSound = false;        
         private int WidthOfBorders = -1;// total width of borders
         private int HeightOfBorders = -1;// total heights of borders
         private int TitleHeight = -1;
         private bool MeaningShown = false; // flag specifying if word meaning is shown at least once
-        private Rectangle DrawingArea = new Rectangle();
-        private double ScreenWidth = 0;
-        private double ScreenHeight = 0;        
+        private Rectangle DrawingArea;        
         private bool Initialized = false;
        
         public FormTip()
@@ -53,24 +49,14 @@ namespace HLN.Forms
             SoundEngine = new IrrKlang.ISoundEngine();            
             ListOfWords = new WordList();
             ListOfWords.GetRandomWords(20, false);
-            ListOfWords.GetWordSoundBytes(); // load sound data   
-            this.ScreenWidth = System.Windows.SystemParameters.PrimaryScreenWidth;
-            this.ScreenHeight = System.Windows.SystemParameters.PrimaryScreenHeight;            
-            this.InitWidth = this.Width;
-            this.InitHeight = this.Height;
-            this.FormBorderStyle = FormBorderStyle.SizableToolWindow; //Temporarily turn on borders for calculating values
-            this.WidthOfBorders = this.Width - this.InitWidth;
-            this.HeightOfBorders = this.Height - this.InitHeight;
-            Rectangle screenRectangle = RectangleToScreen(this.ClientRectangle);
-            this.TitleHeight = screenRectangle.Top - this.Top;
-            this.FormBorderStyle = FormBorderStyle.None;//Hide borders
+            ListOfWords.GetWordSoundBytes(); // load sound data                           
+            this.SetInitialLocationAndSize();            
             this.BackColor = Color.Lime;
             this.TransparencyKey = Color.Lime;
             this.panelDisplayWord.BackColor = Color.Lime;
             HookManager.MouseMove += HookManager_MouseMove;
-            this.ApplyConfiguration();
+            this.ApplyConfiguration();            
             this.OrganizeComponents();
-            this.SetLocation();
             this.Initialized = true;
         }
 
@@ -352,15 +338,16 @@ namespace HLN.Forms
         private void buttonView_MouseLeave(object sender, EventArgs e)
         {
             toolTip.Hide(this);
-        }
+        }        
 
         private void SaveWallConfig()
         {
             Point desktopLocation = this.DesktopLocation;
-            Common.configuration.WallPositionX = Convert.ToDouble(desktopLocation.X)/this.ScreenWidth;
-            Common.configuration.WallPositionY = Convert.ToDouble(desktopLocation.Y)/this.ScreenHeight;
-            Common.configuration.WallWidth = Convert.ToDouble(this.Bounds.Width) / this.ScreenWidth;
-            Common.configuration.WallHeight = Convert.ToDouble(this.Bounds.Height) / this.ScreenHeight;
+            Rectangle workingArea = Screen.PrimaryScreen.WorkingArea;
+            Common.configuration.WallPositionX = Convert.ToDouble(desktopLocation.X - workingArea.X) / workingArea.Width;
+            Common.configuration.WallPositionY = Convert.ToDouble(desktopLocation.Y - workingArea.Y) / workingArea.Height;
+            Common.configuration.WallWidth = Convert.ToDouble(this.Bounds.Width) / workingArea.Width;
+            Common.configuration.WallHeight = Convert.ToDouble(this.Bounds.Height) / workingArea.Height;
             Common.configuration.Save();
         }
 
@@ -381,26 +368,53 @@ namespace HLN.Forms
             }
         }        
 
-        private void SetLocation()
+        private void SetInitialLocationAndSize()
         {            
-            int width = Convert.ToInt32(Common.configuration.WallWidth * this.ScreenWidth);
-            int height = Convert.ToInt32(Common.configuration.WallHeight * this.ScreenHeight);
-            double percentX = Common.configuration.WallPositionX; // in percentage of sreen with
-            double percentY = Common.configuration.WallPositionY; // in percentage of screen height
-            if (percentX == -1000 && percentY == -1000)// default values
+            int nakedWidth = this.Width; // width of form withoud borders
+            int nakedHeight = this.Height; // width of form withoud borders
+            this.FormBorderStyle = FormBorderStyle.SizableToolWindow; // temporarily show borders
+            this.WidthOfBorders = this.Width - nakedWidth;
+            this.HeightOfBorders = this.Height - nakedHeight;
+            Rectangle screenRectangle = RectangleToScreen(this.ClientRectangle);
+            this.TitleHeight = screenRectangle.Top - this.Top;            
+            //
+            Rectangle workingArea = Screen.PrimaryScreen.WorkingArea;
+            int workingAreaWidth = workingArea.Width;
+            int workingAreaHeight = workingArea.Height;
+            //
+            int width = Convert.ToInt32(Common.configuration.WallWidth * workingAreaWidth);
+            int height = Convert.ToInt32(Common.configuration.WallHeight * workingAreaHeight);
+            width = width > workingAreaWidth ? workingAreaWidth : width; // if wall width exceeds width of working area
+            height = height > workingAreaHeight ? workingAreaHeight : height; // if wall height exceeds height of working area
+            //
+            double percentPositionX = Common.configuration.WallPositionX; // in percentage of working area
+            double percentPositionY = Common.configuration.WallPositionY; // in percentage of working area
+            if (percentPositionX == -1000 && percentPositionY == -1000)// default values
             {
-                percentX = percentY = 0.5;
+                percentPositionX = percentPositionY = 0.5;
             }
-
-            int absPositionX = Convert.ToInt32(percentX * this.ScreenWidth);
-            int absPositionY = Convert.ToInt32(percentY * this.ScreenHeight);
-            if (this.FormBorderStyle == FormBorderStyle.None)
+            int absPositionX = workingArea.X + Convert.ToInt32(percentPositionX * workingAreaWidth);
+            int absPositionY = workingArea.Y + Convert.ToInt32(percentPositionY * workingAreaHeight);
+            // if wall exceeds left/top margin of the working area
+            absPositionX = absPositionX < workingArea.X ? workingArea.X : absPositionX;
+            absPositionY = absPositionY < workingArea.Y ? workingArea.Y : absPositionY;            
+            // if wall exceeds right/bottom margin of the working area            
+            if (absPositionX + width > workingArea.X + workingArea.Width)
             {
-                absPositionY += this.TitleHeight;
-                absPositionX += this.WidthOfBorders / 2;
+                absPositionX = (workingArea.X + workingArea.Width) - width;
             }
+            
+            if (absPositionY + height > workingArea.Y + workingArea.Height)
+            {
+                absPositionY = (workingArea.Y + workingArea.Height) - height;
+            }
+            //
             this.Width = width;
-            this.Height = height;
+            this.Height = height;            
+            this.FormBorderStyle = FormBorderStyle.None;//Hide borders
+            // offset form title and borders so that text remains at the same place
+            absPositionY += this.TitleHeight;
+            absPositionX += this.WidthOfBorders / 2;
             this.DesktopLocation = new Point(absPositionX, absPositionY);
         }
 

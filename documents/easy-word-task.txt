@@ -9,15 +9,14 @@
  
 
 + hien thi 1 tu len man hinh theo 1 khoang thoi gian nhat dinh ( dang lam )
-  . Khi moi moi, form bi chay len tren
-  . chinh tu, nghia -> tu
-  . man hinh thay doi do phan giai -> giu nguyen vi tri tuong doi khi khoi dong
+  . Khong cho form nam ngoai man hinh khi khoi dong
+  . man hinh thay doi do phan giai -> giu nguyen vi tri tuong doi khi khoi dong ( kiem lai )
   . hien thi khong dung nghia khi click vao ? -> hint: activeating then deactivating form causes this    
   .( giau man hinh + D -> dau luon )
-  . loi -> Attempting managed execution inside OS Loader lock. Do not attempt to run managed code inside a DllMain or image initialization function since doing so can cause the application to hang.
-  . di chuyen vi tri form ra xa goc tren man hinh sau do mo lai form, form hoi bi lech so voi vi tri ban dau
+  . loi -> Attempting managed execution inside OS Loader lock. Do not attempt to run managed code inside a DllMain or image initialization function since doing so can cause the application to hang. 
 
 
++ loi: khi chinh tu -> khong xoa file am thanh
 + Khi notify icon dang hien thi -> shutdown may bi treo
 + click next 2 lan o tu dau tien
 + doc lan luot cac tu da duoc hoc

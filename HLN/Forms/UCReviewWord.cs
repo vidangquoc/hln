@@ -214,8 +214,8 @@ namespace HLN.Forms
             //initialize word datagrid
             dataGridWordList.Columns.Clear();            
             dataGridWordList.AutoGenerateColumns = false;
-            DataGridViewTextBoxColumn column = new DataGridViewTextBoxColumn();            
-            column.DataPropertyName = this.displayOfWordOnList();
+            DataGridViewTextBoxColumn column = new DataGridViewTextBoxColumn();
+            column.DataPropertyName = this.wordDisplayProperty();
             column.Name = "Content";
             dataGridWordList.Columns.Add(column);
 
@@ -242,13 +242,13 @@ namespace HLN.Forms
                 {
                     //display current word
                     Word word = ListOfWords.Words[this.IndexTracker.Current()];
-                    this.DrawWord(this.displayOfWordOnScreen(word));
+                    this.DrawWord(this.wordDisplay(word));
                 }
                 else 
                 {
                     //Display first word
                     Word word = ListOfWords.Words[0];
-                    this.DrawWord(this.displayOfWordOnScreen(word));
+                    this.DrawWord(this.wordDisplay(word));
                 }
                 
             }       
@@ -340,16 +340,16 @@ namespace HLN.Forms
                 }
             }                                       
             if( this.IsMinimized )
-            {                                
-                this.MiniForm.ShowWord(this.displayOfWordOnScreen(word));                
+            {
+                this.MiniForm.ShowWord(this.wordDisplay(word));                
             }
             else if (this.IsMaximized)
             {
-                this.MaxForm.ShowWord(this.displayOfWordOnScreen(word));
+                this.MaxForm.ShowWord(this.wordDisplay(word));
             }
             else 
             {
-                this.DrawWord(this.displayOfWordOnScreen(word));
+                this.DrawWord(this.wordDisplay(word));
             }
             this.SlidePlayWordSound(word);            
         }               
@@ -396,8 +396,8 @@ namespace HLN.Forms
                     ContentCell.Selected = true;
                 }
             }
-            
-            this.DrawWord(this.displayOfWordOnScreen(word));
+
+            this.DrawWord(this.wordDisplay(word));
             if (CurrentReviewMode == ReviewMode.EnToVi)// read out word if review mode is English to Vietnamease
             {
                 if (this.PlaySoundThread != null) this.PlaySoundThread.Abort();
@@ -525,7 +525,7 @@ namespace HLN.Forms
                     if (id == oldWord.Id)
                     {
                         DataGridViewCell cell = row.Cells["Content"];
-                        cell.Value = this.ListOfWords.Words[this.EditedWordRealIndex].EnglishWord;
+                        cell.Value = this.wordDisplay(this.ListOfWords.Words[this.EditedWordRealIndex]);
                     }
                 }
                 //erase sound data
@@ -538,7 +538,7 @@ namespace HLN.Forms
             }
             else
             {
-                this.DrawWord(this.displayOfWordOnScreen(this.ListOfWords.Words[this.EditedWordRealIndex]));
+                this.DrawWord(this.wordDisplay(this.ListOfWords.Words[this.EditedWordRealIndex]));
             }
             // reload sound data
             this.ListOfWords.Words[this.EditedWordRealIndex].GetWordSoundBytes();            
@@ -639,8 +639,8 @@ namespace HLN.Forms
             int id = Convert.ToInt32(cell.Value);
             Word word = new Word();
             word = word.Load(id);            
-            toolTip.Show(this.revealWord(word), Common.theMainForm, point);            
-            this.DrawWord(this.displayOfWordOnScreen(word));
+            toolTip.Show(this.revealWord(word), Common.theMainForm, point);
+            this.DrawWord(this.wordDisplay(word));
             this.IndexTracker.RecordNotMemorizedWord(e.RowIndex);
             Instruction.IncreaseImplementTimes("review_list_item_click");
         }               
@@ -961,8 +961,8 @@ namespace HLN.Forms
                     DataGridViewCell nextSelectedCell = dataGridWordList.Rows[NextSelectedIndex].Cells["Content"];
                     nextSelectedCell.Selected = true;
                     dataGridWordList.Rows[RowIndex].Visible = false;
-                    Word nextSelectedWord = this.ListOfWords.Words[nextSelectedCell.RowIndex];                    
-                    this.DrawWord(this.displayOfWordOnScreen(nextSelectedWord));
+                    Word nextSelectedWord = this.ListOfWords.Words[nextSelectedCell.RowIndex];
+                    this.DrawWord(this.wordDisplay(nextSelectedWord));
                 }
             }
             // redraw background color of rows
@@ -1077,7 +1077,7 @@ namespace HLN.Forms
             this.ExcludeDeletedWords();
         }           
         
-        private string displayOfWordOnList(){
+        private string wordDisplayProperty(){
             if (this.CurrentReviewMode == ReviewMode.EnToVi)
             {
                 return "EnglishWord";
@@ -1086,9 +1086,9 @@ namespace HLN.Forms
             {
                 return "MotherLangMeaning";
             }
-        }
+        }        
 
-        private string displayOfWordOnScreen(Word word)
+        private string wordDisplay(Word word)
         {
             if (this.CurrentReviewMode == ReviewMode.EnToVi)
             {
