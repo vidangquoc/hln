@@ -134,7 +134,7 @@
             this.MinimizeBox = false;
             this.Name = "FormTip";
             this.ShowInTaskbar = false;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;            
+            this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
             this.Deactivate += new System.EventHandler(this.FormTip_Deactivate);
             this.Load += new System.EventHandler(this.FormTip_Load);
             this.ResizeEnd += new System.EventHandler(this.FormTip_ResizeEnd);

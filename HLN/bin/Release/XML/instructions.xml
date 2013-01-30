@@ -1,6 +1,20 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <instructions>
   <instruction>
+    <group_name>review_list_item</group_name>
+    <name>review_list_item_click</name>
+    <instruction_message>Nhấp chuột để xem nghĩa của từ</instruction_message>
+    <implement_times>1</implement_times>
+    <max_implement_times>2</max_implement_times>
+  </instruction>
+  <instruction>
+    <group_name>review_list_item</group_name>
+    <name>review_list_item_right_click</name>
+    <instruction_message>Nhấp chuột phải để hiển thị menu lệnh</instruction_message>
+    <implement_times>1</implement_times>
+    <max_implement_times>2</max_implement_times>
+  </instruction>
+  <instruction>
     <group_name>review_memorized_confirm</group_name>
     <name>review_memorized_confirm</name>
     <instruction_message>Xác nhận bạn đã thuộc toàn bộ từ trong danh sách</instruction_message>

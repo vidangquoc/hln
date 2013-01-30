@@ -62,7 +62,6 @@ namespace HLN.Forms
 
         public void ApplyConfiguration()
         {            
-            //Set configuration            
             Color textColor = Color.FromArgb(Common.configuration.WordPlayingForeColor);
             this.ShadowBrush = new SolidBrush(Color.FromArgb(Common.configuration.WordPlayingShadowColor));
             this.TextBrush = new SolidBrush(textColor);
@@ -88,15 +87,22 @@ namespace HLN.Forms
         }
 
         private void AutoSlide()
-        {
-            if (this.CurrentWordIndex == -1) Thread.Sleep(100);
-            //display words in current word list
+        {                        
             while (true)
             {
                 while (PauseSlide) //if slide is paused
                 {
                     Thread.Sleep(10);
-                }                
+                }
+
+                if (!this.SlidePlaySecondSound)
+                {                    
+                    this.CurrentWordIndex++;
+                }
+                if (this.CurrentWordIndex >= this.ListOfWords.Words.Count)
+                {
+                    this.CurrentWordIndex = 0;
+                }  
 
                 Word word = this.ListOfWords.Words[this.CurrentWordIndex];
                 DisplayWordCallBack cb = new DisplayWordCallBack(SlideDisplayWord);
@@ -119,18 +125,14 @@ namespace HLN.Forms
                 }
                 else
                 {
-                    this.SlidePlaySecondSound = false;//play first sound of the next word
+                    this.SlidePlaySecondSound = false;//next loop -> play first sound of the next word
                 }
 
                 if (!this.SlidePlaySecondSound)
                 {
                     Thread.Sleep(TimeSpan.FromSeconds(2));
-                    this.CurrentWordIndex++;
                 }
-                if (this.CurrentWordIndex >= this.ListOfWords.Words.Count)
-                {
-                    this.CurrentWordIndex = 0;
-                }                
+    
             }
         }
         private void SetTimeToDrawWord(int milliseconds = 1000)
@@ -402,8 +404,7 @@ namespace HLN.Forms
             if (absPositionX + width > workingArea.X + workingArea.Width)
             {
                 absPositionX = (workingArea.X + workingArea.Width) - width;
-            }
-            
+            }            
             if (absPositionY + height > workingArea.Y + workingArea.Height)
             {
                 absPositionY = (workingArea.Y + workingArea.Height) - height;
@@ -412,7 +413,7 @@ namespace HLN.Forms
             this.Width = width;
             this.Height = height;            
             this.FormBorderStyle = FormBorderStyle.None;//Hide borders
-            // offset form title and borders so that text remains at the same place
+            // offset form title and borders so that displayed word remains at the same place
             absPositionY += this.TitleHeight;
             absPositionX += this.WidthOfBorders / 2;
             this.DesktopLocation = new Point(absPositionX, absPositionY);
@@ -476,10 +477,10 @@ namespace HLN.Forms
                 {
                     this.MeaningShown = true;
                     this.SetTimeToDrawWord(100); // re-draw word
-                }
+                }                
             }
             else // if mouse is moving ouside drawing area
-            {
+            {                
                 labelWordMeaning.Visible = false;
                 if (this.FormBorderStyle == FormBorderStyle.None) // if form is not active
                 {

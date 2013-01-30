@@ -2200,3 +2200,27 @@ System.IO.IOException: The process cannot access the file 'D:\Projects\HLN3.5\Te
    at HLN.Classes.SoundProcessor.GetSoundFiles(Word word, Boolean egnoreChecking) in D:\Projects\HLN3.5\HLN\Classes\SoundProcessor.cs:line 68
    at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 92
 HelpLink: 
+
+-----------------
+
+System.IO.IOException: Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host. ---> System.Net.Sockets.SocketException: An existing connection was forcibly closed by the remote host
+   at System.Net.Sockets.Socket.Receive(Byte[] buffer, Int32 offset, Int32 size, SocketFlags socketFlags)
+   at System.Net.Sockets.NetworkStream.Read(Byte[] buffer, Int32 offset, Int32 size)
+   --- End of inner exception stack trace ---
+   at System.Net.ConnectStream.Read(Byte[] buffer, Int32 offset, Int32 size)
+   at System.IO.Stream.ReadByte()
+   at System.IO.BinaryReader.ReadByte()
+   at HLN.Classes.Utils.GetUrlContent(String url, Encoding encoding, Int32 timeOut) in D:\Projects\HLN3.5\HLN\Classes\Utils.cs:line 69
+   at HLN.Classes.SoundSource.GetWord(String word) in D:\Projects\HLN3.5\HLN\Classes\SoundSource.cs:line 42
+   at HLN.Classes.SoundProcessor.GetSoundData(String word) in D:\Projects\HLN3.5\HLN\Classes\SoundProcessor.cs:line 117
+   at HLN.Classes.SoundProcessor.GetSoundFiles(Word word, Boolean egnoreChecking) in D:\Projects\HLN3.5\HLN\Classes\SoundProcessor.cs:line 44
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 92
+HelpLink: 
+
+-----------------
+
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.SleepInternal(Int32 millisecondsTimeout)
+   at System.Threading.Thread.Sleep(TimeSpan timeout)
+   at HLN.Program.GetSounds() in D:\Projects\HLN3.5\HLN\Program.cs:line 94
+HelpLink: 
