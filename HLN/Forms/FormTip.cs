@@ -13,10 +13,7 @@ using Gma.UserActivityMonitor;
 namespace HLN.Forms
 {
     public partial class FormTip : Form
-    {
-        [System.Runtime.InteropServices.DllImport("Shell32.dll")]
-        private static extern int SHChangeNotify(int eventId, int flags, IntPtr item1, IntPtr item2);
- 
+    {        
         delegate void DisplayWordCallBack(Word word);
         delegate void PlaySoundCallBack(byte[] soundBytes);
         private IrrKlang.ISoundEngine SoundEngine;
@@ -366,7 +363,7 @@ namespace HLN.Forms
             if (this.Initialized && this.FormBorderStyle == FormBorderStyle.SizableToolWindow)
             {                
                 this.SaveWallConfig();
-                this.SetTimeToDrawWord(100);// re-draw word so that the drawing area is updated
+                this.SetTimeToDrawWord(200);// re-draw word so that the drawing area is updated                
             }
         }        
 
@@ -424,14 +421,14 @@ namespace HLN.Forms
             if (ListOfWords.Words.Count == 0) return;
             if (this.FormBorderStyle == FormBorderStyle.SizableToolWindow)
             {
+                this.Hide(); // hide
                 this.PauseSlide = false;
                 this.FormBorderStyle = FormBorderStyle.None;                
                 this.panelControl.Visible = false;
                 this.labelWordMeaning.Visible = false;                                
-                this.Location = new Point(this.Location.X + this.WidthOfBorders/2, this.Location.Y + this.TitleHeight);
-                //refresh desktop
-                SHChangeNotify(0x8000000, 0x1000, IntPtr.Zero, IntPtr.Zero);
-                this.SetTimeToDrawWord(100);// re-draw word
+                this.Location = new Point(this.Location.X + this.WidthOfBorders/2, this.Location.Y + this.TitleHeight); // move
+                this.Show();// show ( hide -> move -> show -> keep the desktop clean )
+                this.DrawWord( this.ListOfWords.Words[this.CurrentWordIndex] );                
             }
         }               
 
@@ -442,14 +439,13 @@ namespace HLN.Forms
             {
                 if (this.FormBorderStyle == FormBorderStyle.None) // if form is not active
                 {
+                    this.Hide();// hide
                     this.PauseSlide = true;
                     this.FormBorderStyle = FormBorderStyle.SizableToolWindow;
-                    this.panelControl.Visible = true;
-                    this.Location = new Point(this.Location.X - this.WidthOfBorders/2 , this.Location.Y - this.TitleHeight );                    
-                    //refresh desktop
-                    SHChangeNotify(0x8000000, 0x1000, IntPtr.Zero, IntPtr.Zero);
-                    this.SetTimeToDrawWord(100);// re-draw word
-                    //                    
+                    this.panelControl.Visible = true;                    
+                    this.Location = new Point(this.Location.X - this.WidthOfBorders/2 , this.Location.Y - this.TitleHeight ); // move
+                    this.Show(); // show ( hide -> move -> show -> keep the desktop clean )
+                    this.DrawWord(this.ListOfWords.Words[this.CurrentWordIndex]);                    
                 }
             }
             else if (e.Button == MouseButtons.Right)
