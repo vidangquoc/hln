@@ -11,8 +11,8 @@
   <save_word_default_category>1</save_word_default_category>
   <word_max_length>100</word_max_length>
   <word_playing_type>1</word_playing_type>
-  <wall_position_x>0.2353515625</wall_position_x>
-  <wall_position_y>0.13020833333333334</wall_position_y>
-  <wall_width>0.5234375</wall_width>
-  <wall_height>0.609375</wall_height>
+  <wall_position_x>0.279296875</wall_position_x>
+  <wall_position_y>0.23958333333333334</wall_position_y>
+  <wall_width>0.5673828125</wall_width>
+  <wall_height>0.3984375</wall_height>
 </configuration>

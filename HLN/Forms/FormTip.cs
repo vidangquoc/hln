@@ -21,9 +21,9 @@ namespace HLN.Forms
         delegate void PlaySoundCallBack(byte[] soundBytes);
         private IrrKlang.ISoundEngine SoundEngine;
         private IrrKlang.ISound CurrentPlayingSound;
-        private Graphics graphics = null;
-        private SolidBrush textBrush = null;
-        private SolidBrush shadowBrush = null;
+        private Graphics Graphics = null;
+        private SolidBrush TextBrush = null;
+        private SolidBrush ShadowBrush = null;
         private WordList ListOfWords = null;
         private int CurrentWordIndex = 0;
         private Thread PlaySoundThread = null;
@@ -31,17 +31,15 @@ namespace HLN.Forms
         private Thread SetTimeToDrawWordThread = null;
         private bool PauseSlide = false;
         private bool SlidePlaySecondSound = false;
-
         private int InitWidth = 0;
         private int InitHeight = 0;
-        private int widthOfBorders = -1;// total width of borders
-        private int heightOfBorders = -1;// total heights of borders
-        private int titleHeight = -1;
-        private bool meaningShown = false; // flag specifying if word meaning is shown at least once
-        private Rectangle drawingRectangle = new Rectangle();
+        private int WidthOfBorders = -1;// total width of borders
+        private int HeightOfBorders = -1;// total heights of borders
+        private int TitleHeight = -1;
+        private bool MeaningShown = false; // flag specifying if word meaning is shown at least once
+        private Rectangle DrawingArea = new Rectangle();
         private double ScreenWidth = 0;
-        private double ScreehHeight = 0;
-
+        private double ScreenHeight = 0;        
         private bool Initialized = false;
        
         public FormTip()
@@ -57,35 +55,40 @@ namespace HLN.Forms
             ListOfWords.GetRandomWords(20, false);
             ListOfWords.GetWordSoundBytes(); // load sound data   
             this.ScreenWidth = System.Windows.SystemParameters.PrimaryScreenWidth;
-            this.ScreehHeight = System.Windows.SystemParameters.PrimaryScreenHeight;
-            this.ApplyConfiguration();
+            this.ScreenHeight = System.Windows.SystemParameters.PrimaryScreenHeight;            
             this.InitWidth = this.Width;
             this.InitHeight = this.Height;
-            this.OrganizeComponents();
+            this.FormBorderStyle = FormBorderStyle.SizableToolWindow; //Temporarily turn on borders for calculating values
+            this.WidthOfBorders = this.Width - this.InitWidth;
+            this.HeightOfBorders = this.Height - this.InitHeight;
+            Rectangle screenRectangle = RectangleToScreen(this.ClientRectangle);
+            this.TitleHeight = screenRectangle.Top - this.Top;
+            this.FormBorderStyle = FormBorderStyle.None;//Hide borders
             this.BackColor = Color.Lime;
             this.TransparencyKey = Color.Lime;
             this.panelDisplayWord.BackColor = Color.Lime;
-            HookManager.MouseMove += HookManager_MouseMove;                                     
+            HookManager.MouseMove += HookManager_MouseMove;
+            this.ApplyConfiguration();
+            this.OrganizeComponents();
+            this.SetLocation();
             this.Initialized = true;
         }
 
         public void ApplyConfiguration()
-        {
-            //position word wall           
-            this.SetLocation();
+        {            
             //Set configuration            
             Color textColor = Color.FromArgb(Common.configuration.WordPlayingForeColor);
-            this.shadowBrush = new SolidBrush(Color.FromArgb(Common.configuration.WordPlayingShadowColor));
-            this.textBrush = new SolidBrush(textColor);
+            this.ShadowBrush = new SolidBrush(Color.FromArgb(Common.configuration.WordPlayingShadowColor));
+            this.TextBrush = new SolidBrush(textColor);
             this.panelDisplayWord.Font = Utils.ChangeFontSize(this.Font, Common.configuration.WordPlayingFontSize);
-            graphics = this.panelDisplayWord.CreateGraphics();            
+            this.Graphics = this.panelDisplayWord.CreateGraphics();            
         }
 
         private void OrganizeComponents()
         {
 
-            int innerWidth = this.Width - this.widthOfBorders;
-            int innerHeight = this.Height - this.heightOfBorders;
+            int innerWidth = this.Width - this.WidthOfBorders;
+            int innerHeight = this.Height - this.HeightOfBorders;
             if (this.FormBorderStyle == System.Windows.Forms.FormBorderStyle.None)
             {
                 innerWidth = this.Width;
@@ -93,8 +96,8 @@ namespace HLN.Forms
             }
             this.panelDisplayWord.SetBounds(0, 0, innerWidth, innerHeight);
             this.panelControl.SetBounds((innerWidth - panelControl.Width) / 2, panelDisplayWord.Height - this.panelControl.Height, this.panelControl.Width, this.panelControl.Height);
-            if (this.graphics != null) this.graphics.Dispose();
-            this.graphics = panelDisplayWord.CreateGraphics();
+            if (this.Graphics != null) this.Graphics.Dispose();
+            this.Graphics = panelDisplayWord.CreateGraphics();
             if (ListOfWords.Words.Count > 0) this.DrawWord(this.ListOfWords.Words[CurrentWordIndex]);
         }
 
@@ -203,9 +206,9 @@ namespace HLN.Forms
         {
             Font font = this.panelDisplayWord.Font;
             //calculate form size
-            SizeF size = graphics.MeasureString(word, font);
+            SizeF size = this.Graphics.MeasureString(word, font);
             //clear graphic interface            
-            graphics.Clear(Color.Lime);
+            this.Graphics.Clear(Color.Lime);
             if (word != "")
             {
                 //draw string                        
@@ -213,16 +216,16 @@ namespace HLN.Forms
                 {
                     int fontSize = Convert.ToInt32(this.panelDisplayWord.Width * font.Size / size.Width);
                     font = Utils.ChangeFontSize(font, fontSize);
-                    size = graphics.MeasureString(word, font);
+                    size = this.Graphics.MeasureString(word, font);
                 }
                 int x = Convert.ToInt32((this.panelDisplayWord.Width - size.Width) / 2);
                 int y = Convert.ToInt32((this.panelDisplayWord.Height - size.Height) / 2);
-                Utils.Draw3DText(graphics, shadowBrush, textBrush, font, word, x, y, Common.configuration.WordPlayingType, Common.configuration.WordPlayingEffect, Common.configuration.WordPlayingEffectColor, Common.configuration.WordPlayingBackColor);
+                Utils.Draw3DText(this.Graphics, ShadowBrush, this.TextBrush, font, word, x, y, Common.configuration.WordPlayingType, Common.configuration.WordPlayingEffect, Common.configuration.WordPlayingEffectColor, Common.configuration.WordPlayingBackColor);
                 //
-                this.drawingRectangle.X = this.Location.X + this.panelDisplayWord.Location.X + x;
-                this.drawingRectangle.Y = this.Location.Y + this.panelDisplayWord.Location.Y + y;                
-                this.drawingRectangle.Width = Convert.ToInt32(size.Width);
-                this.drawingRectangle.Height = Convert.ToInt32(size.Height);
+                this.DrawingArea.X = this.Location.X + this.panelDisplayWord.Location.X + x;
+                this.DrawingArea.Y = this.Location.Y + this.panelDisplayWord.Location.Y + y;                
+                this.DrawingArea.Width = Convert.ToInt32(size.Width);
+                this.DrawingArea.Height = Convert.ToInt32(size.Height);
             }
         }       
 
@@ -355,9 +358,9 @@ namespace HLN.Forms
         {
             Point desktopLocation = this.DesktopLocation;
             Common.configuration.WallPositionX = Convert.ToDouble(desktopLocation.X)/this.ScreenWidth;
-            Common.configuration.WallPositionY = Convert.ToDouble(desktopLocation.Y)/this.ScreehHeight;
+            Common.configuration.WallPositionY = Convert.ToDouble(desktopLocation.Y)/this.ScreenHeight;
             Common.configuration.WallWidth = Convert.ToDouble(this.Bounds.Width) / this.ScreenWidth;
-            Common.configuration.WallHeight = Convert.ToDouble(this.Bounds.Height) / this.ScreehHeight;
+            Common.configuration.WallHeight = Convert.ToDouble(this.Bounds.Height) / this.ScreenHeight;
             Common.configuration.Save();
         }
 
@@ -376,42 +379,29 @@ namespace HLN.Forms
                 this.SaveWallConfig();
                 this.SetTimeToDrawWord(100);// re-draw word so that the drawing area is updated
             }
-        }
-
-        private void FormTip_Activated(object sender, EventArgs e)
-        {            
-            if (this.widthOfBorders == -1) // when form is initialized
-            {
-                this.FormBorderStyle = FormBorderStyle.SizableToolWindow;
-                this.widthOfBorders = this.Width - this.InitWidth;
-                this.heightOfBorders = this.Height - this.InitHeight;
-                Rectangle screenRectangle = RectangleToScreen(this.ClientRectangle);
-                this.titleHeight = screenRectangle.Top - this.Top;                
-                this.FormBorderStyle = FormBorderStyle.None;                
-            }
-        }
+        }        
 
         private void SetLocation()
         {            
             int width = Convert.ToInt32(Common.configuration.WallWidth * this.ScreenWidth);
-            int height = Convert.ToInt32(Common.configuration.WallHeight * this.ScreehHeight);
-            double positionX = Common.configuration.WallPositionX;
-            double positionY = Common.configuration.WallPositionY;
-            if (positionX == -1000 && positionY == -1000)// default values
+            int height = Convert.ToInt32(Common.configuration.WallHeight * this.ScreenHeight);
+            double percentX = Common.configuration.WallPositionX; // in percentage of sreen with
+            double percentY = Common.configuration.WallPositionY; // in percentage of screen height
+            if (percentX == -1000 && percentY == -1000)// default values
             {
-                positionX = positionY = 0.5;
+                percentX = percentY = 0.5;
             }
 
-            int locationX = Convert.ToInt32(positionX * this.ScreenWidth);
-            int locationY = Convert.ToInt32(positionY * this.ScreehHeight);
+            int absPositionX = Convert.ToInt32(percentX * this.ScreenWidth);
+            int absPositionY = Convert.ToInt32(percentY * this.ScreenHeight);
             if (this.FormBorderStyle == FormBorderStyle.None)
             {
-                locationY += this.titleHeight;
-                locationX += this.widthOfBorders / 2;
+                absPositionY += this.TitleHeight;
+                absPositionX += this.WidthOfBorders / 2;
             }
             this.Width = width;
             this.Height = height;
-            this.DesktopLocation = new Point(locationX, locationY);
+            this.DesktopLocation = new Point(absPositionX, absPositionY);
         }
 
         private void FormTip_Deactivate(object sender, EventArgs e)
@@ -423,7 +413,7 @@ namespace HLN.Forms
                 this.FormBorderStyle = FormBorderStyle.None;                
                 this.panelControl.Visible = false;
                 this.labelWordMeaning.Visible = false;                                
-                this.Location = new Point(this.Location.X + this.widthOfBorders/2, this.Location.Y + this.titleHeight);
+                this.Location = new Point(this.Location.X + this.WidthOfBorders/2, this.Location.Y + this.TitleHeight);
                 //refresh desktop
                 SHChangeNotify(0x8000000, 0x1000, IntPtr.Zero, IntPtr.Zero);
                 this.SetTimeToDrawWord(100);// re-draw word
@@ -440,7 +430,7 @@ namespace HLN.Forms
                     this.PauseSlide = true;
                     this.FormBorderStyle = FormBorderStyle.SizableToolWindow;
                     this.panelControl.Visible = true;
-                    this.Location = new Point(this.Location.X - this.widthOfBorders/2 , this.Location.Y - this.titleHeight );                    
+                    this.Location = new Point(this.Location.X - this.WidthOfBorders/2 , this.Location.Y - this.TitleHeight );                    
                     //refresh desktop
                     SHChangeNotify(0x8000000, 0x1000, IntPtr.Zero, IntPtr.Zero);
                     this.SetTimeToDrawWord(100);// re-draw word
@@ -458,19 +448,19 @@ namespace HLN.Forms
         {            
             if (ListOfWords.Words.Count == 0 || this.IsDisposed) return;
             
-            if (drawingRectangle.Contains(Cursor.Position)) // if mouse is moving inside drawing area
+            if (DrawingArea.Contains(Cursor.Position)) // if mouse is moving inside drawing area
             {                                
                 this.PauseSlide = true;
                 Point point = new Point();
-                point.X = drawingRectangle.Location.X - this.Left + 18;
-                point.Y = drawingRectangle.Location.Y - this.Top - 10;
+                point.X = DrawingArea.Location.X - this.Left + 18;
+                point.Y = DrawingArea.Location.Y - this.Top - 10;
                 labelWordMeaning.Location = point;
                 Word word = this.ListOfWords.Words[this.CurrentWordIndex];
                 labelWordMeaning.Text = word.MotherLangMeaning;                
                 labelWordMeaning.Visible = true;
-                if (!this.meaningShown)
+                if (!this.MeaningShown)
                 {
-                    this.meaningShown = true;
+                    this.MeaningShown = true;
                     this.SetTimeToDrawWord(100); // re-draw word
                 }
             }

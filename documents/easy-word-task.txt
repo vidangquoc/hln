@@ -18,6 +18,7 @@
   . di chuyen vi tri form ra xa goc tren man hinh sau do mo lai form, form hoi bi lech so voi vi tri ban dau
 
 
++ Khi notify icon dang hien thi -> shutdown may bi treo
 + click next 2 lan o tu dau tien
 + doc lan luot cac tu da duoc hoc
 + o che do on tap, dang doc list tu dong -> doc 1 tu -> khong doc tu do ma doc tu ke tiep

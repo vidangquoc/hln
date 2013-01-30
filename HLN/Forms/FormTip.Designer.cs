@@ -45,7 +45,7 @@
             this.panelDisplayWord.Location = new System.Drawing.Point(4, 2);
             this.panelDisplayWord.Name = "panelDisplayWord";
             this.panelDisplayWord.Size = new System.Drawing.Size(426, 153);
-            this.panelDisplayWord.TabIndex = 0;            
+            this.panelDisplayWord.TabIndex = 0;
             this.panelDisplayWord.MouseClick += new System.Windows.Forms.MouseEventHandler(this.panelDisplayWord_MouseClick);
             // 
             // panelControl
@@ -134,8 +134,7 @@
             this.MinimizeBox = false;
             this.Name = "FormTip";
             this.ShowInTaskbar = false;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
-            this.Activated += new System.EventHandler(this.FormTip_Activated);
+            this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;            
             this.Deactivate += new System.EventHandler(this.FormTip_Deactivate);
             this.Load += new System.EventHandler(this.FormTip_Load);
             this.ResizeEnd += new System.EventHandler(this.FormTip_ResizeEnd);
