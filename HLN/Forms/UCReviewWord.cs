@@ -855,11 +855,7 @@ namespace HLN.Forms
         private void buttonView_MouseLeave(object sender, EventArgs e)
         {
             if (ListOfWords.Words.Count == 0) return;
-            toolTip.Hide(Common.theMainForm);
-            /*panelWordExample.Visible = false;
-            Word word = this.GetSelectedWord();
-            this.DrawWord(word.EnglishWord);
-            toolTip.Hide(Common.theMainForm);*/
+            toolTip.Hide(Common.theMainForm);            
         }
         private void buttonAlreadyLearnt_Click(object sender, EventArgs e)
         {
@@ -873,10 +869,11 @@ namespace HLN.Forms
                 buttonAlreadyLearnt.Enabled = false;
                 this.DisplayListOfWords(true);
                 Instruction.IncreaseImplementTimes("review_memorized_confirm");
+                Common.DataConnector.SaveWordData();
             }
         }
 
-        private void pictureBox1_Click(object sender, EventArgs e)
+        private void pictureBoxShowAdd_Click(object sender, EventArgs e)
         {
             System.Diagnostics.Process.Start(Common.SystemConfiguration.AdLink);
         }
@@ -1047,9 +1044,9 @@ namespace HLN.Forms
             //this.MouseOverWordList = false;
         }
 
-        private void contextMenuStripSelectReviewMode_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        /*private void contextMenuStripSelectReviewMode_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {
-            /*if (e.ClickedItem.Name == "WordSound")
+            if (e.ClickedItem.Name == "WordSound")
             {
                 this.ReviewMode = ReviewModes.WordSound;                
                 //this.contextMenuStripSelectReviewMode.Items["WordSound"].Select = true;
@@ -1066,9 +1063,9 @@ namespace HLN.Forms
             else if (e.ClickedItem.Name == "SoundOnly")
             {
                 this.ReviewMode = ReviewModes.SounOnly;
-            }*/
+            }
 
-        }
+        }*/
 
         private void comboBoxReviewMode_SelectedIndexChanged(object sender, EventArgs e)
         {

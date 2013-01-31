@@ -12,6 +12,8 @@ namespace HLN
     {
         NetworkAvailabilityChangedEventHandler networkChangeHandler = null;
         FormTip tipForm = null;
+        private static int WM_QUERYENDSESSION = 0x11;
+        private static bool systemShutdown = false;
 
         public MainForm()
         {           
@@ -40,15 +42,7 @@ namespace HLN
         private void NetworkChange_NetworkAvailabilityChanged(object sender, NetworkAvailabilityEventArgs e)
         {
             Common.NetworkAvailable = e.IsAvailable;            
-        }
-
-        protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
-        {
-            this.ucReviewWord.ParentFormClosing();
-            NetworkChange.NetworkAvailabilityChanged -= networkChangeHandler;
-            //save data
-            Common.DataConnector.SaveWordData();
-        }                     
+        }                
 
         private void newWord_Enter(object sender, EventArgs e)
         {
@@ -84,21 +78,32 @@ namespace HLN
         }
 
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
-        {            
-            this.Hide();
-            e.Cancel = true; // this cancels the close event.
+        {
+            if (e.CloseReason == CloseReason.WindowsShutDown)
+            {                
+                Common.DataConnector.SaveWordData();
+            }
+            else
+            {
+                this.Hide();
+                e.Cancel = true; // this cancels the close event.
+            }
         }        
 
         private void notifyIcon_DoubleClick(object sender, EventArgs e)
-        {            
-            Common.theMainForm.Show();
+        {
+            this.Show();
         }
 
         private void contextMenuStrip_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {            
             if (e.ClickedItem.Name == "exit")
             {
-                Common.theMainForm.Dispose();
+                this.ucReviewWord.ParentFormClosing();
+                NetworkChange.NetworkAvailabilityChanged -= networkChangeHandler;
+                //save data
+                Common.DataConnector.SaveWordData();                
+                this.Dispose();
             }
             if (e.ClickedItem.Name == "wall")
             {

@@ -12,13 +12,11 @@
   . Khong cho form nam ngoai man hinh khi khoi dong ( ook )
   . man hinh thay doi do phan giai -> giu nguyen vi tri tuong doi khi khoi dong ( ook )
   .( giau man hinh + D -> dau luon )
-  . loi -> Attempting managed execution inside OS Loader lock. Do not attempt to run managed code inside a DllMain or image initialization function since doing so can cause the application to hang. 
+  . hien thi tu hien tai/tong so tu ( tu dau tien -> so thu tu to nhat ) ( working )
+  
 
 
-+ Khi notify icon dang hien thi -> shutdown may bi treo
-+ loi: khi chinh tu -> khong xoa file am thanh
 + click next 2 lan o tu dau tien
-+ doc lan luot cac tu da duoc hoc
 + o che do on tap, dang doc list tu dong -> doc 1 tu -> khong doc tu do ma doc tu ke tiep
 + xoa, hop nhat thu muc ( -> di chuyen file hinh )
 + xoa tu -> file hinh

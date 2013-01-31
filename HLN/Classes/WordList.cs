@@ -36,8 +36,9 @@ namespace HLN.Classes
             this.Words = Common.DataConnector.GetRandomWords(wordNum, excludeNewWords);
         }
 
-        public void UpdateLeartTime(Dictionary<int, int> NotRecalledTimes = null) 
+        public void UpdateLeartTime(Dictionary<int, int> NotRecalledTimes = null ) 
         {
+            if (NotRecalledTimes == null) NotRecalledTimes = new Dictionary<int, int>();
             foreach (Word word in this.Words) 
             {
                 Word freshWord = word.Load(word.Id);
@@ -104,6 +105,16 @@ namespace HLN.Classes
         public void Shuffle()
         {            
             Utils.Shuffle(this.Words);
-        }        
+        }
+
+        public int Count()
+        {
+            return this.Words.Count();
+        }
+
+        public bool IsEmpty()
+        {
+            return (this.Words.Count == 0);
+        }
     }
 }

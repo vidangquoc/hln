@@ -19,6 +19,8 @@
                 if (this.graphics != null) this.graphics.Dispose();
                 if (this.textBrush != null) this.textBrush.Dispose();
                 if (this.shadowBrush != null) this.shadowBrush.Dispose();
+                if (this.playWordThread != null) this.playWordThread.Abort();
+                if (this.PlaySoundThread != null) this.PlaySoundThread.Abort();
             }
             base.Dispose(disposing);
         }
@@ -281,7 +283,7 @@
             this.pictureBoxShowAdd.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.pictureBoxShowAdd.TabIndex = 22;
             this.pictureBoxShowAdd.TabStop = false;
-            this.pictureBoxShowAdd.Click += new System.EventHandler(this.pictureBox1_Click);
+            this.pictureBoxShowAdd.Click += new System.EventHandler(this.pictureBoxShowAdd_Click);
             // 
             // richTextBoxWordExampleFull
             // 
