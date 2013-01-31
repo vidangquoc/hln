@@ -49,7 +49,7 @@ namespace HLN.Forms
             this.BackColor = Color.Lime;
             this.TransparencyKey = Color.Lime;
             this.panelDisplayWord.BackColor = Color.Lime;
-            HookManager.MouseMove += HookManager_MouseMove;
+            HookManager.MouseMove += HookManager_MouseMove;            
             this.ApplyConfiguration();            
             this.OrganizeComponents();
             this.Initialized = true;
@@ -102,10 +102,10 @@ namespace HLN.Forms
                 {                    
                     this.CurrentWordIndex++;
                 }
-                if (this.CurrentWordIndex >= this.ListOfWords.Words.Count)
+                if (this.CurrentWordIndex >= this.WordCount())
                 {
                     this.CurrentWordIndex = 0;
-                }  
+                }
 
                 Word word = this.CurrentWord();
                 DisplayWordCallBack cb = new DisplayWordCallBack(SlideDisplayWord);
@@ -128,14 +128,15 @@ namespace HLN.Forms
                 }
                 else
                 {
-                    this.SlidePlaySecondSound = false;//next loop -> play first sound of the next word
+                    this.SlidePlaySecondSound = false;//next loop -> play first sound of the next word                    
                 }
+
 
                 if (!this.SlidePlaySecondSound)
                 {
-                    Thread.Sleep(TimeSpan.FromSeconds(2));
+                    Thread.Sleep(TimeSpan.FromSeconds(2));                    
                 }
-    
+                
             }
         }
         private void SetTimeToDrawWord(int milliseconds = 1000)
@@ -277,7 +278,7 @@ namespace HLN.Forms
         {
             if (ListOfWords.IsEmpty()) return;
             this.CurrentWordIndex++;
-            if (this.CurrentWordIndex >= this.ListOfWords.Words.Count)
+            if (this.CurrentWordIndex >= this.WordCount())
             {                
                 this.CurrentWordIndex = 0;
             }
@@ -291,7 +292,7 @@ namespace HLN.Forms
             this.CurrentWordIndex--;
             if (this.CurrentWordIndex < 0 )
             {
-                this.CurrentWordIndex = this.ListOfWords.Count() - 1;
+                this.CurrentWordIndex = this.WordCount() - 1;
             }
             this.DrawCurrentWord();            
             this.ThreadManualPlayWordSound(this.CurrentWord());            
@@ -306,6 +307,7 @@ namespace HLN.Forms
 
         private void FormTip_Resize(object sender, EventArgs e)
         {
+            this.Show();
             if (this.Initialized)
             {
                 this.OrganizeComponents();                
@@ -323,8 +325,7 @@ namespace HLN.Forms
 
         private void buttonRead_Click(object sender, EventArgs e)
         {
-            if (ListOfWords.IsEmpty()) return;
-            //Word word = this.ListOfWords.Words[this.CurrentWordIndex];
+            if (ListOfWords.IsEmpty()) return;            
             this.ThreadManualPlayWordSound(this.CurrentWord());
         }
 
@@ -333,8 +334,7 @@ namespace HLN.Forms
             if (ListOfWords.IsEmpty()) return;
             Point point = new Point();
             point.X = Cursor.Position.X - this.Left;
-            point.Y = Cursor.Position.Y - this.Top - 30;
-            //Word word = this.ListOfWords.Words[this.CurrentWordIndex];
+            point.Y = Cursor.Position.Y - this.Top - 30;            
             toolTip.Show(this.CurrentWord().MotherLangMeaning, this, point);
         }
 
@@ -453,8 +453,7 @@ namespace HLN.Forms
                 }
             }
             else if (e.Button == MouseButtons.Right)
-            {
-                //Word word = this.ListOfWords.Words[this.CurrentWordIndex];
+            {                
                 this.ManualPlayWordSound(this.CurrentWord());
             }
         }
@@ -469,8 +468,7 @@ namespace HLN.Forms
                 Point point = new Point();
                 point.X = DrawingArea.Location.X - this.Left + 18;
                 point.Y = DrawingArea.Location.Y - this.Top - 10;
-                labelWordMeaning.Location = point;
-                //Word word = this.ListOfWords.Words[this.CurrentWordIndex];
+                labelWordMeaning.Location = point;                
                 labelWordMeaning.Text = this.CurrentWord().MotherLangMeaning;                
                 labelWordMeaning.Visible = true;
                 if (!this.MeaningShown)
@@ -487,7 +485,7 @@ namespace HLN.Forms
                     this.PauseSlide = false;
                 }
             }
-        }
+        }        
 
         private void buttonAlreadyMemorized_Click(object sender, EventArgs e)
         {
@@ -508,14 +506,18 @@ namespace HLN.Forms
         }
 
         private void DisplayCurrentWordOrder() 
-        {
-            int order = this.CurrentWordIndex == 0 ? this.ListOfWords.Count() : this.CurrentWordIndex ;
-            this.labelCurrentWordIndex.Text = order.ToString() + "/" + this.ListOfWords.Count().ToString();
+        {            
+            this.labelCurrentWordIndex.Text = (this.CurrentWordIndex + 1).ToString() + "/" + this.WordCount().ToString();
         }
 
         private Word CurrentWord() 
         {
             return this.ListOfWords.Words[this.CurrentWordIndex];
+        }
+
+        private int WordCount()
+        {
+            return this.ListOfWords.Count();
         }
 
     }

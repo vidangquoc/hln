@@ -40,6 +40,7 @@ namespace HLN.Forms
             this.components = new System.ComponentModel.Container();
             this.panelDisplayWord = new System.Windows.Forms.Panel();
             this.panelControl = new System.Windows.Forms.Panel();
+            this.labelCurrentWordIndex = new System.Windows.Forms.Label();
             this.buttonAlreadyMemorized = new System.Windows.Forms.Button();
             this.buttonPrevious = new System.Windows.Forms.Button();
             this.buttonView = new System.Windows.Forms.Button();
@@ -47,7 +48,6 @@ namespace HLN.Forms
             this.buttonNext = new System.Windows.Forms.Button();
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
             this.labelWordMeaning = new System.Windows.Forms.Label();
-            this.labelCurrentWordIndex = new System.Windows.Forms.Label();
             this.panelControl.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -69,10 +69,24 @@ namespace HLN.Forms
             this.panelControl.Controls.Add(this.buttonRead);
             this.panelControl.Controls.Add(this.buttonNext);
             this.panelControl.Location = new System.Drawing.Point(48, 157);
+            this.panelControl.Margin = new System.Windows.Forms.Padding(0);
             this.panelControl.Name = "panelControl";
-            this.panelControl.Size = new System.Drawing.Size(219, 25);
+            this.panelControl.Size = new System.Drawing.Size(243, 25);
             this.panelControl.TabIndex = 1;
             this.panelControl.Visible = false;
+            // 
+            // labelCurrentWordIndex
+            // 
+            this.labelCurrentWordIndex.AutoSize = true;
+            this.labelCurrentWordIndex.BackColor = System.Drawing.SystemColors.Control;
+            this.labelCurrentWordIndex.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelCurrentWordIndex.ForeColor = System.Drawing.Color.Tomato;
+            this.labelCurrentWordIndex.Location = new System.Drawing.Point(188, 5);
+            this.labelCurrentWordIndex.Margin = new System.Windows.Forms.Padding(0);
+            this.labelCurrentWordIndex.Name = "labelCurrentWordIndex";
+            this.labelCurrentWordIndex.Size = new System.Drawing.Size(49, 17);
+            this.labelCurrentWordIndex.TabIndex = 3;
+            this.labelCurrentWordIndex.Text = "00/00";
             // 
             // buttonAlreadyMemorized
             // 
@@ -145,15 +159,6 @@ namespace HLN.Forms
             this.labelWordMeaning.TabIndex = 2;
             this.labelWordMeaning.Text = "labelWordMeaning";
             this.labelWordMeaning.Visible = false;
-            // 
-            // labelCurrentWordIndex
-            // 
-            this.labelCurrentWordIndex.AutoSize = true;
-            this.labelCurrentWordIndex.Location = new System.Drawing.Point(191, 6);
-            this.labelCurrentWordIndex.Name = "labelCurrentWordIndex";
-            this.labelCurrentWordIndex.Size = new System.Drawing.Size(24, 13);
-            this.labelCurrentWordIndex.TabIndex = 3;
-            this.labelCurrentWordIndex.Text = "0/0";
             // 
             // FormTip
             // 

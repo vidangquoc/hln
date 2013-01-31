@@ -90,17 +90,7 @@ namespace HLN.Classes
                 }
             }             
             word.Delete();
-        }
-
-        /*public void ReloadWord(int wordId) 
-        {
-            Word word = null;
-            foreach( Word item in this.Words )
-            {
-                if (item.Id == wordId) word = item;
-            }
-            if (word != null) word = word.Load(wordId);
-        }*/
+        }        
 
         public void Shuffle()
         {            

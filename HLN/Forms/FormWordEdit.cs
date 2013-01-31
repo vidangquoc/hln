@@ -31,7 +31,6 @@ namespace HLN.Forms
             {
                 this.ClosingCallBack();
             }
-        }
-        
+        }                
     }
 }

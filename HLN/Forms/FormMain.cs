@@ -105,13 +105,17 @@ namespace HLN
                 Common.DataConnector.SaveWordData();                
                 this.Dispose();
             }
-            if (e.ClickedItem.Name == "wall")
+            else if (e.ClickedItem.Name == "wall")
             {
                 if (this.tipForm == null || this.tipForm.IsDisposed)
                 {
                     this.tipForm = new FormTip();
                 }
                 this.tipForm.Show();
+            }
+            else if (e.ClickedItem.Name == "main")
+            {
+                this.Show();
             }
         }        
     }

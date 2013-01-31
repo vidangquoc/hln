@@ -9,13 +9,13 @@
  
 
 + hien thi 1 tu len man hinh theo 1 khoang thoi gian nhat dinh ( dang lam )
+  . Form config
+  . Win + D -> wall bi dau ( pending )
   . Khong cho form nam ngoai man hinh khi khoi dong ( ook )
   . man hinh thay doi do phan giai -> giu nguyen vi tri tuong doi khi khoi dong ( ook )
-  .( giau man hinh + D -> dau luon )
-  . hien thi tu hien tai/tong so tu ( tu dau tien -> so thu tu to nhat ) ( working )
   
 
-
+  
 + click next 2 lan o tu dau tien
 + o che do on tap, dang doc list tu dong -> doc 1 tu -> khong doc tu do ma doc tu ke tiep
 + xoa, hop nhat thu muc ( -> di chuyen file hinh )

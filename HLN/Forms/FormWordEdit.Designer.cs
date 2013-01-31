@@ -36,7 +36,7 @@
             this.ucWordEdit.Location = new System.Drawing.Point(-3, 1);
             this.ucWordEdit.Name = "ucWordEdit";
             this.ucWordEdit.Size = new System.Drawing.Size(702, 489);
-            this.ucWordEdit.TabIndex = 0;            
+            this.ucWordEdit.TabIndex = 0;
             // 
             // FormWordEdit
             // 
@@ -48,7 +48,7 @@
             this.MaximizeBox = false;
             this.Name = "FormWordEdit";
             this.ShowIcon = false;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;            
             this.ResumeLayout(false);
 
         }

@@ -1,28 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <words>
   <word>
-    <id>1</id>
-    <cid>2</cid>
-    <ew>overturn</ew>
-    <em></em>
-    <mlm>lat do</mlm>
-    <ex></ex>
-    <lk></lk>
-    <lt>30</lt>
-    <elt>1</elt>
-    <nr>04/02/2013</nr>
-    <ll>31/01/2013</ll>
-    <sn1>sounds\2\overturn_3.mp3</sn1>
-    <sn2>sounds\2\overturn_4.mp3</sn2>
-    <im></im>
-    <exs></exs>
-    <mls></mls>
-    <gws>1</gws>
-    <ges>0</ges>
-    <at>1</at>
-    <eat>0</eat>
-  </word>
-  <word>
     <id>2</id>
     <cid>1</cid>
     <ew>three</ew>
@@ -30,7 +8,7 @@
     <mlm>ba</mlm>
     <ex></ex>
     <lk></lk>
-    <lt>30</lt>
+    <lt>64</lt>
     <elt>1</elt>
     <nr>04/02/2013</nr>
     <ll>31/01/2013</ll>
@@ -47,16 +25,38 @@
   <word>
     <id>3</id>
     <cid>1</cid>
-    <ew>elevenn</ew>
+    <ew>overturn</ew>
     <em></em>
-    <mlm>muoi mot</mlm>
+    <mlm>v. lat do</mlm>
     <ex></ex>
     <lk></lk>
-    <lt>30</lt>
-    <elt>1</elt>
-    <nr>04/02/2013</nr>
+    <lt>0</lt>
+    <elt>0</elt>
+    <nr>31/01/2013</nr>
     <ll>31/01/2013</ll>
-    <sn1>sounds\1\elevenn.mp3</sn1>
+    <sn1>sounds\1\overturn_7.mp3</sn1>
+    <sn2>sounds\1\overturn_8.mp3</sn2>
+    <im></im>
+    <exs></exs>
+    <mls></mls>
+    <gws>1</gws>
+    <ges>0</ges>
+    <at>1</at>
+    <eat>0</eat>
+  </word>
+  <word>
+    <id>4</id>
+    <cid>1</cid>
+    <ew>eleven</ew>
+    <em></em>
+    <mlm>n. muoi mot</mlm>
+    <ex></ex>
+    <lk></lk>
+    <lt>0</lt>
+    <elt>0</elt>
+    <nr>31/01/2013</nr>
+    <ll>31/01/2013</ll>
+    <sn1>sounds\1\eleven_2.mp3</sn1>
     <sn2></sn2>
     <im></im>
     <exs></exs>
