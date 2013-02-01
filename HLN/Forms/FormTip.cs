@@ -49,8 +49,7 @@ namespace HLN.Forms
             this.BackColor = Color.Lime;
             this.TransparencyKey = Color.Lime;
             this.panelDisplayWord.BackColor = Color.Lime;
-            HookManager.MouseMove += HookManager_MouseMove;
-            HookManager.MouseClick += HookManager_MouseClick;
+            HookManager.MouseMove += HookManager_MouseMove;            
             this.ApplyConfiguration();            
             this.OrganizeComponents();
             this.Initialized = true;
@@ -59,7 +58,7 @@ namespace HLN.Forms
         private void LoadWords()
         {
             ListOfWords = new WordList();
-            ListOfWords.GetRandomWords(Common.configuration.WallMaxNumberOfWords, false);
+            ListOfWords.GetRandomWords(Common.configuration.WallMaxNumberOfWords);
             ListOfWords.GetWordSoundBytes(); // load sound data
             this.CurrentWordIndex = 0;
         }
@@ -448,33 +447,7 @@ namespace HLN.Forms
                     this.PauseSlide = false;
                 }
             }
-        }
-
-        private void HookManager_MouseClick(object sender, MouseEventArgs e)
-        {
-            if (ListOfWords.IsEmpty() || this.IsDisposed) return;
-
-            if (DrawingArea.Contains(Cursor.Position)) // if mouse is clicked inside drawing area
-            {                
-                if (e.Button == MouseButtons.Left)
-                {
-                    if (this.FormBorderStyle == FormBorderStyle.None) // if form is not in editable state
-                    {
-                        this.Hide();// hide
-                        this.PauseSlide = true;
-                        this.FormBorderStyle = FormBorderStyle.SizableToolWindow;
-                        this.panelControl.Visible = true;
-                        this.Location = new Point(this.Location.X - this.WidthOfBorders / 2, this.Location.Y - this.TitleHeight); // move                       
-                        this.Show(); // show ( hide -> move -> show -> keep the desktop clean )
-                        this.DrawCurrentWord();
-                    }                    
-                }
-                else if (e.Button == MouseButtons.Right)
-                {                    
-                    this.ThreadManualPlayWordSound(this.CurrentWord());
-                }
-            }            
-        } 
+        }        
 
         private void buttonAlreadyMemorized_Click(object sender, EventArgs e)
         {
@@ -515,8 +488,31 @@ namespace HLN.Forms
             FormWallConfig configForm = new FormWallConfig(callback, this);
             configForm.Show();
         }
+        
+        private void panelDisplayWord_MouseClick(object sender, MouseEventArgs e)
+        {
+            if (ListOfWords.IsEmpty() || this.IsDisposed) return;
+            
+            if (e.Button == MouseButtons.Left)
+            {
+                if (this.FormBorderStyle == FormBorderStyle.None) // if form is not in editable state
+                {
+                    this.Hide();// hide
+                    this.PauseSlide = true;
+                    this.FormBorderStyle = FormBorderStyle.SizableToolWindow;
+                    this.panelControl.Visible = true;
+                    this.Location = new Point(this.Location.X - this.WidthOfBorders / 2, this.Location.Y - this.TitleHeight); // move                       
+                    this.Show(); // show ( hide -> move -> show -> keep the desktop clean )
+                    this.DrawCurrentWord();
+                }
+            }
+            else if (e.Button == MouseButtons.Right)
+            {
+                this.ThreadManualPlayWordSound(this.CurrentWord());
+            }            
+        }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void buttonShrink_Click(object sender, EventArgs e)
         {
             if (ListOfWords.IsEmpty()) return;
             if (this.FormBorderStyle == FormBorderStyle.SizableToolWindow)
@@ -530,6 +526,13 @@ namespace HLN.Forms
                 this.Show();// show ( hide -> move -> show -> keep the desktop clean )                
                 this.SetTimeToDrawWord(200);
             }
+        }
+
+        private void buttonRefresh_Click(object sender, EventArgs e)
+        {
+            if (this.ListOfWords.IsEmpty()) return;            
+            this.LoadWords(); // reload word list   
+            this.DrawCurrentWord();
         }
     }
 }

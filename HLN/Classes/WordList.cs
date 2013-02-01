@@ -31,9 +31,9 @@ namespace HLN.Classes
             this.Words = Common.DataConnector.GetWords(wordIds);
         }
 
-        public void GetRandomWords(int wordNum = 100, bool excludeNewWords = true)
+        public void GetRandomWords(int wordNum = 100)
         {
-            this.Words = Common.DataConnector.GetRandomWords(wordNum, excludeNewWords);
+            this.Words = Common.DataConnector.GetRandomWords(wordNum);
         }
 
         public void UpdateLeartTime(Dictionary<int, int> NotRecalledTimes = null ) 

@@ -67,7 +67,7 @@ namespace HLN.DatabaseConnectors
             XmlConnector.WordListChanged = true;
         }        
         public Word LoadWord(int wordId) {
-            IEnumerable<XElement> words = (IEnumerable<XElement>)XmlConnector.WordDom.Element("words").Elements("word");
+            IEnumerable<XElement> words = this.WordXElements();
             XElement wordElem = words.Where(w => XmlUtil.GetIntValue(w,"id") == wordId).ToArray().FirstOrDefault();
             if (wordElem != null)
             {
@@ -77,7 +77,7 @@ namespace HLN.DatabaseConnectors
         }
         public void DeleteWord(int wordId)
         {
-            IEnumerable<XElement> words = (IEnumerable<XElement>)XmlConnector.WordDom.Element("words").Elements("word");
+            IEnumerable<XElement> words = this.WordXElements();
             XElement wordElem = words.Where(w => XmlUtil.GetIntValue(w, "id") == wordId).ToArray().First();
             if (wordElem != null)
             {
@@ -95,7 +95,7 @@ namespace HLN.DatabaseConnectors
         public List<Word> NoSoundWordList(int maxAttemps = -1, int wordNum = -1)
         {
             List<Word> wordList = new List<Word>();
-            IEnumerable<XElement> words = XmlConnector.WordDom.Element("words").Elements("word");            
+            IEnumerable<XElement> words = this.WordXElements();
             words = words.Where(
                 w => XmlUtil.GetIntValue(w,"gws") == 0 &&
                 (maxAttemps == -1 ? true : (XmlUtil.GetIntValue(w,"at") <= maxAttemps))
@@ -105,11 +105,11 @@ namespace HLN.DatabaseConnectors
             {
                 words = words.Take(wordNum);
             }
-            return this.XListToWordList(words);            
+            return this.XListToWordList(words);
         }
         public List<Word> GetWords(int categoryId = -1 , string search = "", bool order = false, bool excludeWordsLearntInCurrentDay = false, int wordNum = -1 )
-        {                
-            IEnumerable<XElement> words = XmlConnector.WordDom.Element("words").Elements("word");
+        {
+            IEnumerable<XElement> words = this.WordXElements();
             if (categoryId != -1)
             {
                 words = words.Where(
@@ -144,22 +144,28 @@ namespace HLN.DatabaseConnectors
         public List<Word> GetWords(List<int> wordIds)
         {
             List<Word> wordList = new List<Word>();
-            IEnumerable<XElement> words = XmlConnector.WordDom.Element("words").Elements("word");
+            IEnumerable<XElement> words = this.WordXElements();
             words = words.Where(w => wordIds.Contains(XmlUtil.GetIntValue(w,"id")) );
             return this.XListToWordList(words);
-        }
-        public List<Word> GetRandomWords(int wordNum = 100, bool excludeNewWords = true)
-        {            
-            IEnumerable<XElement> words = XmlConnector.WordDom.Element("words").Elements("word");
-            if (excludeNewWords)
+        }        
+        public List<Word> GetRandomWords(int wordNum = 100)
+        {
+            List<Word> words = this.TakeRandomWords(this.NeedReviewedWords(), wordNum);
+            if (words.Count < wordNum)
             {
-                words = words.Where(w => XmlUtil.GetIntValue(w, "elt") > 0);
+                words.AddRange(this.TakeRandomWords(this.NewWords(), wordNum - words.Count));
+            }
+            if (words.Count < wordNum)
+            {
+                words.AddRange(this.TakeRandomWords(this.NotNeedReviewedWords(), wordNum - words.Count));
+            }
+            if (words.Count < wordNum)
+            {
+                words.AddRange(this.TakeRandomWords(this.LearntTodayWords(), wordNum - words.Count));
             }            
-            List<Word> wordList = this.XListToWordList(words);
-            Utils.Shuffle(wordList);
-            wordList = wordList.Take(wordNum).ToList();
-            return wordList;            
+            return words;
         }
+
         public void SaveWordData() {
 
             if (XmlConnector.WordListChanged == true)
@@ -183,6 +189,38 @@ namespace HLN.DatabaseConnectors
                 word.ByteSound2 = Utils.GetBytesFromFile(filePath);
             }
         }
+
+        private List<Word> TakeRandomWords(List<Word> words, int num)
+        {
+            Utils.Shuffle(words);            
+            return words.Take(num).ToList();
+        }
+
+        private List<Word> NeedReviewedWords()
+        {            
+            return this.XListToWordList(this.WordXElements().Where(w => this.NeedReviewed(w)));
+        }
+
+        private List<Word> NewWords()
+        {            
+            return this.XListToWordList(this.WordXElements().Where(w => this.New(w)));
+        }
+
+        private List<Word> LearntTodayWords()
+        {                        
+            return this.XListToWordList(this.WordXElements().Where(w => this.LearntToday(w)));
+        }
+
+        private List<Word> NotNeedReviewedWords()
+        {                                    
+            return this.XListToWordList(this.WordXElements().Where(w => this.NotNeedReviewed(w)));
+        }
+
+        private IEnumerable<XElement> WordXElements()
+        {
+            return XmlConnector.WordDom.Element("words").Elements("word");
+        }
+
         private int GetLastWordId(){
             IEnumerable<XElement> words = XmlConnector.WordDom.Element("words").Elements("word");
             if (words.FirstOrDefault() != null)
@@ -288,69 +326,64 @@ namespace HLN.DatabaseConnectors
             return wordList;
         }
         private double CalculatePriority(XElement wordElem)
-        {
-            DateTime lastLearnt = Utils.StringToDateTime(wordElem.Element("ll").Value);
-            DateTime nextReview = Utils.StringToDateTime(wordElem.Element("nr").Value);
-            DateTime toDay = System.DateTime.Now.Date;
-
+        {            
             int effectiveLearntTimes = Convert.ToInt32(wordElem.Element("elt").Value);
             int learntTimes = Convert.ToInt32(wordElem.Element("lt").Value);
-
-            if (effectiveLearntTimes == 0)// words that haven't been learnt anytime
-            {
-                return 20000; // priority: 2
-            }
-            //
-            if (lastLearnt.CompareTo(toDay) == 0) // words that have been learnt on current day
-            {
-                return 40000 + effectiveLearntTimes - learntTimes / 10000;// priority: 4
-            }
-            if (nextReview.CompareTo(toDay) <= 0) // words that need to be reviewed
+                                    
+            if (this.NeedReviewed(wordElem)) // words that need to be reviewed
             {
                 return 10000 + effectiveLearntTimes - learntTimes / 10000; // priority: 1
             }
-            else // words that need not to be reviewed
+            if (this.New(wordElem))// words that haven't been learnt anytime
+            {
+                return 20000; // priority: 2
+            }            
+            if(this.NotNeedReviewed(wordElem))// words that need not to be reviewed
             {
                 return 30000 + effectiveLearntTimes - learntTimes / 10000; // priority: 3
             }
+            if (this.LearntToday(wordElem)) // words that have been learnt on current day
+            {
+                return 40000 + effectiveLearntTimes - learntTimes / 10000;// priority: 4
+            }
 
-            //
-            /*if (effectiveLearntTimes == 0) // words that haven't been learnt anytime
-            {
-                return 20000; // priority: 2
-            }
-            if (lastLearnt.CompareTo(toDay) == 0) // words that have been learnt on current day
-            {
-                return 70000 + effectiveLearntTimes - learntTimes / 10000;// priority: 7
-            }           
-            if (nextReview.CompareTo(toDay) <= 0) // words that need to be reviewed
-            {
-                if (effectiveLearntTimes <= 3)
-                {
-                    return 10000 + effectiveLearntTimes - learntTimes / 10000; // priority: 1
-                }
-                else if (effectiveLearntTimes > 3 && effectiveLearntTimes <= 10)
-                {
-                    return 30000 + effectiveLearntTimes - learntTimes / 10000; // priority: 3
-                }
-                else 
-                {
-                    return 50000 + effectiveLearntTimes - learntTimes / 10000; // priority: 5
-                }
-            }
-            else
-            {
-                if (effectiveLearntTimes <= 10)
-                {
-                    return 40000 + effectiveLearntTimes - learntTimes / 10000; // priority: 4
-                }
-                else 
-                {
-                    return 60000 + effectiveLearntTimes - learntTimes / 10000; // priority: 6
-                }
-            }*/                 
+            return 0; // should not nerver reach here
         }
 
+        private bool New(XElement wordElem)
+        {
+            int effectiveLearntTimes = Convert.ToInt32(wordElem.Element("elt").Value);
+            return (effectiveLearntTimes == 0);
+        }
+
+        private bool LearntToday(XElement wordElem)
+        {
+            int effectiveLearntTimes = Convert.ToInt32(wordElem.Element("elt").Value);
+            DateTime lastLearnt = Utils.StringToDateTime(wordElem.Element("ll").Value);            
+            return (effectiveLearntTimes > 0 && lastLearnt.CompareTo(this.Today()) == 0);
+        }        
+
+        private bool NeedReviewed(XElement wordElem)
+        {
+            int effectiveLearntTimes = Convert.ToInt32(wordElem.Element("elt").Value);
+            DateTime lastLearnt = Utils.StringToDateTime(wordElem.Element("ll").Value);
+            DateTime nextReview = Utils.StringToDateTime(wordElem.Element("nr").Value);
+            return (effectiveLearntTimes > 0 && nextReview.CompareTo(this.Today()) <= 0);
+        }
+
+        private bool NotNeedReviewed(XElement wordElem)
+        {
+            int effectiveLearntTimes = Convert.ToInt32(wordElem.Element("elt").Value);
+            DateTime lastLearnt = Utils.StringToDateTime(wordElem.Element("ll").Value);
+            DateTime nextReview = Utils.StringToDateTime(wordElem.Element("nr").Value);            
+            return (effectiveLearntTimes > 0 && lastLearnt.CompareTo(this.Today()) < 0 && nextReview.CompareTo(this.Today()) > 0);
+        }
+
+        private DateTime Today()
+        {
+            return System.DateTime.Now.Date;
+        }
+        
         private void DeleteMediaFile(string relativeFilePath)
         {
             if (relativeFilePath != "")

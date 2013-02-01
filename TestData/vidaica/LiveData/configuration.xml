@@ -8,20 +8,20 @@
   <word_playing_shadow_color>-8323073</word_playing_shadow_color>
   <word_playing_effect_color>-16744193</word_playing_effect_color>
   <word_playing_max_number_of_words>50</word_playing_max_number_of_words>
-  <save_word_default_category>-1</save_word_default_category>
+  <save_word_default_category>1</save_word_default_category>
   <word_max_length>100</word_max_length>
   <word_playing_type>1</word_playing_type>
-  <wall_position_x>0.4423828125</wall_position_x>
-  <wall_position_y>0.042005420054200542</wall_position_y>
+  <wall_position_x>0.3701171875</wall_position_x>
+  <wall_position_y>0.1856368563685637</wall_position_y>
   <wall_width>0.41015625</wall_width>
   <wall_height>0.40785907859078591</wall_height>
   <wall_pause_time>0</wall_pause_time>
   <wall_font_size>72</wall_font_size>
   <wall_fore_color>-65281</wall_fore_color>
   <wall_back_color>-16777088</wall_back_color>
-  <wall_display_type>1</wall_display_type>
+  <wall_display_type>0</wall_display_type>
   <wall_shadow_color>-8323073</wall_shadow_color>
   <wall_effect>true</wall_effect>
   <wall_efffect_color>-16711681</wall_efffect_color>
-  <wall_max_number_of_words>10</wall_max_number_of_words>
+  <wall_max_number_of_words>5</wall_max_number_of_words>
 </configuration>

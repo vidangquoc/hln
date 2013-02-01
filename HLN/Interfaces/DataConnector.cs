@@ -14,7 +14,7 @@ namespace HLN.Interfaces
         List<Word> NoSoundWordList(int maxAttempts = -1, int wordNum = -1);
         List<Word> GetWords(int categoryId = -1, string search = "", bool order = false, bool excludeWordsLearntInCurrentDay = false, int wordNum = -1);
         List<Word> GetWords(List<int> wordIds);
-        List<Word> GetRandomWords(int wordNum = 100, bool excludeNewWords = true);
+        List<Word> GetRandomWords(int wordNum = 100);
         void GetWordSoundBytes(Word word);
         void SaveWordData();
         // category methods

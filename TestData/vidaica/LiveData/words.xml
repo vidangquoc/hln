@@ -1,18 +1,40 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <words>
   <word>
-    <id>2</id>
+    <id>1</id>
     <cid>1</cid>
-    <ew>three</ew>
+    <ew>one</ew>
     <em></em>
-    <mlm>ba</mlm>
+    <mlm>mot</mlm>
     <ex></ex>
     <lk></lk>
-    <lt>64</lt>
+    <lt>0</lt>
     <elt>1</elt>
-    <nr>04/02/2013</nr>
-    <ll>31/01/2013</ll>
-    <sn1>sounds\1\three.mp3</sn1>
+    <nr>02/02/2013</nr>
+    <ll>20/01/2013</ll>
+    <sn1>sounds\1\one.mp3</sn1>
+    <sn2></sn2>
+    <im></im>
+    <exs></exs>
+    <mls></mls>
+    <gws>1</gws>
+    <ges>0</ges>
+    <at>1</at>
+    <eat>0</eat>
+  </word>
+  <word>
+    <id>2</id>
+    <cid>1</cid>
+    <ew>two</ew>
+    <em></em>
+    <mlm>hai</mlm>
+    <ex></ex>
+    <lk></lk>
+    <lt>0</lt>
+    <elt>0</elt>
+    <nr>01/02/2013</nr>
+    <ll>01/02/2013</ll>
+    <sn1>sounds\1\two.mp3</sn1>
     <sn2></sn2>
     <im></im>
     <exs></exs>
@@ -25,17 +47,17 @@
   <word>
     <id>3</id>
     <cid>1</cid>
-    <ew>overturn</ew>
+    <ew>three</ew>
     <em></em>
-    <mlm>v. lat do</mlm>
+    <mlm>ba</mlm>
     <ex></ex>
     <lk></lk>
     <lt>0</lt>
     <elt>0</elt>
-    <nr>31/01/2013</nr>
-    <ll>31/01/2013</ll>
-    <sn1>sounds\1\overturn_7.mp3</sn1>
-    <sn2>sounds\1\overturn_8.mp3</sn2>
+    <nr>01/02/2013</nr>
+    <ll>01/02/2013</ll>
+    <sn1>sounds\1\three.mp3</sn1>
+    <sn2></sn2>
     <im></im>
     <exs></exs>
     <mls></mls>
@@ -47,16 +69,60 @@
   <word>
     <id>4</id>
     <cid>1</cid>
-    <ew>eleven</ew>
+    <ew>four</ew>
     <em></em>
-    <mlm>n. muoi mot</mlm>
+    <mlm>bon</mlm>
     <ex></ex>
     <lk></lk>
     <lt>0</lt>
     <elt>0</elt>
-    <nr>31/01/2013</nr>
-    <ll>31/01/2013</ll>
-    <sn1>sounds\1\eleven_2.mp3</sn1>
+    <nr>01/02/2013</nr>
+    <ll>01/02/2013</ll>
+    <sn1>sounds\1\four.mp3</sn1>
+    <sn2></sn2>
+    <im></im>
+    <exs></exs>
+    <mls></mls>
+    <gws>1</gws>
+    <ges>0</ges>
+    <at>1</at>
+    <eat>0</eat>
+  </word>
+  <word>
+    <id>5</id>
+    <cid>1</cid>
+    <ew>five</ew>
+    <em></em>
+    <mlm>nam</mlm>
+    <ex></ex>
+    <lk></lk>
+    <lt>0</lt>
+    <elt>0</elt>
+    <nr>01/02/2013</nr>
+    <ll>01/02/2013</ll>
+    <sn1>sounds\1\five.mp3</sn1>
+    <sn2></sn2>
+    <im></im>
+    <exs></exs>
+    <mls></mls>
+    <gws>1</gws>
+    <ges>0</ges>
+    <at>1</at>
+    <eat>0</eat>
+  </word>
+  <word>
+    <id>6</id>
+    <cid>1</cid>
+    <ew>six</ew>
+    <em></em>
+    <mlm>sau</mlm>
+    <ex></ex>
+    <lk></lk>
+    <lt>0</lt>
+    <elt>0</elt>
+    <nr>01/02/2013</nr>
+    <ll>01/02/2013</ll>
+    <sn1>sounds\1\six.mp3</sn1>
     <sn2></sn2>
     <im></im>
     <exs></exs>

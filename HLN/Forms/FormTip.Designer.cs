@@ -40,16 +40,15 @@ namespace HLN.Forms
             this.components = new System.ComponentModel.Container();
             this.panelDisplayWord = new System.Windows.Forms.Panel();
             this.panelControl = new System.Windows.Forms.Panel();
-            this.button1 = new System.Windows.Forms.Button();
+            this.buttonShrink = new System.Windows.Forms.Button();
             this.buttonConfig = new System.Windows.Forms.Button();
             this.labelCurrentWordIndex = new System.Windows.Forms.Label();
             this.buttonAlreadyMemorized = new System.Windows.Forms.Button();
             this.buttonPrevious = new System.Windows.Forms.Button();
-            this.buttonView = new System.Windows.Forms.Button();
-            this.buttonRead = new System.Windows.Forms.Button();
             this.buttonNext = new System.Windows.Forms.Button();
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
             this.labelWordMeaning = new System.Windows.Forms.Label();
+            this.buttonRefresh = new System.Windows.Forms.Button();
             this.panelControl.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -59,41 +58,41 @@ namespace HLN.Forms
             this.panelDisplayWord.Name = "panelDisplayWord";
             this.panelDisplayWord.Size = new System.Drawing.Size(509, 153);
             this.panelDisplayWord.TabIndex = 0;
+            this.panelDisplayWord.MouseClick += new System.Windows.Forms.MouseEventHandler(this.panelDisplayWord_MouseClick);
             // 
             // panelControl
             // 
             this.panelControl.BackColor = System.Drawing.Color.Transparent;
-            this.panelControl.Controls.Add(this.button1);
+            this.panelControl.Controls.Add(this.buttonRefresh);
+            this.panelControl.Controls.Add(this.buttonShrink);
             this.panelControl.Controls.Add(this.buttonConfig);
             this.panelControl.Controls.Add(this.labelCurrentWordIndex);
             this.panelControl.Controls.Add(this.buttonAlreadyMemorized);
             this.panelControl.Controls.Add(this.buttonPrevious);
-            this.panelControl.Controls.Add(this.buttonView);
-            this.panelControl.Controls.Add(this.buttonRead);
             this.panelControl.Controls.Add(this.buttonNext);
             this.panelControl.Location = new System.Drawing.Point(4, 157);
             this.panelControl.Margin = new System.Windows.Forms.Padding(0);
             this.panelControl.Name = "panelControl";
-            this.panelControl.Size = new System.Drawing.Size(337, 25);
+            this.panelControl.Size = new System.Drawing.Size(334, 25);
             this.panelControl.TabIndex = 1;
             this.panelControl.Visible = false;
             // 
-            // button1
+            // buttonShrink
             // 
-            this.button1.BackColor = System.Drawing.SystemColors.Control;
-            this.button1.Location = new System.Drawing.Point(240, 1);
-            this.button1.Margin = new System.Windows.Forms.Padding(0);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(36, 23);
-            this.button1.TabIndex = 18;
-            this.button1.Text = "><";
-            this.button1.UseVisualStyleBackColor = false;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
+            this.buttonShrink.BackColor = System.Drawing.SystemColors.Control;
+            this.buttonShrink.Location = new System.Drawing.Point(236, 1);
+            this.buttonShrink.Margin = new System.Windows.Forms.Padding(0);
+            this.buttonShrink.Name = "buttonShrink";
+            this.buttonShrink.Size = new System.Drawing.Size(36, 23);
+            this.buttonShrink.TabIndex = 18;
+            this.buttonShrink.Text = "><";
+            this.buttonShrink.UseVisualStyleBackColor = false;
+            this.buttonShrink.Click += new System.EventHandler(this.buttonShrink_Click);
             // 
             // buttonConfig
             // 
             this.buttonConfig.BackColor = System.Drawing.SystemColors.Control;
-            this.buttonConfig.Location = new System.Drawing.Point(279, 1);
+            this.buttonConfig.Location = new System.Drawing.Point(275, 1);
             this.buttonConfig.Name = "buttonConfig";
             this.buttonConfig.Size = new System.Drawing.Size(56, 23);
             this.buttonConfig.TabIndex = 17;
@@ -107,7 +106,7 @@ namespace HLN.Forms
             this.labelCurrentWordIndex.BackColor = System.Drawing.SystemColors.Control;
             this.labelCurrentWordIndex.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelCurrentWordIndex.ForeColor = System.Drawing.Color.Tomato;
-            this.labelCurrentWordIndex.Location = new System.Drawing.Point(188, 5);
+            this.labelCurrentWordIndex.Location = new System.Drawing.Point(184, 5);
             this.labelCurrentWordIndex.Margin = new System.Windows.Forms.Padding(0);
             this.labelCurrentWordIndex.Name = "labelCurrentWordIndex";
             this.labelCurrentWordIndex.Size = new System.Drawing.Size(49, 17);
@@ -117,7 +116,7 @@ namespace HLN.Forms
             // buttonAlreadyMemorized
             // 
             this.buttonAlreadyMemorized.BackColor = System.Drawing.SystemColors.Control;
-            this.buttonAlreadyMemorized.Location = new System.Drawing.Point(2, 1);
+            this.buttonAlreadyMemorized.Location = new System.Drawing.Point(63, 1);
             this.buttonAlreadyMemorized.Name = "buttonAlreadyMemorized";
             this.buttonAlreadyMemorized.Size = new System.Drawing.Size(64, 23);
             this.buttonAlreadyMemorized.TabIndex = 16;
@@ -128,7 +127,7 @@ namespace HLN.Forms
             // buttonPrevious
             // 
             this.buttonPrevious.BackColor = System.Drawing.SystemColors.Control;
-            this.buttonPrevious.Location = new System.Drawing.Point(69, 1);
+            this.buttonPrevious.Location = new System.Drawing.Point(130, 1);
             this.buttonPrevious.Name = "buttonPrevious";
             this.buttonPrevious.Size = new System.Drawing.Size(24, 23);
             this.buttonPrevious.TabIndex = 6;
@@ -136,34 +135,10 @@ namespace HLN.Forms
             this.buttonPrevious.UseVisualStyleBackColor = false;
             this.buttonPrevious.Click += new System.EventHandler(this.buttonPrevious_Click);
             // 
-            // buttonView
-            // 
-            this.buttonView.BackColor = System.Drawing.SystemColors.Control;
-            this.buttonView.Location = new System.Drawing.Point(161, 1);
-            this.buttonView.Name = "buttonView";
-            this.buttonView.Size = new System.Drawing.Size(24, 23);
-            this.buttonView.TabIndex = 5;
-            this.buttonView.Text = "?";
-            this.buttonView.UseVisualStyleBackColor = false;
-            this.buttonView.Click += new System.EventHandler(this.buttonView_Click);
-            this.buttonView.MouseLeave += new System.EventHandler(this.buttonView_MouseLeave);
-            // 
-            // buttonRead
-            // 
-            this.buttonRead.BackColor = System.Drawing.SystemColors.Control;
-            this.buttonRead.Location = new System.Drawing.Point(123, 1);
-            this.buttonRead.Margin = new System.Windows.Forms.Padding(0);
-            this.buttonRead.Name = "buttonRead";
-            this.buttonRead.Size = new System.Drawing.Size(35, 23);
-            this.buttonRead.TabIndex = 4;
-            this.buttonRead.Text = "Đọc";
-            this.buttonRead.UseVisualStyleBackColor = false;
-            this.buttonRead.Click += new System.EventHandler(this.buttonRead_Click);
-            // 
             // buttonNext
             // 
             this.buttonNext.BackColor = System.Drawing.SystemColors.Control;
-            this.buttonNext.Location = new System.Drawing.Point(96, 1);
+            this.buttonNext.Location = new System.Drawing.Point(157, 1);
             this.buttonNext.Name = "buttonNext";
             this.buttonNext.Size = new System.Drawing.Size(24, 23);
             this.buttonNext.TabIndex = 2;
@@ -185,6 +160,17 @@ namespace HLN.Forms
             this.labelWordMeaning.TabIndex = 2;
             this.labelWordMeaning.Text = "wordMeaning";
             this.labelWordMeaning.Visible = false;
+            // 
+            // buttonRefresh
+            // 
+            this.buttonRefresh.BackColor = System.Drawing.SystemColors.Control;
+            this.buttonRefresh.Location = new System.Drawing.Point(2, 1);
+            this.buttonRefresh.Name = "buttonRefresh";
+            this.buttonRefresh.Size = new System.Drawing.Size(59, 23);
+            this.buttonRefresh.TabIndex = 19;
+            this.buttonRefresh.Text = "Refresh";
+            this.buttonRefresh.UseVisualStyleBackColor = false;
+            this.buttonRefresh.Click += new System.EventHandler(this.buttonRefresh_Click);
             // 
             // FormTip
             // 
@@ -214,8 +200,6 @@ namespace HLN.Forms
 
         private System.Windows.Forms.Panel panelDisplayWord;
         private System.Windows.Forms.Panel panelControl;
-        private System.Windows.Forms.Button buttonView;
-        private System.Windows.Forms.Button buttonRead;
         private System.Windows.Forms.Button buttonNext;
         private System.Windows.Forms.ToolTip toolTip;
         private System.Windows.Forms.Label labelWordMeaning;
@@ -223,6 +207,7 @@ namespace HLN.Forms
         private Button buttonAlreadyMemorized;
         private Label labelCurrentWordIndex;
         private Button buttonConfig;
-        private Button button1;
+        private Button buttonShrink;
+        private Button buttonRefresh;
     }
 }

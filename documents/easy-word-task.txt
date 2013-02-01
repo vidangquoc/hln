@@ -9,12 +9,8 @@
  
 
 + hien thi 1 tu len man hinh theo 1 khoang thoi gian nhat dinh ( dang lam )
-  . Form config
-    - Tro lai panel click
-    - Nut refresh
-    - Bo nut doc, va xem nghia tu
-    - Load tu theo thu tu uu tien giong nhu review nhung random
-    
+  . Them button chinh tu
+  . Add using tips  
   . Win + D -> wall bi dau ( pending )
   . Khong cho form nam ngoai man hinh khi khoi dong ( ook )
   . man hinh thay doi do phan giai -> giu nguyen vi tri tuong doi khi khoi dong ( ook )
