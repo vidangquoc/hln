@@ -15,6 +15,9 @@
         {
             if (disposing && (components != null))
             {
+                if (this.graphics != null) this.graphics.Dispose();
+                if (this.textBrush != null) this.textBrush.Dispose();
+                if (this.shadowBrush != null) this.shadowBrush.Dispose();
                 components.Dispose();
             }
             base.Dispose(disposing);

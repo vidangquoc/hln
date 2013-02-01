@@ -40,6 +40,8 @@ namespace HLN.Forms
             this.components = new System.ComponentModel.Container();
             this.panelDisplayWord = new System.Windows.Forms.Panel();
             this.panelControl = new System.Windows.Forms.Panel();
+            this.button1 = new System.Windows.Forms.Button();
+            this.buttonConfig = new System.Windows.Forms.Button();
             this.labelCurrentWordIndex = new System.Windows.Forms.Label();
             this.buttonAlreadyMemorized = new System.Windows.Forms.Button();
             this.buttonPrevious = new System.Windows.Forms.Button();
@@ -55,25 +57,49 @@ namespace HLN.Forms
             // 
             this.panelDisplayWord.Location = new System.Drawing.Point(4, 2);
             this.panelDisplayWord.Name = "panelDisplayWord";
-            this.panelDisplayWord.Size = new System.Drawing.Size(426, 153);
+            this.panelDisplayWord.Size = new System.Drawing.Size(509, 153);
             this.panelDisplayWord.TabIndex = 0;
-            this.panelDisplayWord.MouseClick += new System.Windows.Forms.MouseEventHandler(this.panelDisplayWord_MouseClick);
             // 
             // panelControl
             // 
             this.panelControl.BackColor = System.Drawing.Color.Transparent;
+            this.panelControl.Controls.Add(this.button1);
+            this.panelControl.Controls.Add(this.buttonConfig);
             this.panelControl.Controls.Add(this.labelCurrentWordIndex);
             this.panelControl.Controls.Add(this.buttonAlreadyMemorized);
             this.panelControl.Controls.Add(this.buttonPrevious);
             this.panelControl.Controls.Add(this.buttonView);
             this.panelControl.Controls.Add(this.buttonRead);
             this.panelControl.Controls.Add(this.buttonNext);
-            this.panelControl.Location = new System.Drawing.Point(48, 157);
+            this.panelControl.Location = new System.Drawing.Point(4, 157);
             this.panelControl.Margin = new System.Windows.Forms.Padding(0);
             this.panelControl.Name = "panelControl";
-            this.panelControl.Size = new System.Drawing.Size(243, 25);
+            this.panelControl.Size = new System.Drawing.Size(337, 25);
             this.panelControl.TabIndex = 1;
             this.panelControl.Visible = false;
+            // 
+            // button1
+            // 
+            this.button1.BackColor = System.Drawing.SystemColors.Control;
+            this.button1.Location = new System.Drawing.Point(240, 1);
+            this.button1.Margin = new System.Windows.Forms.Padding(0);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(36, 23);
+            this.button1.TabIndex = 18;
+            this.button1.Text = "><";
+            this.button1.UseVisualStyleBackColor = false;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // buttonConfig
+            // 
+            this.buttonConfig.BackColor = System.Drawing.SystemColors.Control;
+            this.buttonConfig.Location = new System.Drawing.Point(279, 1);
+            this.buttonConfig.Name = "buttonConfig";
+            this.buttonConfig.Size = new System.Drawing.Size(56, 23);
+            this.buttonConfig.TabIndex = 17;
+            this.buttonConfig.Text = "Thiết lập";
+            this.buttonConfig.UseVisualStyleBackColor = false;
+            this.buttonConfig.Click += new System.EventHandler(this.buttonConfig_Click);
             // 
             // labelCurrentWordIndex
             // 
@@ -152,19 +178,19 @@ namespace HLN.Forms
             this.labelWordMeaning.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.labelWordMeaning.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelWordMeaning.ForeColor = System.Drawing.Color.Black;
-            this.labelWordMeaning.Location = new System.Drawing.Point(296, 158);
+            this.labelWordMeaning.Location = new System.Drawing.Point(413, 158);
             this.labelWordMeaning.Name = "labelWordMeaning";
             this.labelWordMeaning.Padding = new System.Windows.Forms.Padding(3);
-            this.labelWordMeaning.Size = new System.Drawing.Size(134, 25);
+            this.labelWordMeaning.Size = new System.Drawing.Size(100, 25);
             this.labelWordMeaning.TabIndex = 2;
-            this.labelWordMeaning.Text = "labelWordMeaning";
+            this.labelWordMeaning.Text = "wordMeaning";
             this.labelWordMeaning.Visible = false;
             // 
             // FormTip
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(435, 187);
+            this.ClientSize = new System.Drawing.Size(519, 187);
             this.Controls.Add(this.labelWordMeaning);
             this.Controls.Add(this.panelControl);
             this.Controls.Add(this.panelDisplayWord);
@@ -173,7 +199,6 @@ namespace HLN.Forms
             this.Name = "FormTip";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
-            this.Deactivate += new System.EventHandler(this.FormTip_Deactivate);
             this.Load += new System.EventHandler(this.FormTip_Load);
             this.ResizeEnd += new System.EventHandler(this.FormTip_ResizeEnd);
             this.Move += new System.EventHandler(this.FormTip_Move);
@@ -197,5 +222,7 @@ namespace HLN.Forms
         private System.Windows.Forms.Button buttonPrevious;
         private Button buttonAlreadyMemorized;
         private Label labelCurrentWordIndex;
+        private Button buttonConfig;
+        private Button button1;
     }
 }

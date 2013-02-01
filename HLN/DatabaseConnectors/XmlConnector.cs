@@ -586,17 +586,12 @@ namespace HLN.DatabaseConnectors
         public Configuration LoadConfiguration() 
         {            
             XElement configElem = XmlConnector.ConfigurationDom.Element("configuration");
-            return this.XlementToConfiguration(configElem);
-            /*if (configElem != null)
-            {
-                return this.XlementToConfiguration(configElem);
-            }
-            return new Configuration();
-             * */
+            return this.XlementToConfiguration(configElem);           
         }
         public void SaveConfiguration(Configuration config) 
         {
             XElement configElem = XmlConnector.ConfigurationDom.Element("configuration");
+            // review configuration
             XmlUtil.SetValue(configElem, "word_playing_pause_time", config.WordPlayingPauseTime);            
             XmlUtil.SetValue(configElem, "word_playing_font_size", config.WordPlayingFontSize);            
             XmlUtil.SetValue(configElem, "word_playing_back_color", config.WordPlayingBackColor);
@@ -604,14 +599,22 @@ namespace HLN.DatabaseConnectors
             XmlUtil.SetValue(configElem, "word_playing_fore_color", config.WordPlayingForeColor);
             XmlUtil.SetValue(configElem, "word_playing_shadow_color", config.WordPlayingShadowColor);
             XmlUtil.SetValue(configElem, "word_playing_effect_color", config.WordPlayingEffectColor); 
-            XmlUtil.SetValue(configElem, "word_playing_max_number_of_words", config.WordPlayingMaxNumberOfWords);           
-            XmlUtil.SetValue(configElem, "save_word_default_category", config.SaveWordDefaultCategory);            
-            XmlUtil.SetValue(configElem, "word_max_length", config.WordMaxLength);
+            XmlUtil.SetValue(configElem, "word_playing_max_number_of_words", config.WordPlayingMaxNumberOfWords);                       
             XmlUtil.SetValue(configElem, "word_playing_type", config.WordPlayingType);
+            //wall configuration
             XmlUtil.SetValue(configElem, "wall_position_x", config.WallPositionX);
-            XmlUtil.SetValue(configElem, "wall_position_y", config.WallPositionY);
+            XmlUtil.SetValue(configElem, "wall_position_y", config.WallPositionY);            
             XmlUtil.SetValue(configElem, "wall_width", config.WallWidth);
             XmlUtil.SetValue(configElem, "wall_height", config.WallHeight);
+            XmlUtil.SetValue(configElem, "wall_pause_time", config.WallPauseTime);
+            XmlUtil.SetValue(configElem, "wall_font_size", config.WallFontSize);
+            XmlUtil.SetValue(configElem, "wall_fore_color", config.WallForeColor);            
+            XmlUtil.SetValue(configElem, "wall_display_type", config.WallDisplayType);
+            XmlUtil.SetValue(configElem, "wall_shadow_color", config.WallShadowColor);            
+            XmlUtil.SetValue(configElem, "wall_max_number_of_words", config.WallMaxNumberOfWords);
+            //other configuration
+            XmlUtil.SetValue(configElem, "save_word_default_category", config.SaveWordDefaultCategory);
+            XmlUtil.SetValue(configElem, "word_max_length", config.WordMaxLength);
 
             XmlConnector.ConfigurationDom.Save(XmlConnector.ConfigurationFilePath);      
         }
@@ -781,6 +784,7 @@ namespace HLN.DatabaseConnectors
         private Configuration XlementToConfiguration(XElement configElem)
         {
             Configuration config = new Configuration();
+            // review configuration
             config.WordPlayingPauseTime = XmlUtil.GetDoubleValue(configElem, "word_playing_pause_time", config.WordPlayingPauseTime);
             config.WordPlayingFontSize = XmlUtil.GetIntValue(configElem, "word_playing_font_size", config.WordPlayingFontSize);
             config.WordPlayingBackColor = XmlUtil.GetIntValue(configElem, "word_playing_back_color", config.WordPlayingBackColor);
@@ -788,14 +792,23 @@ namespace HLN.DatabaseConnectors
             config.WordPlayingEffect = XmlUtil.GetBoolValue(configElem, "word_playing_effect", config.WordPlayingEffect);
             config.WordPlayingShadowColor = XmlUtil.GetIntValue(configElem, "word_playing_shadow_color", config.WordPlayingShadowColor);
             config.WordPlayingEffectColor = XmlUtil.GetIntValue(configElem, "word_playing_effect_color", config.WordPlayingEffectColor);
-            config.WordPlayingMaxNumberOfWords = XmlUtil.GetIntValue(configElem, "word_playing_max_number_of_words", config.WordPlayingMaxNumberOfWords);
-            config.SaveWordDefaultCategory = XmlUtil.GetIntValue(configElem, "save_word_default_category", config.SaveWordDefaultCategory);            
-            config.WordMaxLength = XmlUtil.GetIntValue(configElem, "word_max_length", config.WordMaxLength);
+            config.WordPlayingMaxNumberOfWords = XmlUtil.GetIntValue(configElem, "word_playing_max_number_of_words", config.WordPlayingMaxNumberOfWords);            
             config.WordPlayingType = XmlUtil.GetIntValue(configElem, "word_playing_type", config.WordPlayingType);
+            // wall configuration
             config.WallPositionX = XmlUtil.GetDoubleValue(configElem, "wall_position_x", config.WallPositionX);
             config.WallPositionY = XmlUtil.GetDoubleValue(configElem, "wall_position_y", config.WallPositionY);
             config.WallWidth = XmlUtil.GetDoubleValue(configElem, "wall_width", config.WallWidth);
             config.WallHeight = XmlUtil.GetDoubleValue(configElem, "wall_height", config.WallHeight);
+            config.WallPauseTime = XmlUtil.GetDoubleValue(configElem, "wall_pause_time", config.WallPauseTime);
+            config.WallFontSize = XmlUtil.GetIntValue(configElem, "wall_font_size", config.WallFontSize);
+            config.WallForeColor = XmlUtil.GetIntValue(configElem, "wall_fore_color", config.WallForeColor);            
+            config.WallDisplayType = XmlUtil.GetIntValue(configElem, "wall_display_type", config.WallDisplayType);
+            config.WallShadowColor = XmlUtil.GetIntValue(configElem, "wall_shadow_color", config.WallShadowColor);            
+            config.WallMaxNumberOfWords = XmlUtil.GetIntValue(configElem, "wall_max_number_of_words", config.WallMaxNumberOfWords);
+            // other configuration
+            config.SaveWordDefaultCategory = XmlUtil.GetIntValue(configElem, "save_word_default_category", config.SaveWordDefaultCategory);
+            config.WordMaxLength = XmlUtil.GetIntValue(configElem, "word_max_length", config.WordMaxLength);
+            
             return config;
         }                
     }
