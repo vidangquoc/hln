@@ -12,6 +12,7 @@
   ( . Khong cho form nam ngoai man hinh khi khoi dong ( ook ) )
   ( . man hinh thay doi do phan giai -> giu nguyen vi tri tuong doi khi khoi dong ( ook ) ) 
   . Them button chinh tu ( error: change word -> sound remain )
+  . Mouse wheel -> hien thi tu truoc, tu sau
   . Add using tips
   . Win + D -> wall bi dau ( pending )
   

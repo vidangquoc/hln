@@ -50,6 +50,7 @@ namespace HLN.Forms
             this.TransparencyKey = Color.Lime;
             this.panelDisplayWord.BackColor = Color.Lime;
             HookManager.MouseMove += HookManager_MouseMove;
+            HookManager.MouseWheel += HookManager_MouseWheel;
             this.ApplyConfiguration();            
             this.OrganizeComponents();
             this.Initialized = true;
@@ -222,8 +223,7 @@ namespace HLN.Forms
                 this.DrawingArea.Width = Convert.ToInt32(drawingSize.Width);
                 this.DrawingArea.Height = Convert.ToInt32(drawingSize.Height);
                 // draw drawing area
-                this.DrawDrawingArea();
-                
+                //this.DrawDrawingArea();                
             }            
         }
 
@@ -294,26 +294,38 @@ namespace HLN.Forms
 
         private void buttonNext_Click(object sender, EventArgs e)
         {
+            this.MoveForward();    
+        }
+
+        private void MoveForward(bool showMeaning = false)
+        {
             if (ListOfWords.IsEmpty()) return;
             this.CurrentWordIndex++;
             if (this.CurrentWordIndex >= this.WordCount())
-            {                
+            {
                 this.CurrentWordIndex = 0;
             }
-            this.DrawCurrentWord();            
+            this.DrawCurrentWord();
+            if (showMeaning) this.ShowCurrentWordMeaning();
             this.ThreadManualPlayWordSound(this.CurrentWord());            
         }
 
         private void buttonPrevious_Click(object sender, EventArgs e)
         {
-            if (ListOfWords.IsEmpty()) return;            
+            this.MoveBackward();
+        }
+
+        private void MoveBackward(bool showMeaning = false) 
+        {
+            if (ListOfWords.IsEmpty()) return;
             this.CurrentWordIndex--;
-            if (this.CurrentWordIndex < 0 )
+            if (this.CurrentWordIndex < 0)
             {
                 this.CurrentWordIndex = this.WordCount() - 1;
             }
-            this.DrawCurrentWord();            
-            this.ThreadManualPlayWordSound(this.CurrentWord());            
+            this.DrawCurrentWord();
+            if (showMeaning) this.ShowCurrentWordMeaning();
+            this.ThreadManualPlayWordSound(this.CurrentWord());
         }
 
         private void ThreadManualPlayWordSound(Word word)
@@ -440,12 +452,9 @@ namespace HLN.Forms
             if (DrawingArea.Contains( Cursor.Position )) // if mouse is moving inside drawing area
             {                                
                 this.PauseSlide = true;
-                Point panelLocationToScreen = this.panelDisplayWord.PointToScreen(Point.Empty);                
-                labelWordMeaning.Location = new Point(DrawingArea.Location.X - panelLocationToScreen.X, DrawingArea.Location.Y - panelLocationToScreen.Y - labelWordMeaning.Height);
-                labelWordMeaning.Text = this.CurrentWord().MotherLangMeaning;                
-                labelWordMeaning.Visible = true;
+                this.ShowCurrentWordMeaning();
                 if (!this.MeaningShown)
-                {
+                {                    
                     this.MeaningShown = true;
                     this.SetTimeToDrawWord(200); // re-draw word                    
                 }                
@@ -458,7 +467,30 @@ namespace HLN.Forms
                     this.PauseSlide = false;
                 }
             }
-        }        
+        }
+
+        private void ShowCurrentWordMeaning()
+        {
+            Point panelLocationToScreen = this.panelDisplayWord.PointToScreen(Point.Empty);
+            labelWordMeaning.Location = new Point(DrawingArea.Location.X - panelLocationToScreen.X, DrawingArea.Location.Y - panelLocationToScreen.Y - labelWordMeaning.Height);
+            labelWordMeaning.Text = this.CurrentWord().MotherLangMeaning;
+            labelWordMeaning.Visible = true;
+        }
+
+        private void HookManager_MouseWheel(object sender, MouseEventArgs e)
+        {
+            if (DrawingArea.Contains(Cursor.Position)) // if mouse is moving inside drawing area
+            {
+                if (e.Delta < 0)
+                {
+                    this.MoveBackward(true);
+                }
+                else if (e.Delta > 0)
+                {
+                    this.MoveForward(true);
+                }
+            }
+        }
 
         private void buttonAlreadyMemorized_Click(object sender, EventArgs e)
         {
