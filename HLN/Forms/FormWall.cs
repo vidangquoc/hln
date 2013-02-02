@@ -12,7 +12,7 @@ using Gma.UserActivityMonitor;
 
 namespace HLN.Forms
 {
-    public partial class FormTip : Form
+    public partial class FormWall : Form
     {        
         delegate void DisplayWordCallBack(Word word);
         delegate void PlaySoundCallBack(byte[] soundBytes);
@@ -35,7 +35,7 @@ namespace HLN.Forms
         private Rectangle DrawingArea;        
         private bool Initialized = false;
         
-        public FormTip()
+        public FormWall()
         {
             InitializeComponent();
             Initialize();
@@ -49,7 +49,7 @@ namespace HLN.Forms
             this.BackColor = Color.Lime;
             this.TransparencyKey = Color.Lime;
             this.panelDisplayWord.BackColor = Color.Lime;
-            HookManager.MouseMove += HookManager_MouseMove;            
+            HookManager.MouseMove += HookManager_MouseMove;
             this.ApplyConfiguration();            
             this.OrganizeComponents();
             this.Initialized = true;
@@ -63,7 +63,7 @@ namespace HLN.Forms
             this.CurrentWordIndex = 0;
         }
 
-        public void ApplyConfiguration()
+        private void ApplyConfiguration()
         {                        
             this.ShadowBrush = new SolidBrush(Color.FromArgb(Common.configuration.WallShadowColor));
             this.TextBrush = new SolidBrush(Color.FromArgb(Common.configuration.WallForeColor));
@@ -138,7 +138,7 @@ namespace HLN.Forms
                 
             }
         }
-        private void SetTimeToDrawWord(int milliseconds = 1000)
+        private void SetTimeToDrawWord(int milliseconds = 100)
         {
             if (SetTimeToDrawWordThread != null) SetTimeToDrawWordThread.Abort();
             SetTimeToDrawWordThread = new Thread(SetTimeToDrawWordImplementer);
@@ -155,16 +155,19 @@ namespace HLN.Forms
 
         private void SlideDisplayWord(Word word)
         {            
-            this.DrawWord(word);
-            this.SlidePlayWordSound(word);
+            this.DrawWord(word);            
             this.DisplayCurrentWordOrder();
+            if (Common.configuration.WallAutoRead)
+            {
+                this.SlidePlayWordSound(word);
+            }
         }
 
         private void SlidePlayWordSound(Word word)
         {
             if (word.Sound1 == "") // try to reload sound data first
             {
-                word = word.Load(word.Id);
+                word = Word.Load(word.Id);
                 word.GetWordSoundBytes();
             }
             //specify which sound file to play
@@ -193,39 +196,54 @@ namespace HLN.Forms
             this.DrawText(word.EnglishWord);
         }  
 
-        private void DrawText(string word)
+        private void DrawText(string text)
         {            
             Font font = this.panelDisplayWord.Font;
             //calculate form size
-            SizeF drawingSize = this.Graphics.MeasureString(word, font);
+            SizeF drawingSize = this.Graphics.MeasureString(text, font);
             //clear graphic interface            
-            this.Graphics.Clear(Color.Lime);            
-            if (word != "")
+            this.Graphics.Clear(Color.Lime);
+            if (text != "")
             {
                 //draw string                        
                 if (drawingSize.Width > this.panelDisplayWord.Width)
                 {
                     int fontSize = Convert.ToInt32(this.panelDisplayWord.Width * font.Size / drawingSize.Width);
                     font = Utils.ChangeFontSize(font, fontSize);
-                    drawingSize = this.Graphics.MeasureString(word, font);
+                    drawingSize = this.Graphics.MeasureString(text, font);
                 }
                 int x = Convert.ToInt32((this.panelDisplayWord.Width - drawingSize.Width) / 2);
                 int y = Convert.ToInt32((this.panelDisplayWord.Height - drawingSize.Height) / 2);
-                Utils.Draw3DText(this.Graphics, ShadowBrush, this.TextBrush, font, word, x, y, Common.configuration.WallDisplayType);
+                Utils.Draw3DText(this.Graphics, ShadowBrush, this.TextBrush, font, text, x, y, Common.configuration.WallDisplayType, transparentBackground: true);                
                 //
-                this.DrawingArea.X = this.Location.X + this.panelDisplayWord.Location.X + x;
-                this.DrawingArea.Y = this.Location.Y + this.panelDisplayWord.Location.Y + y;
+                Point panelLocationToScreen = this.panelDisplayWord.PointToScreen(Point.Empty);
+                this.DrawingArea.X = panelLocationToScreen.X + x;
+                this.DrawingArea.Y = panelLocationToScreen.Y + y;
                 this.DrawingArea.Width = Convert.ToInt32(drawingSize.Width);
                 this.DrawingArea.Height = Convert.ToInt32(drawingSize.Height);
+                // draw drawing area
+                this.DrawDrawingArea();
+                
             }            
-        }       
+        }
+
+        private void DrawDrawingArea()
+        {
+            Pen pen = new Pen(Color.Red, 1);
+            Rectangle area = new Rectangle();
+            area.X = this.DrawingArea.X - this.panelDisplayWord.PointToScreen(Point.Empty).X;
+            area.Y = this.DrawingArea.Y - this.panelDisplayWord.PointToScreen(Point.Empty).Y;
+            area.Width = this.DrawingArea.Width;
+            area.Height = this.DrawingArea.Height;
+            this.Graphics.DrawRectangle(pen, area);
+        }
 
         private void PlayWordSound(object inWord)
         {
             Word word = (Word)inWord;
             if (word.Sound1 == "") // try to reload sound data first
             {
-                word = word.Load(word.Id);
+                word = Word.Load(word.Id);
                 word.GetWordSoundBytes();
             }            
             //play sound1
@@ -245,7 +263,7 @@ namespace HLN.Forms
             Word word = (Word)inWord;
             if (word.Sound1 == "") // try to reload sound data first
             {
-                word = word.Load(word.Id);
+                word = Word.Load(word.Id);
                 word.GetWordSoundBytes();
             }
             PlaySoundCallBack cb = new PlaySoundCallBack(PlaySound);
@@ -391,11 +409,7 @@ namespace HLN.Forms
             height = height > workingAreaHeight ? workingAreaHeight : height; // if wall height exceeds height of working area
             //
             double percentPositionX = Common.configuration.WallPositionX; // in percentage of working area
-            double percentPositionY = Common.configuration.WallPositionY; // in percentage of working area
-            if (percentPositionX == -1000 && percentPositionY == -1000)// default values
-            {
-                percentPositionX = percentPositionY = 0.5;
-            }
+            double percentPositionY = Common.configuration.WallPositionY; // in percentage of working area            
             int absPositionX = workingArea.X + Convert.ToInt32(percentPositionX * workingAreaWidth);
             int absPositionY = workingArea.Y + Convert.ToInt32(percentPositionY * workingAreaHeight);
             // if wall exceeds left/top margin of the working area
@@ -422,15 +436,12 @@ namespace HLN.Forms
 
         private void HookManager_MouseMove(object sender, MouseEventArgs e)
         {
-            if (ListOfWords.IsEmpty() || this.IsDisposed) return;
-            
-            if (DrawingArea.Contains(Cursor.Position)) // if mouse is moving inside drawing area
+            if (ListOfWords.IsEmpty() || this.IsDisposed) return;            
+            if (DrawingArea.Contains( Cursor.Position )) // if mouse is moving inside drawing area
             {                                
                 this.PauseSlide = true;
-                Point point = new Point();                
-                point.X = DrawingArea.Location.X - this.Left;
-                point.Y = DrawingArea.Location.Y - this.Top - labelWordMeaning.Height;
-                labelWordMeaning.Location = point;                
+                Point panelLocationToScreen = this.panelDisplayWord.PointToScreen(Point.Empty);                
+                labelWordMeaning.Location = new Point(DrawingArea.Location.X - panelLocationToScreen.X, DrawingArea.Location.Y - panelLocationToScreen.Y - labelWordMeaning.Height);
                 labelWordMeaning.Text = this.CurrentWord().MotherLangMeaning;                
                 labelWordMeaning.Visible = true;
                 if (!this.MeaningShown)
@@ -483,8 +494,9 @@ namespace HLN.Forms
 
         private void buttonConfig_Click(object sender, EventArgs e)
         {
-            WallConfigurationChangeCallBack callback = new WallConfigurationChangeCallBack(this.ApplyConfiguration);
-            callback += new WallConfigurationChangeCallBack(this.DrawCurrentWord);
+            WallConfigurationChangeCallBack callback = null;
+            callback += new WallConfigurationChangeCallBack( this.ApplyConfiguration );
+            callback += new WallConfigurationChangeCallBack( () => this.SetTimeToDrawWord(10) );
             FormWallConfig configForm = new FormWallConfig(callback, this);
             configForm.Show();
         }
@@ -533,6 +545,19 @@ namespace HLN.Forms
             if (this.ListOfWords.IsEmpty()) return;            
             this.LoadWords(); // reload word list   
             this.DrawCurrentWord();
+        }
+
+        private void buttonEdit_Click(object sender, EventArgs e)
+        {
+            FormWordEditClosingCallBack callback = new FormWordEditClosingCallBack(this.ReloadCurrentWord);
+            callback += new FormWordEditClosingCallBack(this.DrawCurrentWord);
+            FormWordEdit wordEditForm = new FormWordEdit(this.CurrentWord().Id, callback);            
+            wordEditForm.Show();
+        }
+
+        private void ReloadCurrentWord()
+        {
+            this.ListOfWords.Words[this.CurrentWordIndex] = Word.Load(this.CurrentWord().Id);           
         }
     }
 }

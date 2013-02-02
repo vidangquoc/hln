@@ -11,7 +11,7 @@ namespace HLN
     public partial class MainForm : Form
     {
         NetworkAvailabilityChangedEventHandler networkChangeHandler = null;
-        FormTip tipForm = null;
+        FormWall tipForm = null;
         private static int WM_QUERYENDSESSION = 0x11;
         private static bool systemShutdown = false;
 
@@ -109,7 +109,7 @@ namespace HLN
             {
                 if (this.tipForm == null || this.tipForm.IsDisposed)
                 {
-                    this.tipForm = new FormTip();
+                    this.tipForm = new FormWall();
                 }
                 this.tipForm.Show();
             }

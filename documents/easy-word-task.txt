@@ -9,11 +9,12 @@
  
 
 + hien thi 1 tu len man hinh theo 1 khoang thoi gian nhat dinh ( dang lam )
-  . Them button chinh tu
-  . Add using tips  
+  ( . Khong cho form nam ngoai man hinh khi khoi dong ( ook ) )
+  ( . man hinh thay doi do phan giai -> giu nguyen vi tri tuong doi khi khoi dong ( ook ) ) 
+  . Them button chinh tu ( error: change word -> sound remain )
+  . Add using tips
   . Win + D -> wall bi dau ( pending )
-  . Khong cho form nam ngoai man hinh khi khoi dong ( ook )
-  . man hinh thay doi do phan giai -> giu nguyen vi tri tuong doi khi khoi dong ( ook )
+  
   
 
 + dang tim tu -> cancel -> dung cu

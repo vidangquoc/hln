@@ -22,7 +22,7 @@ namespace HLN.Forms
         {
             InitializeComponent();
             this.ImageCache = new Dictionary<int, List<byte>>();
-            this.CurrentWord = this.CurrentWord.Load(wordId);
+            this.CurrentWord = Word.Load(wordId);
             this.GetImageSource();
             this.ShowCurrentImage();            
         }

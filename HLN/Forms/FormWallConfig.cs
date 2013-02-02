@@ -21,7 +21,7 @@ namespace HLN.Forms
 
         private Configuration Config = new Configuration();
 
-        public FormWallConfig(WallConfigurationChangeCallBack changeCallBack = null, FormTip owner = null)
+        public FormWallConfig(WallConfigurationChangeCallBack changeCallBack = null, FormWall owner = null)
         {
             InitializeComponent();
             this.Owner = owner;
@@ -55,10 +55,10 @@ namespace HLN.Forms
                     comboBoxWordNum.SelectedItem = item;
                 }
             }
-
             this.TextBrush = new SolidBrush(Color.FromArgb(this.Config.WallForeColor));            
             this.radioButtonTextStyleFlat.Checked = this.Config.WallDisplayType == 0 ? true : false;
-            this.radioButtonTextStyleFloat.Checked = this.Config.WallDisplayType == 1 ? true : false;            
+            this.radioButtonTextStyleFloat.Checked = this.Config.WallDisplayType == 1 ? true : false;
+            this.checkBoxAutoRead.Checked = this.Config.WallAutoRead;
         }
 
         private void buttonSaveConfig_Click(object sender, EventArgs e)
@@ -67,6 +67,7 @@ namespace HLN.Forms
             this.Config.WallFontSize = Convert.ToInt32(comboBoxFontSize.SelectedItem);            
             this.Config.WallForeColor = this.TextBrush.Color.ToArgb();
             this.Config.WallMaxNumberOfWords = Convert.ToInt32(comboBoxWordNum.SelectedItem);
+            this.Config.WallAutoRead = checkBoxAutoRead.Checked;
             this.Config.Save();
             Common.configuration = this.Config;
             //apply changes
@@ -92,14 +93,11 @@ namespace HLN.Forms
         {
             if (MyMessageBox.Show("Hủy cài đặt hiện tại và khôi phục cài đặt mặc định?", buttonYes:true, buttonNO: true) == DialogResult.Yes)
             {
-                //apply changes
-                this.Config = new Configuration();
+                this.Config.RestoreWallDefaults(); //restore defauts
                 this.Config.Save();
-                Common.configuration = this.Config;
-                //refresh form
-                this.SetValues();
-                this.DrawText();
+                Common.configuration = this.Config; //apply changes                
                 if (this.ChangeCallBack != null) this.ChangeCallBack();
+                this.Close();
             }
         }
 

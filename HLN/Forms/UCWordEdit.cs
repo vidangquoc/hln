@@ -40,7 +40,7 @@ namespace HLN.Forms
             this.CurrentWord = new Word();
             if (this.CurrentWordId != 0)
             {
-                this.CurrentWord = this.CurrentWord.Load(this.CurrentWordId);
+                this.CurrentWord = Word.Load(this.CurrentWordId);
             }
             this.SoundEngine = new IrrKlang.ISoundEngine();
             //

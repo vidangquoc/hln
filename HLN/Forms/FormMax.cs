@@ -34,7 +34,7 @@ namespace HLN.Forms
             //calculate form size
             SizeF size = graphics.MeasureString(word, font);    
             //clear graphic interface           
-            graphics.Clear(Color.FromArgb(Common.configuration.WordPlayingBackColor));
+            graphics.Clear(Color.FromArgb(Common.configuration.ReviewBackColor));
             //draw string                        
             if (size.Width > this.Width)
             {
@@ -45,16 +45,16 @@ namespace HLN.Forms
             int x = Convert.ToInt32((this.Width - size.Width) / 2);
             int y = Convert.ToInt32((this.Height - size.Height) / 2);
 
-            Utils.Draw3DText(graphics, shadowBrush, textBrush, font, word, x, y, Common.configuration.WordPlayingType, Common.configuration.WordPlayingEffect, Common.configuration.WordPlayingEffectColor, Common.configuration.WordPlayingBackColor);            
+            Utils.Draw3DText(graphics, shadowBrush, textBrush, font, word, x, y, Common.configuration.ReviewDisplayType, Common.configuration.ReviewBackgroundEffect, Common.configuration.ReviewBackgroundEffectColor, Common.configuration.ReviewBackColor);            
         }
 
         public void SetConfiguration()
         {
-            Color textColor = Color.FromArgb(Common.configuration.WordPlayingForeColor);
+            Color textColor = Color.FromArgb(Common.configuration.ReviewForeColor);
             this.textBrush = new SolidBrush(textColor);
-            this.shadowBrush = new SolidBrush(Color.FromArgb(Common.configuration.WordPlayingShadowColor));          
-            this.Font = Utils.ChangeFontSize(this.Font, Common.configuration.WordPlayingFontSize);
-            this.BackColor = Color.FromArgb(Common.configuration.WordPlayingBackColor);
+            this.shadowBrush = new SolidBrush(Color.FromArgb(Common.configuration.ReviewShadowColor));          
+            this.Font = Utils.ChangeFontSize(this.Font, Common.configuration.ReviewFontSize);
+            this.BackColor = Color.FromArgb(Common.configuration.ReviewBackColor);
             //
             this.Width = Screen.PrimaryScreen.Bounds.Width;
             this.Height = Screen.PrimaryScreen.Bounds.Height;

@@ -81,7 +81,7 @@ namespace HLN.Forms
         private void ReloadWord()
         {
             Word oldWord = this.CurrentSearchWordList.Words[CurrentWordIndex];
-            this.CurrentSearchWordList.Words[CurrentWordIndex] = oldWord.Load(oldWord.Id);
+            this.CurrentSearchWordList.Words[CurrentWordIndex] = Word.Load(oldWord.Id);
             if (oldWord.EnglishWord != this.CurrentSearchWordList.Words[CurrentWordIndex].EnglishWord)
             {
                 //update datagrid
@@ -117,9 +117,8 @@ namespace HLN.Forms
         private void contextMenuStrip_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {
             DataGridViewCell cell = (DataGridViewCell)dataGridSearchWordList.SelectedRows[0].Cells["Id"];
-            int wordId = Convert.ToInt32(cell.Value);
-            Word word = new Word();
-            word = word.Load(wordId);
+            int wordId = Convert.ToInt32(cell.Value);            
+            Word word = Word.Load(wordId);
             //
             if (e.ClickedItem.Name == "Delete")
             {                                

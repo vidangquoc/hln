@@ -38,18 +38,18 @@ namespace HLN.Forms
             this.Width = Convert.ToInt32(size.Width);
             this.Height = Convert.ToInt32(size.Height) + 3;
             //clear graphic interface           
-            graphics.Clear(Color.FromArgb(Common.configuration.WordPlayingBackColor));
+            graphics.Clear(Color.FromArgb(Common.configuration.ReviewBackColor));
             //draw string
-            Utils.Draw3DText(graphics, shadowBrush, textBrush, font, word, 0, 0, Common.configuration.WordPlayingType, Common.configuration.WordPlayingEffect, Common.configuration.WordPlayingEffectColor, Common.configuration.WordPlayingBackColor);
+            Utils.Draw3DText(graphics, shadowBrush, textBrush, font, word, 0, 0, Common.configuration.ReviewDisplayType, Common.configuration.ReviewBackgroundEffect, Common.configuration.ReviewBackgroundEffectColor, Common.configuration.ReviewBackColor);
         }
 
         public void SetConfiguration()
         {
-            Color textColor = Color.FromArgb(Common.configuration.WordPlayingForeColor);
-            this.shadowBrush = new SolidBrush(Color.FromArgb(Common.configuration.WordPlayingShadowColor));
+            Color textColor = Color.FromArgb(Common.configuration.ReviewForeColor);
+            this.shadowBrush = new SolidBrush(Color.FromArgb(Common.configuration.ReviewShadowColor));
             this.textBrush = new SolidBrush(textColor);            
-            this.Font = Utils.ChangeFontSize(this.Font, Common.configuration.WordPlayingFontSize);
-            this.BackColor = Color.FromArgb(Common.configuration.WordPlayingBackColor);
+            this.Font = Utils.ChangeFontSize(this.Font, Common.configuration.ReviewFontSize);
+            this.BackColor = Color.FromArgb(Common.configuration.ReviewBackColor);
         }
     }
 }

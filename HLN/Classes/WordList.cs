@@ -41,7 +41,7 @@ namespace HLN.Classes
             if (NotRecalledTimes == null) NotRecalledTimes = new Dictionary<int, int>();
             foreach (Word word in this.Words) 
             {
-                Word freshWord = word.Load(word.Id);
+                Word freshWord = Word.Load(word.Id);
                 if (freshWord != null)
                 {
                     int NotRecallTimes = NotRecalledTimes.ContainsKey(freshWord.Id) ? NotRecalledTimes[freshWord.Id] : 0;

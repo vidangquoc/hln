@@ -69,10 +69,10 @@ namespace HLN.Classes
         {
             Common.DataConnector.SaveWord(this);
         }
-        public Word Load(int Id)
-        {            
+        public static Word Load(int Id)
+        {
             return Common.DataConnector.LoadWord(Id);
-        }
+        }        
         public void Delete()
         {
             Common.DataConnector.DeleteWord(this.Id);

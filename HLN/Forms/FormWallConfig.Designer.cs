@@ -51,6 +51,8 @@
             this.labelPauseTime = new System.Windows.Forms.Label();
             this.colorDialog = new System.Windows.Forms.ColorDialog();
             this.labelTimeUnit = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.checkBoxAutoRead = new System.Windows.Forms.CheckBox();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -207,7 +209,7 @@
             "100",
             "110",
             "120"});
-            this.comboBoxWordNum.Location = new System.Drawing.Point(390, 6);
+            this.comboBoxWordNum.Location = new System.Drawing.Point(364, 6);
             this.comboBoxWordNum.MaxDropDownItems = 24;
             this.comboBoxWordNum.Name = "comboBoxWordNum";
             this.comboBoxWordNum.Size = new System.Drawing.Size(59, 21);
@@ -216,7 +218,7 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(285, 9);
+            this.label3.Location = new System.Drawing.Point(259, 9);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(99, 13);
             this.label3.TabIndex = 38;
@@ -307,11 +309,31 @@
             this.labelTimeUnit.TabIndex = 41;
             this.labelTimeUnit.Text = "giây";
             // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(446, 9);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(116, 13);
+            this.label4.TabIndex = 42;
+            this.label4.Text = "Tự động đọc phiên âm";
+            // 
+            // checkBoxAutoRead
+            // 
+            this.checkBoxAutoRead.AutoSize = true;
+            this.checkBoxAutoRead.Location = new System.Drawing.Point(568, 9);
+            this.checkBoxAutoRead.Name = "checkBoxAutoRead";
+            this.checkBoxAutoRead.Size = new System.Drawing.Size(15, 14);
+            this.checkBoxAutoRead.TabIndex = 43;
+            this.checkBoxAutoRead.UseVisualStyleBackColor = true;
+            // 
             // FormWallConfig
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(635, 429);
+            this.Controls.Add(this.checkBoxAutoRead);
+            this.Controls.Add(this.label4);
             this.Controls.Add(this.labelTimeUnit);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.comboBoxWordNum);
@@ -353,5 +375,7 @@
         private System.Windows.Forms.Label labelPauseTime;
         private System.Windows.Forms.ColorDialog colorDialog;
         private System.Windows.Forms.Label labelTimeUnit;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.CheckBox checkBoxAutoRead;
     }
 }

@@ -163,7 +163,7 @@ namespace HLN.Forms
                 ListOfWords = new WordList();
                 Category selectedCategory = (Category)comboBoxCategory.SelectedItem;
                 //Get list of words excluding words that have been learnt in current day                
-                ListOfWords.GetWords(selectedCategory.Id, "", true, false, Common.configuration.WordPlayingMaxNumberOfWords);
+                ListOfWords.GetWords(selectedCategory.Id, "", true, false, Common.configuration.ReviewMaxNumberOfWords);
                 this.CurrentCategoryId = selectedCategory.Id;
                 //Shuffle words
                 ListOfWords.Shuffle();
@@ -171,7 +171,7 @@ namespace HLN.Forms
                 {
                     /*WordList wordList = new WordList();
                     //Get list of words including words that have been learnt in current day
-                    wordList.GetWords(selectedCategory.Id, "", true, false, Common.configuration.WordPlayingMaxNumberOfWords);
+                    wordList.GetWords(selectedCategory.Id, "", true, false, Common.configuration.ReviewMaxNumberOfWords);
                     if ( wordList.Words.Count > 0 )
                     {
                         string message = "Tất cả các từ ";
@@ -323,7 +323,7 @@ namespace HLN.Forms
                 {
                     this.SlidePlaySecondSound = false;//play first sound of the next word
                 }
-                Thread.Sleep(TimeSpan.FromSeconds(Common.configuration.WordPlayingPauseTime));
+                Thread.Sleep(TimeSpan.FromSeconds(Common.configuration.ReviewPauseTime));
             }
         }        
 
@@ -358,7 +358,7 @@ namespace HLN.Forms
         {
             if (word.Sound1 == "") // try to reload sound data first
             {
-                word = word.Load(word.Id);
+                word = Word.Load(word.Id);
                 word.GetWordSoundBytes();
             }
             //specify which sound file to play
@@ -411,7 +411,7 @@ namespace HLN.Forms
             Word word = (Word)inWord;
             if (word.Sound1 == "") // try to reload sound data first
             {
-                word = word.Load(word.Id);
+                word = Word.Load(word.Id);
                 word.GetWordSoundBytes();
             }
             PlaySoundCallBack cb = new PlaySoundCallBack(PlaySound);
@@ -447,7 +447,7 @@ namespace HLN.Forms
             //calculate form size
             SizeF size = graphics.MeasureString(word, font);
             //clear graphic interface           
-            graphics.Clear(Color.FromArgb(Common.configuration.WordPlayingBackColor));
+            graphics.Clear(Color.FromArgb(Common.configuration.ReviewBackColor));
             if (word != "")
             {
                 //draw string                        
@@ -459,7 +459,7 @@ namespace HLN.Forms
                 }
                 int x = Convert.ToInt32((this.panelDisplayWord.Width - size.Width) / 2);
                 int y = Convert.ToInt32((this.panelDisplayWord.Height - size.Height) / 2);
-                Utils.Draw3DText(graphics, shadowBrush, textBrush, font, word, x, y, Common.configuration.WordPlayingType, Common.configuration.WordPlayingEffect, Common.configuration.WordPlayingEffectColor, Common.configuration.WordPlayingBackColor);
+                Utils.Draw3DText(graphics, shadowBrush, textBrush, font, word, x, y, Common.configuration.ReviewDisplayType, Common.configuration.ReviewBackgroundEffect, Common.configuration.ReviewBackgroundEffectColor, Common.configuration.ReviewBackColor);
             }
         }
 
@@ -489,11 +489,11 @@ namespace HLN.Forms
         private void SetConfiguration()
         {
             //Set configuration           
-            this.panelDisplayWord.BackColor = Color.FromArgb(Common.configuration.WordPlayingBackColor);
-            Color textColor = Color.FromArgb(Common.configuration.WordPlayingForeColor);
-            this.shadowBrush = new SolidBrush(Color.FromArgb(Common.configuration.WordPlayingShadowColor));
+            this.panelDisplayWord.BackColor = Color.FromArgb(Common.configuration.ReviewBackColor);
+            Color textColor = Color.FromArgb(Common.configuration.ReviewForeColor);
+            this.shadowBrush = new SolidBrush(Color.FromArgb(Common.configuration.ReviewShadowColor));
             this.textBrush = new SolidBrush(textColor);            
-            this.panelDisplayWord.Font = Utils.ChangeFontSize(this.Font, Common.configuration.WordPlayingFontSize);
+            this.panelDisplayWord.Font = Utils.ChangeFontSize(this.Font, Common.configuration.ReviewFontSize);
             graphics = this.panelDisplayWord.CreateGraphics();
             //
             this.MiniForm.SetConfiguration();
@@ -514,7 +514,7 @@ namespace HLN.Forms
         {
             Word oldWord = this.ListOfWords.Words[this.EditedWordRealIndex];
             //Word newWord = oldWord.Load(oldWord.Id);
-            this.ListOfWords.Words[this.EditedWordRealIndex] = oldWord.Load(oldWord.Id);
+            this.ListOfWords.Words[this.EditedWordRealIndex] = Word.Load(oldWord.Id);
             //this.ListOfWords.Words[this.EditedWordRealIndex] = newWord;
             if (oldWord.EnglishWord != this.ListOfWords.Words[this.EditedWordRealIndex].EnglishWord)
             {
@@ -617,7 +617,7 @@ namespace HLN.Forms
         private void buttonConfig_Click(object sender, EventArgs e)
         {
             ConfigurationChangeCallBack callback = new ConfigurationChangeCallBack(this.SetConfiguration);
-            ConfigForm configForm = new ConfigForm(callback);
+            FormReviewConfig configForm = new FormReviewConfig(callback);
             configForm.Show();
         }
 
@@ -636,9 +636,8 @@ namespace HLN.Forms
             Point point = new Point();
             point.X = Cursor.Position.X - Common.theMainForm.Left + 15;
             point.Y = Cursor.Position.Y - Common.theMainForm.Top;
-            int id = Convert.ToInt32(cell.Value);
-            Word word = new Word();
-            word = word.Load(id);            
+            int id = Convert.ToInt32(cell.Value);            
+            Word word = Word.Load(id);            
             toolTip.Show(this.revealWord(word), Common.theMainForm, point);
             this.DrawWord(this.wordDisplay(word));
             this.IndexTracker.RecordNotMemorizedWord(e.RowIndex);
@@ -729,9 +728,8 @@ namespace HLN.Forms
         {
             if (ListOfWords.Words.Count == 0) return;
             DataGridViewCell cell = dataGridWordList.Rows[dataGridWordList.SelectedCells[0].RowIndex].Cells["Id"];
-            int wordId = Convert.ToInt32(cell.Value);
-            Word word = new Word();
-            word = word.Load(wordId);
+            int wordId = Convert.ToInt32(cell.Value);            
+            Word word = Word.Load(wordId);
             word.GetWordSoundBytes();
             if (this.ExampleShown) // if example is being shown, hide it and display word
             {
@@ -787,8 +785,8 @@ namespace HLN.Forms
                 this.ExampleShown = true;
                 //                                
                 richTextBoxWordExampleFull.Text = word.Example;
-                richTextBoxWordExampleFull.BackColor = Color.FromArgb(Common.configuration.WordPlayingBackColor);
-                richTextBoxWordExampleFull.ForeColor = Color.FromArgb(Common.configuration.WordPlayingForeColor);
+                richTextBoxWordExampleFull.BackColor = Color.FromArgb(Common.configuration.ReviewBackColor);
+                richTextBoxWordExampleFull.ForeColor = Color.FromArgb(Common.configuration.ReviewForeColor);
             }
             else
             {
@@ -817,8 +815,8 @@ namespace HLN.Forms
                 this.ExampleShown = true;
                 //
                 richTextBoxWordExamplePartial.Text = word.Example;
-                richTextBoxWordExamplePartial.BackColor = Color.FromArgb(Common.configuration.WordPlayingBackColor);
-                richTextBoxWordExamplePartial.ForeColor = Color.FromArgb(Common.configuration.WordPlayingForeColor);
+                richTextBoxWordExamplePartial.BackColor = Color.FromArgb(Common.configuration.ReviewBackColor);
+                richTextBoxWordExamplePartial.ForeColor = Color.FromArgb(Common.configuration.ReviewForeColor);
                 pictureBoxWordImage.Image = Image.FromFile(Path.Combine(Common.LiveDataPath, word.Image));
             }
             else if (word.Example != "")
@@ -830,8 +828,8 @@ namespace HLN.Forms
                 this.ExampleShown = true;
                 //                                
                 richTextBoxWordExampleFull.Text = word.Example;
-                richTextBoxWordExampleFull.BackColor = Color.FromArgb(Common.configuration.WordPlayingBackColor);
-                richTextBoxWordExampleFull.ForeColor = Color.FromArgb(Common.configuration.WordPlayingForeColor);
+                richTextBoxWordExampleFull.BackColor = Color.FromArgb(Common.configuration.ReviewBackColor);
+                richTextBoxWordExampleFull.ForeColor = Color.FromArgb(Common.configuration.ReviewForeColor);
             }
             else
             {
@@ -847,9 +845,8 @@ namespace HLN.Forms
         private Word GetSelectedWord()
         {
             DataGridViewCell cell = dataGridWordList.Rows[dataGridWordList.SelectedCells[0].RowIndex].Cells["Id"];
-            int wordId = Convert.ToInt32(cell.Value);
-            Word word = new Word();
-            word = word.Load(wordId);
+            int wordId = Convert.ToInt32(cell.Value);            
+            Word word = Word.Load(wordId);
             return word;
         }
         private void buttonView_MouseLeave(object sender, EventArgs e)

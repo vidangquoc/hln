@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Globalization;
 using System.Drawing;
+using System.Drawing.Text;
 using System.IO;
 using System.Drawing.Drawing2D;
 using System.Net.NetworkInformation;
@@ -117,10 +118,14 @@ namespace HLN.Classes
             }
         }
 
-        public static void Draw3DText( Graphics graphics, SolidBrush shadowBrush, SolidBrush textBrush, Font font, string text, int x, int y, int textStyle = 1, bool effect = false, int effectCenterColor = -1, int effectEdgeColor = -1) 
-        {
-            if (text == "") text = " ";// prevent error if text is empty
-            
+        public static void Draw3DText( Graphics graphics, SolidBrush shadowBrush, SolidBrush textBrush, Font font, string text, int x, int y, int textStyle = 1, bool effect = false, int effectCenterColor = -1, int effectEdgeColor = -1, bool transparentBackground = false) 
+        {            
+            if (transparentBackground)
+            {
+                graphics.TextRenderingHint = TextRenderingHint.SingleBitPerPixelGridFit; // Other choices may by TextRenderingHint.ClearTypeGridFit, TextRenderingHint.SingleBitPerPixel                
+            }
+
+            if (text == "") text = " ";// prevent error if text is empty            
             if (textStyle == 1)// draw shadow text
             {
                 if (effect) // if background effect is enabled
@@ -211,43 +216,6 @@ namespace HLN.Classes
             writer.WriteLine(ex.ToString());            
             writer.WriteLine("HelpLink: " + ex.HelpLink);       
             writer.Dispose();
-        }
-
-        /*private byte[][] GetSoundData(string word)
-        {
-            Encoding encoding = new ASCIIEncoding();            
-            string soundUrl = Common.SystemConfiguration.ServerWordUrl;
-            soundUrl = soundUrl.Replace("{{{word}}}", word);
-            List<byte> data = Utils.GetUrlContent(soundUrl, Encoding.ASCII, Common.GetSoundTimeout);
-            if (data.Count == 0)
-            {
-                return new byte[0][];
-            }            
-            else
-            {                              
-                //Encoding encoding = new ASCIIEncoding();
-                byte[] arrData = data.ToArray();
-                string dataString = encoding.GetString(arrData);                                      
-                string seperator = "<-----><-----><-----><-----><----->";
-                int index = dataString.IndexOf(seperator);
-                if (index == -1)
-                {
-                    byte[][] bytes = new byte[1][];
-                    bytes[0] = arrData;
-                    return bytes;                  
-                }
-                else
-                {
-                    byte[][] bytes = new byte[2][];
-                    byte[] bytes_0 = new byte[index];
-                    byte[] bytes_1 = new byte[arrData.Length - (index + seperator.Length)];
-                    Array.Copy(arrData,bytes_0,bytes_0.Length);
-                    Array.Copy(arrData, index + seperator.Length, bytes_1, 0, bytes_1.Length);
-                    bytes[0] = bytes_0;
-                    bytes[1] = bytes_1;
-                    return bytes;                   
-                }
-            }
-        }*/
+        }        
     }
 }

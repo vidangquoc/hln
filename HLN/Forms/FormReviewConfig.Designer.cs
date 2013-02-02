@@ -1,6 +1,6 @@
 ﻿namespace HLN
 {
-    partial class ConfigForm
+    partial class FormReviewConfig
     {
         /// <summary>
         /// Required designer variable.
