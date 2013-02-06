@@ -118,16 +118,18 @@ namespace HLN.Forms
         {
             if (!this.validateNewWord()) return;
             Regex reg = new Regex(@"\s+");
+            string oldEnglishWord = this.CurrentWord.EnglishWord;
             this.CurrentWord.EnglishWord = reg.Replace(textEnglishWord.Text, " ").Trim();
             Category selectedCategory = (Category)comboBoxCategory2.SelectedItem;
             this.CurrentWord.CategoryId = selectedCategory.Id;
             this.CurrentWord.EnglishMeaning = textEnglishMeaning.Text;
             this.CurrentWord.MotherLangMeaning = textMotherLangMeaning.Text;
-            this.CurrentWord.Example = richTextExample.Text;            
-            this.CurrentWord.Save();
-
-            List<Word> words = Common.DataConnector.NoSoundWordList(10, 5);
-
+            this.CurrentWord.Example = richTextExample.Text;
+            if (this.CurrentWordId != 0 && this.CurrentWord.EnglishWord != oldEnglishWord)
+            {
+                this.CurrentWord.EraseSoundData();
+            }
+            this.CurrentWord.Save();           
             Common.NeedRecalculateWordCounts = true; // set flag for recalating word counts in category tab
             //Save current category if new word is being added
             if (this.CurrentWordId == 0 && Common.configuration.SaveWordDefaultCategory != this.CurrentWord.CategoryId)

@@ -205,7 +205,7 @@ namespace HLN.Forms
         {
             if (e.RowIndex != -1)
             {
-                Instruction.ShowInstructions("category_item_right_click", toolTip, Common.theMainForm);
+                Instruction.ShowInstruction("category_item_right_click", toolTip, Common.theMainForm);
             }
         }
 

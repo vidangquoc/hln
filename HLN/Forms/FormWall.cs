@@ -13,7 +13,8 @@ using Gma.UserActivityMonitor;
 namespace HLN.Forms
 {
     public partial class FormWall : Form
-    {        
+    {
+        
         delegate void DisplayWordCallBack(Word word);
         delegate void PlaySoundCallBack(byte[] soundBytes);
         private IrrKlang.ISoundEngine SoundEngine;
@@ -34,6 +35,7 @@ namespace HLN.Forms
         private bool MeaningShown = false; // flag specifying if word meaning is shown at least once
         private Rectangle DrawingArea;        
         private bool Initialized = false;
+        private int EditedWordIndex = 0;
         
         public FormWall()
         {
@@ -223,7 +225,7 @@ namespace HLN.Forms
                 this.DrawingArea.Width = Convert.ToInt32(drawingSize.Width);
                 this.DrawingArea.Height = Convert.ToInt32(drawingSize.Height);
                 // draw drawing area
-                //this.DrawDrawingArea();                
+                //this.DrawDrawingArea();
             }            
         }
 
@@ -294,7 +296,8 @@ namespace HLN.Forms
 
         private void buttonNext_Click(object sender, EventArgs e)
         {
-            this.MoveForward();    
+            this.MoveForward();            
+            this.IncreaseInstructionImplementTimes("wall_next_word");
         }
 
         private void MoveForward(bool showMeaning = false)
@@ -312,7 +315,8 @@ namespace HLN.Forms
 
         private void buttonPrevious_Click(object sender, EventArgs e)
         {
-            this.MoveBackward();
+            this.MoveBackward();            
+            this.IncreaseInstructionImplementTimes("wall_previous_word");
         }
 
         private void MoveBackward(bool showMeaning = false) 
@@ -365,12 +369,12 @@ namespace HLN.Forms
             Point point = new Point();
             point.X = Cursor.Position.X - this.Left;
             point.Y = Cursor.Position.Y - this.Top - 30;            
-            toolTip.Show(this.CurrentWord().MotherLangMeaning, this, point);
+            toolTipWordMeaning.Show(this.CurrentWord().MotherLangMeaning, this, point);
         }
 
         private void buttonView_MouseLeave(object sender, EventArgs e)
         {
-            toolTip.Hide(this);
+            toolTipWordMeaning.Hide(this);
         }        
 
         private void SaveWallConfig()
@@ -500,6 +504,7 @@ namespace HLN.Forms
             Common.DataConnector.SaveWordData();// save data to disk
             this.LoadWords(); // reload word list   
             this.DrawCurrentWord();            
+            this.IncreaseInstructionImplementTimes("wall_memorized_confirm");
         }
 
         private void DrawCurrentWord()
@@ -509,7 +514,7 @@ namespace HLN.Forms
             this.DisplayCurrentWordOrder();
         }
 
-        private void DisplayCurrentWordOrder() 
+        private void DisplayCurrentWordOrder()
         {            
             this.labelCurrentWordIndex.Text = (this.CurrentWordIndex + 1).ToString() + "/" + this.WordCount().ToString();
         }
@@ -548,48 +553,124 @@ namespace HLN.Forms
                     this.Location = new Point(this.Location.X - this.WidthOfBorders / 2, this.Location.Y - this.TitleHeight); // move                       
                     this.Show(); // show ( hide -> move -> show -> keep the desktop clean )
                     this.DrawCurrentWord();
+                    this.IncreaseInstructionImplementTimes("wall_show_command_menu");
                 }
             }
             else if (e.Button == MouseButtons.Right)
             {
-                this.ThreadManualPlayWordSound(this.CurrentWord());
+                this.ThreadManualPlayWordSound(this.CurrentWord());                
+                this.IncreaseInstructionImplementTimes("wall_read_sound");
             }            
         }
 
         private void buttonShrink_Click(object sender, EventArgs e)
         {
             if (ListOfWords.IsEmpty()) return;
-            if (this.FormBorderStyle == FormBorderStyle.SizableToolWindow)
-            {
-                this.Hide(); // hide
-                this.PauseSlide = false;
-                this.FormBorderStyle = FormBorderStyle.None;
-                this.panelControl.Visible = false;
-                this.labelWordMeaning.Visible = false;
-                this.Location = new Point(this.Location.X + this.WidthOfBorders / 2, this.Location.Y + this.TitleHeight); // move
-                this.Show();// show ( hide -> move -> show -> keep the desktop clean )                
-                this.SetTimeToDrawWord(200);
-            }
+            
+            this.Hide(); // hide
+            this.PauseSlide = false;
+            this.FormBorderStyle = FormBorderStyle.None;
+            this.panelControl.Visible = false;
+            this.labelWordMeaning.Visible = false;
+            this.Location = new Point(this.Location.X + this.WidthOfBorders / 2, this.Location.Y + this.TitleHeight); // move
+            this.Show();// show ( hide -> move -> show -> keep the desktop clean )                
+            this.SetTimeToDrawWord(200);            
+            this.IncreaseInstructionImplementTimes("wall_hide_command_menu");
         }
 
         private void buttonRefresh_Click(object sender, EventArgs e)
         {
             if (this.ListOfWords.IsEmpty()) return;            
             this.LoadWords(); // reload word list   
-            this.DrawCurrentWord();
+            this.DrawCurrentWord();            
+            this.IncreaseInstructionImplementTimes("wall_refresh");
         }
 
         private void buttonEdit_Click(object sender, EventArgs e)
         {
-            FormWordEditClosingCallBack callback = new FormWordEditClosingCallBack(this.ReloadCurrentWord);
+            FormWordEditClosingCallBack callback = new FormWordEditClosingCallBack(this.ReloadEditedWord);
             callback += new FormWordEditClosingCallBack(this.DrawCurrentWord);
-            FormWordEdit wordEditForm = new FormWordEdit(this.CurrentWord().Id, callback);            
-            wordEditForm.Show();
+            this.EditedWordIndex = this.CurrentWordIndex;
+            FormWordEdit wordEditForm = new FormWordEdit(this.CurrentWord().Id, callback);
+            wordEditForm.Show();            
+            this.IncreaseInstructionImplementTimes("wall_edit_word");
         }
 
-        private void ReloadCurrentWord()
+        private void ReloadEditedWord()
         {
-            this.ListOfWords.Words[this.CurrentWordIndex] = Word.Load(this.CurrentWord().Id);           
+            Word oldWord = this.ListOfWords.Words[this.EditedWordIndex];
+            this.ListOfWords.Words[this.EditedWordIndex] = Word.Load(oldWord.Id);
+            //reload sound data
+            this.ListOfWords.Words[this.EditedWordIndex].GetWordSoundBytes();
+        }        
+
+        private void HideInstruction()
+        {
+            toolTipInstruction.Hide(this);            
         }
+
+        private void HideInstruction(object sender, EventArgs e)
+        {
+            toolTipInstruction.Hide(this);
+        }
+
+        private void ShowInstruction(string instruction) 
+        {
+            Instruction.ShowInstruction(instruction, toolTipInstruction, this);            
+        }
+
+        private void ShowInstructions(string[] instructions)
+        {
+            Instruction.ShowInstructions(instructions, toolTipInstruction, this);            
+        }
+
+        private void IncreaseInstructionImplementTimes(string instruction)
+        {
+            Instruction.IncreaseImplementTimes(instruction);
+            this.HideInstruction();
+        }
+
+        private void buttonRefresh_MouseEnter(object sender, EventArgs e)
+        {            
+            this.ShowInstruction("wall_refresh");             
+        }
+
+        private void buttonAlreadyMemorized_MouseEnter(object sender, EventArgs e)
+        {
+            this.ShowInstruction("wall_memorized_confirm");
+        }        
+
+        private void buttonEdit_MouseEnter(object sender, EventArgs e)
+        {
+            this.ShowInstruction("wall_edit_word");
+        }        
+
+        private void buttonPrevious_MouseEnter(object sender, EventArgs e)
+        {
+            this.ShowInstruction("wall_previous_word");
+        }
+        
+        private void buttonNext_MouseEnter(object sender, EventArgs e)
+        {
+            this.ShowInstruction("wall_next_word");
+        }
+        
+        private void buttonShrink_MouseEnter(object sender, EventArgs e)
+        {
+            this.ShowInstruction("wall_hide_command_menu");
+        }        
+
+        private void panelDisplayWord_MouseEnter(object sender, EventArgs e)
+        {
+            if (this.FormBorderStyle == FormBorderStyle.None)
+            {                
+                this.ShowInstructions(new string[2] { "wall_read_sound", "wall_show_command_menu" });
+            }
+            else 
+            {
+                this.ShowInstruction("wall_read_sound");
+            }
+            this.DrawCurrentWord();            
+        }        
     }
 }

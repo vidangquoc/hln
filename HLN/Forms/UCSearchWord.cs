@@ -179,7 +179,7 @@ namespace HLN.Forms
 
         private void dataGridSearchWordList_CellMouseMove(object sender, DataGridViewCellMouseEventArgs e)
         {
-            Instruction.ShowInstructions("search_list_item", toolTip, Common.theMainForm);
+            Instruction.ShowInstruction("search_list_item", toolTip, Common.theMainForm);
         }
 
         private void contextMenuStrip_Opening(object sender, CancelEventArgs e)

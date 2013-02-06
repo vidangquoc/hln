@@ -10,12 +10,9 @@
 
 + hien thi 1 tu len man hinh theo 1 khoang thoi gian nhat dinh ( dang lam )
   ( . Khong cho form nam ngoai man hinh khi khoi dong ( ook ) )
-  ( . man hinh thay doi do phan giai -> giu nguyen vi tri tuong doi khi khoi dong ( ook ) ) 
-  . Them button chinh tu ( error: change word -> sound remain )
-  . Mouse wheel -> hien thi tu truoc, tu sau
-  . Add using tips
-  . Win + D -> wall bi dau ( pending )
-  
+  ( . man hinh thay doi do phan giai -> giu nguyen vi tri tuong doi khi khoi dong ( ook ) )   
+  . Add using tips ( dang lam -> kiem lai review, wall )
+
   
 
 + dang tim tu -> cancel -> dung cu
@@ -44,6 +41,15 @@
 + o phan on tu ( on het moi load tu moi, neu khi load sot tu can on < 10, load not nhung tu con lai. Khi on het tu -> on tiep hoac hoc tu moi )
 + hoi nguoi dung truoc khi xoa tu
 + luu du lieu tren server ( BIG )
+
++ Minor
+- Wall -> Khi form nam o duoi ung dung khac -> disable mouse events
+- Wall -> Win + D -> wall bi dau
+
++ Improvement
+- Khi on tu, khong coi nhu tu hoan toan moi du tu do khong duoc nho bao nhieu lan di nua.
+- Tang so ngay on ke tiep cho tu duoc hoc lan dau
+
 
 
 + o phan on tu ( cho thay doi giua 2 che do , viet -> anh hoac anh -> viet ) (ok)

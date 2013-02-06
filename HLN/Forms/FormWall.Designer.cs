@@ -40,6 +40,7 @@ namespace HLN.Forms
             this.components = new System.ComponentModel.Container();
             this.panelDisplayWord = new System.Windows.Forms.Panel();
             this.panelControl = new System.Windows.Forms.Panel();
+            this.buttonEdit = new System.Windows.Forms.Button();
             this.buttonRefresh = new System.Windows.Forms.Button();
             this.buttonShrink = new System.Windows.Forms.Button();
             this.buttonConfig = new System.Windows.Forms.Button();
@@ -47,9 +48,9 @@ namespace HLN.Forms
             this.buttonAlreadyMemorized = new System.Windows.Forms.Button();
             this.buttonPrevious = new System.Windows.Forms.Button();
             this.buttonNext = new System.Windows.Forms.Button();
-            this.toolTip = new System.Windows.Forms.ToolTip(this.components);
+            this.toolTipWordMeaning = new System.Windows.Forms.ToolTip(this.components);
             this.labelWordMeaning = new System.Windows.Forms.Label();
-            this.buttonEdit = new System.Windows.Forms.Button();
+            this.toolTipInstruction = new System.Windows.Forms.ToolTip(this.components);
             this.panelControl.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -57,9 +58,11 @@ namespace HLN.Forms
             // 
             this.panelDisplayWord.Location = new System.Drawing.Point(4, 2);
             this.panelDisplayWord.Name = "panelDisplayWord";
-            this.panelDisplayWord.Size = new System.Drawing.Size(509, 153);
+            this.panelDisplayWord.Size = new System.Drawing.Size(432, 153);
             this.panelDisplayWord.TabIndex = 0;
             this.panelDisplayWord.MouseClick += new System.Windows.Forms.MouseEventHandler(this.panelDisplayWord_MouseClick);
+            this.panelDisplayWord.MouseEnter += new System.EventHandler(this.panelDisplayWord_MouseEnter);
+            this.panelDisplayWord.MouseLeave += new System.EventHandler(this.HideInstruction);
             // 
             // panelControl
             // 
@@ -79,6 +82,19 @@ namespace HLN.Forms
             this.panelControl.TabIndex = 1;
             this.panelControl.Visible = false;
             // 
+            // buttonEdit
+            // 
+            this.buttonEdit.BackColor = System.Drawing.SystemColors.Control;
+            this.buttonEdit.Location = new System.Drawing.Point(130, 1);
+            this.buttonEdit.Name = "buttonEdit";
+            this.buttonEdit.Size = new System.Drawing.Size(20, 23);
+            this.buttonEdit.TabIndex = 20;
+            this.buttonEdit.Text = "^";
+            this.buttonEdit.UseVisualStyleBackColor = false;
+            this.buttonEdit.Click += new System.EventHandler(this.buttonEdit_Click);
+            this.buttonEdit.MouseEnter += new System.EventHandler(this.buttonEdit_MouseEnter);
+            this.buttonEdit.MouseLeave += new System.EventHandler(this.HideInstruction);
+            // 
             // buttonRefresh
             // 
             this.buttonRefresh.BackColor = System.Drawing.SystemColors.Control;
@@ -89,6 +105,7 @@ namespace HLN.Forms
             this.buttonRefresh.Text = "Refresh";
             this.buttonRefresh.UseVisualStyleBackColor = false;
             this.buttonRefresh.Click += new System.EventHandler(this.buttonRefresh_Click);
+            this.buttonRefresh.MouseEnter += new System.EventHandler(this.buttonRefresh_MouseEnter);
             // 
             // buttonShrink
             // 
@@ -101,6 +118,8 @@ namespace HLN.Forms
             this.buttonShrink.Text = "><";
             this.buttonShrink.UseVisualStyleBackColor = false;
             this.buttonShrink.Click += new System.EventHandler(this.buttonShrink_Click);
+            this.buttonShrink.MouseEnter += new System.EventHandler(this.buttonShrink_MouseEnter);
+            this.buttonShrink.MouseLeave += new System.EventHandler(this.HideInstruction);
             // 
             // buttonConfig
             // 
@@ -136,6 +155,8 @@ namespace HLN.Forms
             this.buttonAlreadyMemorized.Text = "Đã Thuộc";
             this.buttonAlreadyMemorized.UseVisualStyleBackColor = false;
             this.buttonAlreadyMemorized.Click += new System.EventHandler(this.buttonAlreadyMemorized_Click);
+            this.buttonAlreadyMemorized.MouseEnter += new System.EventHandler(this.buttonAlreadyMemorized_MouseEnter);
+            this.buttonAlreadyMemorized.MouseLeave += new System.EventHandler(this.HideInstruction);
             // 
             // buttonPrevious
             // 
@@ -147,6 +168,8 @@ namespace HLN.Forms
             this.buttonPrevious.Text = "<";
             this.buttonPrevious.UseVisualStyleBackColor = false;
             this.buttonPrevious.Click += new System.EventHandler(this.buttonPrevious_Click);
+            this.buttonPrevious.MouseEnter += new System.EventHandler(this.buttonPrevious_MouseEnter);
+            this.buttonPrevious.MouseLeave += new System.EventHandler(this.HideInstruction);
             // 
             // buttonNext
             // 
@@ -158,6 +181,8 @@ namespace HLN.Forms
             this.buttonNext.Text = ">";
             this.buttonNext.UseVisualStyleBackColor = false;
             this.buttonNext.Click += new System.EventHandler(this.buttonNext_Click);
+            this.buttonNext.MouseEnter += new System.EventHandler(this.buttonNext_MouseEnter);
+            this.buttonNext.MouseLeave += new System.EventHandler(this.HideInstruction);
             // 
             // labelWordMeaning
             // 
@@ -166,30 +191,19 @@ namespace HLN.Forms
             this.labelWordMeaning.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.labelWordMeaning.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelWordMeaning.ForeColor = System.Drawing.Color.Black;
-            this.labelWordMeaning.Location = new System.Drawing.Point(413, 158);
+            this.labelWordMeaning.Location = new System.Drawing.Point(366, 158);
             this.labelWordMeaning.Name = "labelWordMeaning";
             this.labelWordMeaning.Padding = new System.Windows.Forms.Padding(3);
-            this.labelWordMeaning.Size = new System.Drawing.Size(100, 25);
+            this.labelWordMeaning.Size = new System.Drawing.Size(70, 25);
             this.labelWordMeaning.TabIndex = 2;
-            this.labelWordMeaning.Text = "wordMeaning";
+            this.labelWordMeaning.Text = "meaning";
             this.labelWordMeaning.Visible = false;
-            // 
-            // buttonEdit
-            // 
-            this.buttonEdit.BackColor = System.Drawing.SystemColors.Control;
-            this.buttonEdit.Location = new System.Drawing.Point(130, 1);
-            this.buttonEdit.Name = "buttonEdit";
-            this.buttonEdit.Size = new System.Drawing.Size(20, 23);
-            this.buttonEdit.TabIndex = 20;
-            this.buttonEdit.Text = "^";
-            this.buttonEdit.UseVisualStyleBackColor = false;
-            this.buttonEdit.Click += new System.EventHandler(this.buttonEdit_Click);
             // 
             // FormWall
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(519, 187);
+            this.ClientSize = new System.Drawing.Size(441, 187);
             this.Controls.Add(this.labelWordMeaning);
             this.Controls.Add(this.panelControl);
             this.Controls.Add(this.panelDisplayWord);
@@ -214,7 +228,7 @@ namespace HLN.Forms
         private System.Windows.Forms.Panel panelDisplayWord;
         private System.Windows.Forms.Panel panelControl;
         private System.Windows.Forms.Button buttonNext;
-        private System.Windows.Forms.ToolTip toolTip;
+        private System.Windows.Forms.ToolTip toolTipWordMeaning;
         private System.Windows.Forms.Label labelWordMeaning;
         private System.Windows.Forms.Button buttonPrevious;
         private Button buttonAlreadyMemorized;
@@ -223,5 +237,6 @@ namespace HLN.Forms
         private Button buttonShrink;
         private Button buttonRefresh;
         private Button buttonEdit;
+        private ToolTip toolTipInstruction;
     }
 }

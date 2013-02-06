@@ -64,14 +64,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="HLN.exe" size="183808">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="HLN.exe" size="185856">
       <assemblyIdentity name="HLN" version="1.0.0.0" language="neutral" processorArchitecture="x86" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>Zl2el6BtEYuLo/STHsV++Xoe8RQ=</dsig:DigestValue>
+        <dsig:DigestValue>l7Y5Qem6NvDMeMOAeJ73Egf2Frs=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -126,13 +126,13 @@
       <dsig:DigestValue>4GgjvgSZW94YrSGAaNcfGyUDmck=</dsig:DigestValue>
     </hash>
   </file>
-  <file name="XML\instructions.xml" size="4048" writeableType="applicationData">
+  <file name="XML\instructions.xml" size="5426" writeableType="applicationData">
     <hash>
       <dsig:Transforms>
         <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-      <dsig:DigestValue>GDcW05mA6xbo0J7oGSwcpwUQ+fs=</dsig:DigestValue>
+      <dsig:DigestValue>ZeQe2u1DNowsnONMZZ6so6qzs3I=</dsig:DigestValue>
     </hash>
   </file>
 </asmv1:assembly>

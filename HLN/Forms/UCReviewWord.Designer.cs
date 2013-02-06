@@ -58,8 +58,9 @@
             this.panelWordExample = new System.Windows.Forms.Panel();
             this.pictureBoxWordImage = new System.Windows.Forms.PictureBox();
             this.richTextBoxWordExamplePartial = new System.Windows.Forms.RichTextBox();
-            this.toolTip = new System.Windows.Forms.ToolTip(this.components);
+            this.toolTipRevealWord = new System.Windows.Forms.ToolTip(this.components);
             this.comboBoxReviewMode = new System.Windows.Forms.ComboBox();
+            this.toolTipInstruction = new System.Windows.Forms.ToolTip(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridWordList)).BeginInit();
             this.contextMenuStrip.SuspendLayout();
             this.panelControl.SuspendLayout();
@@ -88,7 +89,7 @@
             this.dataGridWordList.TabIndex = 3;
             this.dataGridWordList.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridWordList_CellClick);
             this.dataGridWordList.CellMouseEnter += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridWordList_CellMouseEnter);
-            this.dataGridWordList.CellMouseLeave += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridWordList_CellMouseLeave);
+            this.dataGridWordList.CellMouseLeave += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridWordList_CellMouseLeave);            
             this.dataGridWordList.MouseEnter += new System.EventHandler(this.dataGridWordList_MouseEnter);
             this.dataGridWordList.MouseLeave += new System.EventHandler(this.dataGridWordList_MouseLeave);
             // 
@@ -100,7 +101,7 @@
             this.Delete});
             this.contextMenuStrip.Name = "contextMenuStrip";
             this.contextMenuStrip.ShowImageMargin = false;
-            this.contextMenuStrip.Size = new System.Drawing.Size(88, 70);
+            this.contextMenuStrip.Size = new System.Drawing.Size(128, 92);
             this.contextMenuStrip.Closing += new System.Windows.Forms.ToolStripDropDownClosingEventHandler(this.contextMenuStrip_Closing);
             this.contextMenuStrip.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip_Opening);
             this.contextMenuStrip.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.contextMenuStrip_ItemClicked);
@@ -108,19 +109,19 @@
             // Edit
             // 
             this.Edit.Name = "Edit";
-            this.Edit.Size = new System.Drawing.Size(87, 22);
+            this.Edit.Size = new System.Drawing.Size(127, 22);
             this.Edit.Text = "Chỉnh";
             // 
             // Read
             // 
             this.Read.Name = "Read";
-            this.Read.Size = new System.Drawing.Size(87, 22);
+            this.Read.Size = new System.Drawing.Size(127, 22);
             this.Read.Text = "Đọc";
             // 
             // Delete
             // 
             this.Delete.Name = "Delete";
-            this.Delete.Size = new System.Drawing.Size(87, 22);
+            this.Delete.Size = new System.Drawing.Size(127, 22);
             this.Delete.Text = "Xóa";
             // 
             // panelControl
@@ -143,8 +144,8 @@
             this.buttonView.Text = "?";
             this.buttonView.UseVisualStyleBackColor = true;
             this.buttonView.Click += new System.EventHandler(this.buttonView_Click);
-            this.buttonView.MouseEnter += new System.EventHandler(this.buttonView_MouseEnter);
             this.buttonView.MouseLeave += new System.EventHandler(this.buttonView_MouseLeave);
+            this.buttonView.MouseEnter += new System.EventHandler(this.buttonView_MouseEnter);
             // 
             // buttonRead
             // 
@@ -156,8 +157,8 @@
             this.buttonRead.Text = "Đọc";
             this.buttonRead.UseVisualStyleBackColor = true;
             this.buttonRead.Click += new System.EventHandler(this.buttonRead_Click);
+            this.buttonRead.MouseLeave += new System.EventHandler(this.HideInstruction);
             this.buttonRead.MouseEnter += new System.EventHandler(this.buttonRead_MouseEnter);
-            this.buttonRead.MouseLeave += new System.EventHandler(this.hideTooltip);
             // 
             // buttonNext
             // 
@@ -168,8 +169,8 @@
             this.buttonNext.Text = ">";
             this.buttonNext.UseVisualStyleBackColor = true;
             this.buttonNext.Click += new System.EventHandler(this.buttonNext_Click);
+            this.buttonNext.MouseLeave += new System.EventHandler(this.HideInstruction);
             this.buttonNext.MouseEnter += new System.EventHandler(this.buttonNext_MouseEnter);
-            this.buttonNext.MouseLeave += new System.EventHandler(this.hideTooltip);
             // 
             // buttonPrevious
             // 
@@ -180,8 +181,8 @@
             this.buttonPrevious.Text = "<";
             this.buttonPrevious.UseVisualStyleBackColor = true;
             this.buttonPrevious.Click += new System.EventHandler(this.buttonPrevious_Click);
+            this.buttonPrevious.MouseLeave += new System.EventHandler(this.HideInstruction);
             this.buttonPrevious.MouseEnter += new System.EventHandler(this.buttonPrevious_MouseEnter);
-            this.buttonPrevious.MouseLeave += new System.EventHandler(this.hideTooltip);
             // 
             // panelDisplayWord
             // 
@@ -191,8 +192,7 @@
             this.panelDisplayWord.TabIndex = 21;
             this.panelDisplayWord.DoubleClick += new System.EventHandler(this.panelDisplayWord_DoubleClick);
             this.panelDisplayWord.MouseDown += new System.Windows.Forms.MouseEventHandler(this.panelDisplayWord_MouseDown);
-            this.panelDisplayWord.MouseEnter += new System.EventHandler(this.panelDisplayWord_MouseEnter);
-            this.panelDisplayWord.MouseLeave += new System.EventHandler(this.hideTooltip);
+            this.panelDisplayWord.MouseLeave += new System.EventHandler(this.HideInstruction);
             this.panelDisplayWord.MouseUp += new System.Windows.Forms.MouseEventHandler(this.panelDisplayWord_MouseUp);
             // 
             // buttonSoundExport
@@ -224,8 +224,8 @@
             this.buttonPlayPause.Text = "Đọc";
             this.buttonPlayPause.UseVisualStyleBackColor = true;
             this.buttonPlayPause.Click += new System.EventHandler(this.buttonPlayPause_Click);
+            this.buttonPlayPause.MouseLeave += new System.EventHandler(this.HideInstruction);
             this.buttonPlayPause.MouseEnter += new System.EventHandler(this.buttonPlayPause_MouseEnter);
-            this.buttonPlayPause.MouseLeave += new System.EventHandler(this.hideTooltip);
             // 
             // comboBoxCategory
             // 
@@ -257,8 +257,8 @@
             this.buttonStart.Text = "GO";
             this.buttonStart.UseVisualStyleBackColor = true;
             this.buttonStart.Click += new System.EventHandler(this.buttonStart_Click);
+            this.buttonStart.MouseLeave += new System.EventHandler(this.HideInstruction);
             this.buttonStart.MouseEnter += new System.EventHandler(this.buttonStart_MouseEnter);
-            this.buttonStart.MouseLeave += new System.EventHandler(this.hideTooltip);
             // 
             // buttonAlreadyLearnt
             // 
@@ -269,8 +269,8 @@
             this.buttonAlreadyLearnt.Text = "Đã Thuộc";
             this.buttonAlreadyLearnt.UseVisualStyleBackColor = true;
             this.buttonAlreadyLearnt.Click += new System.EventHandler(this.buttonAlreadyLearnt_Click);
+            this.buttonAlreadyLearnt.MouseLeave += new System.EventHandler(this.HideInstruction);
             this.buttonAlreadyLearnt.MouseEnter += new System.EventHandler(this.buttonAlreadyLearnt_MouseEnter);
-            this.buttonAlreadyLearnt.MouseLeave += new System.EventHandler(this.hideTooltip);
             // 
             // pictureBoxShowAdd
             // 
@@ -292,11 +292,11 @@
             this.richTextBoxWordExampleFull.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.richTextBoxWordExampleFull.Location = new System.Drawing.Point(0, 0);
             this.richTextBoxWordExampleFull.Name = "richTextBoxWordExampleFull";
+            this.richTextBoxWordExampleFull.ReadOnly = true;
             this.richTextBoxWordExampleFull.Size = new System.Drawing.Size(512, 202);
             this.richTextBoxWordExampleFull.TabIndex = 1;
             this.richTextBoxWordExampleFull.Text = "";
             this.richTextBoxWordExampleFull.Visible = false;
-            this.richTextBoxWordExampleFull.ReadOnly = true;
             // 
             // panelWordExample
             // 
@@ -325,11 +325,11 @@
             this.richTextBoxWordExamplePartial.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.richTextBoxWordExamplePartial.Location = new System.Drawing.Point(0, 0);
             this.richTextBoxWordExamplePartial.Name = "richTextBoxWordExamplePartial";
+            this.richTextBoxWordExamplePartial.ReadOnly = true;
             this.richTextBoxWordExamplePartial.Size = new System.Drawing.Size(306, 201);
             this.richTextBoxWordExamplePartial.TabIndex = 2;
             this.richTextBoxWordExamplePartial.Text = "";
             this.richTextBoxWordExamplePartial.Visible = false;
-            this.richTextBoxWordExamplePartial.ReadOnly = true;
             // 
             // comboBoxReviewMode
             // 
@@ -395,8 +395,9 @@
         private System.Windows.Forms.ToolStripMenuItem Edit;
         private System.Windows.Forms.ToolStripMenuItem Delete;
         private System.Windows.Forms.ToolStripMenuItem Read;
-        private System.Windows.Forms.ToolTip toolTip;
+        private System.Windows.Forms.ToolTip toolTipRevealWord;
         private System.Windows.Forms.PictureBox pictureBoxWordImage;
         private System.Windows.Forms.ComboBox comboBoxReviewMode;
+        private System.Windows.Forms.ToolTip toolTipInstruction;
     }
 }

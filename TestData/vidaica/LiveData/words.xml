@@ -8,10 +8,10 @@
     <mlm>mot</mlm>
     <ex></ex>
     <lk></lk>
-    <lt>0</lt>
-    <elt>1</elt>
-    <nr>02/02/2013</nr>
-    <ll>20/01/2013</ll>
+    <lt>12</lt>
+    <elt>2</elt>
+    <nr>14/02/2013</nr>
+    <ll>06/02/2013</ll>
     <sn1>sounds\1\one.mp3</sn1>
     <sn2></sn2>
     <im></im>
@@ -30,10 +30,10 @@
     <mlm>hai</mlm>
     <ex></ex>
     <lk></lk>
-    <lt>0</lt>
-    <elt>0</elt>
-    <nr>01/02/2013</nr>
-    <ll>01/02/2013</ll>
+    <lt>12</lt>
+    <elt>1</elt>
+    <nr>10/02/2013</nr>
+    <ll>06/02/2013</ll>
     <sn1>sounds\1\two.mp3</sn1>
     <sn2></sn2>
     <im></im>
@@ -52,77 +52,11 @@
     <mlm>ba</mlm>
     <ex></ex>
     <lk></lk>
-    <lt>0</lt>
-    <elt>0</elt>
-    <nr>01/02/2013</nr>
-    <ll>01/02/2013</ll>
+    <lt>12</lt>
+    <elt>1</elt>
+    <nr>10/02/2013</nr>
+    <ll>06/02/2013</ll>
     <sn1>sounds\1\three.mp3</sn1>
-    <sn2></sn2>
-    <im></im>
-    <exs></exs>
-    <mls></mls>
-    <gws>1</gws>
-    <ges>0</ges>
-    <at>1</at>
-    <eat>0</eat>
-  </word>
-  <word>
-    <id>4</id>
-    <cid>1</cid>
-    <ew>four</ew>
-    <em></em>
-    <mlm>bon</mlm>
-    <ex></ex>
-    <lk></lk>
-    <lt>0</lt>
-    <elt>0</elt>
-    <nr>01/02/2013</nr>
-    <ll>01/02/2013</ll>
-    <sn1>sounds\1\four.mp3</sn1>
-    <sn2></sn2>
-    <im></im>
-    <exs></exs>
-    <mls></mls>
-    <gws>1</gws>
-    <ges>0</ges>
-    <at>1</at>
-    <eat>0</eat>
-  </word>
-  <word>
-    <id>5</id>
-    <cid>1</cid>
-    <ew>five</ew>
-    <em></em>
-    <mlm>nam</mlm>
-    <ex></ex>
-    <lk></lk>
-    <lt>0</lt>
-    <elt>0</elt>
-    <nr>01/02/2013</nr>
-    <ll>01/02/2013</ll>
-    <sn1>sounds\1\five.mp3</sn1>
-    <sn2></sn2>
-    <im></im>
-    <exs></exs>
-    <mls></mls>
-    <gws>1</gws>
-    <ges>0</ges>
-    <at>1</at>
-    <eat>0</eat>
-  </word>
-  <word>
-    <id>6</id>
-    <cid>1</cid>
-    <ew>sixx</ew>
-    <em></em>
-    <mlm>sau</mlm>
-    <ex></ex>
-    <lk></lk>
-    <lt>0</lt>
-    <elt>0</elt>
-    <nr>01/02/2013</nr>
-    <ll>01/02/2013</ll>
-    <sn1>sounds\1\six.mp3</sn1>
     <sn2></sn2>
     <im></im>
     <exs></exs>

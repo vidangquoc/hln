@@ -71,7 +71,7 @@ namespace HLN.Classes
             {
                 intructionElem.Remove();
             }
-            Instruction.InstructionDom.Save(Instruction.InstructionListPath);            
+            Instruction.InstructionDom.Save(Instruction.InstructionListPath);
         }
         public static void IncreaseImplementTimes(string name)
         {
@@ -88,10 +88,10 @@ namespace HLN.Classes
             }
         }
 
-        public static string GetInstructions(string groupName)
+        public static string GetInstructions(string[] instructionNames)
         {
             List<Instruction> instructionList = new List<Instruction>();
-            IEnumerable<XElement> instructions = Instruction.InstructionDom.Element("instructions").Elements("instruction").Where(i => i.Element("group_name").Value == groupName);
+            IEnumerable<XElement> instructions = Instruction.InstructionDom.Element("instructions").Elements("instruction").Where(i => instructionNames.Contains(i.Element("name").Value) );
             foreach (XElement intructionElem in instructions)
             {
                 Instruction instruction = new Instruction();
@@ -107,21 +107,27 @@ namespace HLN.Classes
             {
                 if (instruct.ImplementTimes < instruct.MaxImplementTimes)
                 {
-                    instruction_messages += (instruction_messages!=""?", ":"") + instruct.InstructionMessage;
+                    instruction_messages += (instruction_messages != "" ? ", " : "") + instruct.InstructionMessage;
                 }
             }
             return instruction_messages;
-        }
-        public static void ShowInstructions(string groupName, ToolTip tooltip, IWin32Window window)
+        }        
+
+        public static void ShowInstruction(string instruction, ToolTip tooltip, IWin32Window window)
         {
-            string instructions = Instruction.GetInstructions(groupName);
-            if (instructions != "")
+            Instruction.ShowInstructions(new string[1] { instruction }, tooltip, window);
+        }
+        
+        public static void ShowInstructions(string[] instructions, ToolTip tooltip, IWin32Window window)
+        {
+            string instructionContents = Instruction.GetInstructions(instructions);
+            if (instructionContents != "")
             {
                 Point point = new Point();
-                point.X = Cursor.Position.X - Common.theMainForm.Left + 10;
-                point.Y = Cursor.Position.Y - Common.theMainForm.Top - 40;
-                tooltip.Show(instructions, window, point);
+                point.X = Cursor.Position.X - ((Form)window).Left;
+                point.Y = Cursor.Position.Y - ((Form)window).Top - 40;
+                tooltip.Show(instructionContents, window, point);                         
             }
-        }
+        }        
     }
 }
