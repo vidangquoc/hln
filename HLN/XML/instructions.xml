@@ -44,7 +44,7 @@
   </instruction>
   <instruction>    
     <name>review_read_word</name>
-    <instruction_message>Đọc phát âm của từ</instruction_message>
+    <instruction_message>Đọc phát âm</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
   </instruction>
@@ -113,17 +113,17 @@
     <instruction_message>Dấu menu lệnh</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
-  </instruction>  
-  <instruction>    
-    <name>wall_read_sound</name>
-    <instruction_message>Click chuột phải để nghe phát âm</instruction_message>
-    <implement_times>0</implement_times>
-    <max_implement_times>1</max_implement_times>
   </instruction>
-  <instruction>    
+  <instruction>
     <name>wall_show_command_menu</name>
     <instruction_message>Click để hiển thị menu lệnh</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
   </instruction>
+  <instruction>    
+    <name>wall_read_sound</name>
+    <instruction_message>Click chuột phải để nghe phát âm</instruction_message>
+    <implement_times>0</implement_times>
+    <max_implement_times>1</max_implement_times>
+  </instruction>  
 </instructions>

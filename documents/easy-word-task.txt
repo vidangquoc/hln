@@ -6,15 +6,20 @@
 
 
 + tao portable chay thu -> gui cho chu Khanh
- 
 
-+ hien thi 1 tu len man hinh theo 1 khoang thoi gian nhat dinh ( dang lam )
+
++ hien thi 1 tu len man hinh theo 1 khoang thoi gian nhat dinh ( ok )
   ( . Khong cho form nam ngoai man hinh khi khoi dong ( ook ) )
-  ( . man hinh thay doi do phan giai -> giu nguyen vi tri tuong doi khi khoi dong ( ook ) )   
-  . Add using tips ( dang lam -> kiem lai review, wall )
+  ( . man hinh thay doi do phan giai -> giu nguyen vi tri tuong doi khi khoi dong ( ook ) )
 
-  
 
++ wall, mousewheel -> dao nguoc
++ review, xoa sau do tim lai am thanh -> chinh toi lui thi khong nghe duoc am thanh  
++ review, che do vi -> en, xoa 1 tu sau do click vao doc -> khong hien thi tu
++ Wall, review -> Khi xac nhan da thuoc, hoi nguoi dung ( cho chon khong can phai hoi )
++ Wall, so tu hien thi toi da -> doi ???
++ Chinh tu, load phat am khi khong co mang -> Ban khong co ket noi internet
++ Khi xac nhan reload, hoi nguoi dung ( cho chon khong can phai hoi )
 + dang tim tu -> cancel -> dung cu
 + dieu chinh tu ( overturn -> overturns ) -> khong xoa file cu (luc co luc khong : Co the la do tu dang duoc list o wall -> file handle )
 + click next 2 lan o tu dau tien

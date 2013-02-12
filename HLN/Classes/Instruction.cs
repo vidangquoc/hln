@@ -14,7 +14,7 @@ namespace HLN.Classes
     {
         public static XDocument InstructionDom = null;
         public static string InstructionList = "instructions.xml";
-        public static string InstructionListPath = "";        
+        public static string InstructionListPath = "";
         public string GroupName = "";
         public string Name = "";
         public string InstructionMessage = "";

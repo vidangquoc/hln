@@ -1,116 +1,116 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<instructions>
-  <instruction>
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<instructions>  
+  <instruction>    
     <name>review_list_item_click</name>
     <instruction_message>Nhấp chuột để xem nghĩa của từ</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
-  </instruction>
-  <instruction>
+  </instruction>  
+  <instruction>    
     <name>review_list_item_right_click</name>
     <instruction_message>Nhấp chuột phải để hiển thị menu lệnh</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
   </instruction>
-  <instruction>
+  <instruction>    
     <name>review_memorized_confirm</name>
     <instruction_message>Xác nhận bạn đã thuộc toàn bộ từ trong danh sách</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
   </instruction>
-  <instruction>
+  <instruction>    
     <name>review_read_list</name>
     <instruction_message>Đọc lần lượt các từ trong danh sách</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
   </instruction>
-  <instruction>
+  <instruction>    
+    <name>review_start</name>
+    <instruction_message>Bắt đầu học, ôn</instruction_message>
+    <implement_times>0</implement_times>
+    <max_implement_times>1</max_implement_times>
+  </instruction>  
+  <instruction>    
     <name>review_previous_word</name>
     <instruction_message>Hiển thị từ trước</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
   </instruction>
-  <instruction>
+  <instruction>    
     <name>review_next_word</name>
     <instruction_message>Hiển thị từ tiếp theo</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
   </instruction>
-  <instruction>
+  <instruction>    
     <name>review_read_word</name>
-    <instruction_message>Đọc phát âm của từ</instruction_message>
+    <instruction_message>Đọc phát âm</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
   </instruction>
-  <instruction>
+  <instruction>    
     <name>review_view_meaning</name>
     <instruction_message>Xem nghĩa của từ</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
   </instruction>
-  <instruction>
+  <instruction>    
     <name>review_view_word</name>
     <instruction_message>Xem từ</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
   </instruction>
-  <instruction>
+  <instruction>    
     <name>review_open_large_screen</name>
     <instruction_message>Nhấp đúp chuột để chuyển sang chế độ màn hình lớn</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
-  </instruction>
-  <instruction>
+  </instruction>  
+  <instruction>    
     <name>search_list_item_right_click</name>
     <instruction_message>Nhấp chuột phải để hiển thị menu lệnh</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
   </instruction>
-  <instruction>
+  <instruction>    
     <name>category_item_right_click</name>
     <instruction_message>Nhấp chuột phải để hiển thị menu lệnh</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
   </instruction>
-  <instruction>
+  <instruction>    
     <name>wall_refresh</name>
     <instruction_message>Tải lại danh sách</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
   </instruction>
-  <instruction>
+  <instruction>    
     <name>wall_memorized_confirm</name>
     <instruction_message>Xác nhận bạn đã thuộc toàn bộ từ trong danh sách</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
   </instruction>
-  <instruction>
+  <instruction>    
     <name>wall_edit_word</name>
     <instruction_message>Chỉnh từ</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
   </instruction>
-  <instruction>
+  <instruction>    
     <name>wall_previous_word</name>
     <instruction_message>Hiển thị từ trước</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
   </instruction>
-  <instruction>
+  <instruction>    
     <name>wall_next_word</name>
     <instruction_message>Hiển thị từ tiếp theo</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
   </instruction>
-  <instruction>
+  <instruction>    
     <name>wall_hide_command_menu</name>
     <instruction_message>Dấu menu lệnh</instruction_message>
-    <implement_times>0</implement_times>
-    <max_implement_times>1</max_implement_times>
-  </instruction>
-  <instruction>
-    <name>wall_read_sound</name>
-    <instruction_message>Click chuột phải để nghe phát âm</instruction_message>
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
   </instruction>
@@ -120,4 +120,10 @@
     <implement_times>0</implement_times>
     <max_implement_times>1</max_implement_times>
   </instruction>
+  <instruction>    
+    <name>wall_read_sound</name>
+    <instruction_message>Click chuột phải để nghe phát âm</instruction_message>
+    <implement_times>0</implement_times>
+    <max_implement_times>1</max_implement_times>
+  </instruction>  
 </instructions>

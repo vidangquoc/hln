@@ -664,7 +664,7 @@ namespace HLN.Forms
         {
             if (this.FormBorderStyle == FormBorderStyle.None)
             {                
-                this.ShowInstructions(new string[2] { "wall_read_sound", "wall_show_command_menu" });
+                this.ShowInstructions(new string[2] { "wall_show_command_menu", "wall_read_sound" });
             }
             else 
             {

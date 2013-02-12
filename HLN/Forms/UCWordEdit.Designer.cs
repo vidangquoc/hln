@@ -298,6 +298,7 @@
             this.linkLabelSearchImage.TabIndex = 46;
             this.linkLabelSearchImage.TabStop = true;
             this.linkLabelSearchImage.Text = "Tìm hình ảnh";
+            this.linkLabelSearchImage.Visible = false;
             this.linkLabelSearchImage.VisitedLinkColor = System.Drawing.Color.Blue;
             this.linkLabelSearchImage.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabelSearchImage_LinkClicked);
             // 
