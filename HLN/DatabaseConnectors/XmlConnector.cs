@@ -132,7 +132,7 @@ namespace HLN.DatabaseConnectors
                 );
             }
             if (order) 
-            {
+            {                
                 words = words.OrderBy(w => this.CalculatePriority(w));
             }
             if (wordNum != -1)
@@ -376,7 +376,7 @@ namespace HLN.DatabaseConnectors
             int effectiveLearntTimes = Convert.ToInt32(wordElem.Element("elt").Value);
             DateTime lastLearnt = Utils.StringToDateTime(wordElem.Element("ll").Value);
             DateTime nextReview = Utils.StringToDateTime(wordElem.Element("nr").Value);            
-            return (effectiveLearntTimes > 0 && lastLearnt.CompareTo(this.Today()) < 0 && nextReview.CompareTo(this.Today()) > 0);
+            return (effectiveLearntTimes > 0 && lastLearnt.CompareTo(this.Today()) != 0 && nextReview.CompareTo(this.Today()) > 0);
         }
 
         private DateTime Today()
@@ -597,19 +597,20 @@ namespace HLN.DatabaseConnectors
                 if (dic.ContainsKey(catId))
                 {
                     dic[catId].TotalWords++; // update total word counts                
-                    if (effectiveLearntTimes > 0 && nextReview.CompareTo(today) <= 0)
+                    //if (effectiveLearntTimes > 0 && nextReview.CompareTo(today) <= 0)
+                    if( this.NeedReviewed(wordElem) )
                     {
                         dic[catId].NeedReviewedWords++; // update number of words that need to be reviewed
                     }
 
-                    if (effectiveLearntTimes == 0)
+                    if ( this.New(wordElem) )
                     {
                         dic[catId].NewWords++; // update number of words that hasn't been learnt any time
                     }
 
-                    if (effectiveLearntTimes > 0)
+                    if ( this.NotNeedReviewed(wordElem))
                     {
-                        dic[catId].MemorizedWords++; // update number of words that have been learnt
+                        dic[catId].MemorizedWords++; // update number of words that have been learnt but not needed to be reviewed
                     }
                 }
             }
