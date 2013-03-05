@@ -1,18 +1,18 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <words>
   <word>
-    <id>1</id>
+    <id>4</id>
     <cid>1</cid>
-    <ew>one</ew>
+    <ew>kick</ew>
     <em></em>
-    <mlm>mot</mlm>
-    <ex></ex>
+    <mlm>v. da</mlm>
+    <ex>I kick you</ex>
     <lk></lk>
-    <lt>14</lt>
-    <elt>3</elt>
-    <nr>23/02/2013</nr>
-    <ll>07/02/2013</ll>
-    <sn1>sounds\1\one.mp3</sn1>
+    <lt>0</lt>
+    <elt>0</elt>
+    <nr>05/03/2013</nr>
+    <ll>05/03/2013</ll>
+    <sn1>sounds\1\kick.mp3</sn1>
     <sn2></sn2>
     <im></im>
     <exs></exs>
@@ -23,40 +23,18 @@
     <eat>0</eat>
   </word>
   <word>
-    <id>2</id>
+    <id>5</id>
     <cid>1</cid>
-    <ew>two</ew>
+    <ew>cancel</ew>
     <em></em>
-    <mlm>hai</mlm>
-    <ex></ex>
+    <mlm>v. huy</mlm>
+    <ex>I canceled her</ex>
     <lk></lk>
-    <lt>14</lt>
-    <elt>2</elt>
-    <nr>15/02/2013</nr>
-    <ll>07/02/2013</ll>
-    <sn1>sounds\1\two.mp3</sn1>
-    <sn2></sn2>
-    <im></im>
-    <exs></exs>
-    <mls></mls>
-    <gws>1</gws>
-    <ges>0</ges>
-    <at>1</at>
-    <eat>0</eat>
-  </word>
-  <word>
-    <id>3</id>
-    <cid>1</cid>
-    <ew>three</ew>
-    <em></em>
-    <mlm>ba</mlm>
-    <ex></ex>
-    <lk></lk>
-    <lt>14</lt>
-    <elt>2</elt>
-    <nr>15/02/2013</nr>
-    <ll>07/02/2013</ll>
-    <sn1>sounds\1\three.mp3</sn1>
+    <lt>0</lt>
+    <elt>0</elt>
+    <nr>05/03/2013</nr>
+    <ll>05/03/2013</ll>
+    <sn1>sounds\1\cancel.mp3</sn1>
     <sn2></sn2>
     <im></im>
     <exs></exs>

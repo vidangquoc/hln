@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.labelCategory2 = new System.Windows.Forms.Label();
-            this.comboBoxCategory2 = new System.Windows.Forms.ComboBox();
+            this.comboBoxCategory = new System.Windows.Forms.ComboBox();
             this.textMotherLangMeaning = new System.Windows.Forms.TextBox();
             this.textEnglishMeaning = new System.Windows.Forms.TextBox();
             this.textEnglishWord = new System.Windows.Forms.TextBox();
@@ -54,6 +54,7 @@
             this.linkLabelWebLink = new System.Windows.Forms.LinkLabel();
             this.linkLabelSearchImage = new System.Windows.Forms.LinkLabel();
             this.linkLabelGetSoundFile = new System.Windows.Forms.LinkLabel();
+            this.label3 = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // labelCategory2
@@ -65,17 +66,16 @@
             this.labelCategory2.TabIndex = 25;
             this.labelCategory2.Text = "Danh mục";
             // 
-            // comboBoxCategory2
+            // comboBoxCategory
             // 
-            this.comboBoxCategory2.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxCategory2.FormattingEnabled = true;
-            this.comboBoxCategory2.Location = new System.Drawing.Point(148, 71);
-            this.comboBoxCategory2.MaxDropDownItems = 24;
-            this.comboBoxCategory2.Name = "comboBoxCategory2";
-            this.comboBoxCategory2.Size = new System.Drawing.Size(410, 21);
-            this.comboBoxCategory2.TabIndex = 2;
-            this.comboBoxCategory2.SelectedIndexChanged += new System.EventHandler(this.comboBoxCategory2_SelectedIndexChanged);
-            this.comboBoxCategory2.KeyDown += new System.Windows.Forms.KeyEventHandler(this.comboBoxCategory2_KeyDown);
+            this.comboBoxCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBoxCategory.FormattingEnabled = true;
+            this.comboBoxCategory.Location = new System.Drawing.Point(148, 71);
+            this.comboBoxCategory.MaxDropDownItems = 24;
+            this.comboBoxCategory.Name = "comboBoxCategory";
+            this.comboBoxCategory.Size = new System.Drawing.Size(410, 21);
+            this.comboBoxCategory.TabIndex = 2;
+            this.comboBoxCategory.KeyDown += new System.Windows.Forms.KeyEventHandler(this.comboBoxCategory_KeyDown);
             // 
             // textMotherLangMeaning
             // 
@@ -105,7 +105,7 @@
             // labelExample
             // 
             this.labelExample.AutoSize = true;
-            this.labelExample.Location = new System.Drawing.Point(113, 255);
+            this.labelExample.Location = new System.Drawing.Point(107, 255);
             this.labelExample.Name = "labelExample";
             this.labelExample.Size = new System.Drawing.Size(33, 13);
             this.labelExample.TabIndex = 17;
@@ -314,10 +314,21 @@
             this.linkLabelGetSoundFile.Text = "Tìm phát âm";
             this.linkLabelGetSoundFile.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabelGetSoundFile_LinkClicked);
             // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.ForeColor = System.Drawing.Color.Red;
+            this.label3.Location = new System.Drawing.Point(136, 255);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(11, 13);
+            this.label3.TabIndex = 48;
+            this.label3.Text = "*";
+            // 
             // UCWordEdit
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.label3);
             this.Controls.Add(this.linkLabelGetSoundFile);
             this.Controls.Add(this.linkLabelSearchImage);
             this.Controls.Add(this.linkLabelWebLink);
@@ -335,7 +346,7 @@
             this.Controls.Add(this.labelCharCount);
             this.Controls.Add(this.labelEnglishWord);
             this.Controls.Add(this.labelCategory2);
-            this.Controls.Add(this.comboBoxCategory2);
+            this.Controls.Add(this.comboBoxCategory);
             this.Controls.Add(this.textMotherLangMeaning);
             this.Controls.Add(this.textEnglishMeaning);
             this.Controls.Add(this.textEnglishWord);
@@ -354,7 +365,7 @@
         #endregion
 
         private System.Windows.Forms.Label labelCategory2;
-        private System.Windows.Forms.ComboBox comboBoxCategory2;
+        private System.Windows.Forms.ComboBox comboBoxCategory;
         private System.Windows.Forms.TextBox textMotherLangMeaning;
         private System.Windows.Forms.TextBox textEnglishMeaning;
         private System.Windows.Forms.TextBox textEnglishWord;
@@ -379,5 +390,6 @@
         private System.Windows.Forms.LinkLabel linkLabelWebLink;
         private System.Windows.Forms.LinkLabel linkLabelSearchImage;
         private System.Windows.Forms.LinkLabel linkLabelGetSoundFile;
+        private System.Windows.Forms.Label label3;
     }
 }

@@ -45,9 +45,9 @@ namespace HLN.Forms
             this.SoundEngine = new IrrKlang.ISoundEngine();
             //
             List<Category> categories = Common.DataConnector.GetCategoryList("").OrderBy(c => c.Name, new AlphanumComparator()).ToList<Category>();
-            comboBoxCategory2.DataSource = categories;
-            comboBoxCategory2.ValueMember = "Id";
-            comboBoxCategory2.DisplayMember = "Name";
+            comboBoxCategory.DataSource = categories;
+            comboBoxCategory.ValueMember = "Id";
+            comboBoxCategory.DisplayMember = "Name";
             //set default category
             if (this.CurrentWordId == 0)
             {
@@ -55,11 +55,11 @@ namespace HLN.Forms
                 cat = cat.Load(Common.configuration.SaveWordDefaultCategory);
                 if (cat != null)//if category exists
                 {
-                    comboBoxCategory2.SelectedValue = Common.configuration.SaveWordDefaultCategory;
+                    comboBoxCategory.SelectedValue = Common.configuration.SaveWordDefaultCategory;
                 }
                 else if (categories.Count() > 0)
                 {
-                    comboBoxCategory2.SelectedIndex = 0;
+                    comboBoxCategory.SelectedIndex = 0;
                 }
                 //
                 textEnglishWord.Focus();                
@@ -77,7 +77,7 @@ namespace HLN.Forms
             else 
             {                
                 textEnglishWord.Text = CurrentWord.EnglishWord;
-                comboBoxCategory2.SelectedValue = this.CurrentWord.CategoryId;
+                comboBoxCategory.SelectedValue = this.CurrentWord.CategoryId;
                 textEnglishMeaning.Text = CurrentWord.EnglishMeaning;
                 textMotherLangMeaning.Text = CurrentWord.MotherLangMeaning;
                 richTextExample.Text = CurrentWord.Example;                
@@ -120,7 +120,7 @@ namespace HLN.Forms
             Regex reg = new Regex(@"\s+");
             string oldEnglishWord = this.CurrentWord.EnglishWord;
             this.CurrentWord.EnglishWord = reg.Replace(textEnglishWord.Text, " ").Trim();
-            Category selectedCategory = (Category)comboBoxCategory2.SelectedItem;
+            Category selectedCategory = (Category)comboBoxCategory.SelectedItem;
             this.CurrentWord.CategoryId = selectedCategory.Id;
             this.CurrentWord.EnglishMeaning = textEnglishMeaning.Text;
             this.CurrentWord.MotherLangMeaning = textMotherLangMeaning.Text;
@@ -158,8 +158,15 @@ namespace HLN.Forms
                 return false;
             }
 
-            Category selectedCategory = (Category)comboBoxCategory2.SelectedItem;
-            if (comboBoxCategory2.Items.Count == 0)
+            if ( richTextExample.Text.Trim() == "")
+            {
+                textMotherLangMeaning.Focus();
+                MyMessageBox.Show("Hãy nhập ví dụ.", buttonOK: true);
+                return false;
+            }
+
+            Category selectedCategory = (Category)comboBoxCategory.SelectedItem;
+            if (comboBoxCategory.Items.Count == 0)
             {
                 MyMessageBox.Show("Bạn chưa có danh mục. Hãy tạo danh mục trước khi thêm từ mới.", buttonOK: true);
                 return false;
@@ -178,11 +185,6 @@ namespace HLN.Forms
             labelCharCount.Text = "";
 
         }
-
-        private void comboBoxCategory2_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            //textEnglishMeaning.Focus();
-        }                              
 
         private void textEnglishWord_KeyUp(object sender, KeyEventArgs e)
         {
@@ -290,7 +292,7 @@ namespace HLN.Forms
             }
         }
 
-        private void comboBoxCategory2_KeyDown(object sender, KeyEventArgs e)
+        private void comboBoxCategory_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
             {
@@ -320,20 +322,7 @@ namespace HLN.Forms
             {
                 this.SaveData();
             }
-        }
-
-        /*private void buttonGetSoundFile_Click(object sender, EventArgs e)
-        {                        
-            if (this.GetSoundThread != null) this.GetSoundThread.Abort();
-            this.GetSoundThread = new Thread(GetSoundFile);
-            this.GetSoundThread.Start();
-            int timer = Convert.ToInt32(Common.GetSoundTimeout / 1000);
-            DialogResult result = MyMessageBox.Show("Đang tìm...", buttonCancel: true, modal: true, timer: timer);
-            if (result == DialogResult.Cancel)
-            {
-                this.GetSoundThread.Abort();
-            }
-        }*/
+        }        
 
         private void GetSoundFile()
         {            
@@ -351,8 +340,7 @@ namespace HLN.Forms
                 MyMessageBox.Show("Không tìm thấy phát âm", buttonOK: true, modal: false, timer: 30,owner: this.ParentForm);
             }
             else
-            {
-                //buttonGetSoundFile.Visible = false;
+            {                
                 linkLabelGetSoundFile.Visible = false;
                 bool sound1Exists = (this.CurrentWord.Sound1 != "");
                 labelSound1.Visible = sound1Exists;

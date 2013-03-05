@@ -125,7 +125,9 @@ namespace HLN.Classes
                 graphics.TextRenderingHint = TextRenderingHint.SingleBitPerPixelGridFit; // Other choices may by TextRenderingHint.ClearTypeGridFit, TextRenderingHint.SingleBitPerPixel                
             }
 
-            if (text == "") text = " ";// prevent error if text is empty            
+            if (text == "") text = " ";// prevent error if text is empty
+            if (font.Size <= 15) textStyle = 0; // if font is too small, disable shadow effect
+
             if (textStyle == 1)// draw shadow text
             {
                 if (effect) // if background effect is enabled
@@ -216,6 +218,25 @@ namespace HLN.Classes
             writer.WriteLine(ex.ToString());            
             writer.WriteLine("HelpLink: " + ex.HelpLink);       
             writer.Dispose();
-        }        
+        }
+
+        public static void LogString(String str) 
+        {
+            string filePath = Path.Combine(Path.Combine(Common.AppPath, "Log"), "Log.log");
+            FileInfo fileInfo = new FileInfo(filePath);
+            if (!File.Exists(filePath) || fileInfo.Length > 1000000)
+            {
+                FileStream stream = File.Create(filePath);
+                stream.Dispose();
+            }
+
+            StreamWriter writer = File.AppendText(filePath);
+            writer.WriteLine();
+            writer.WriteLine("-----------------");
+            writer.WriteLine();
+            writer.WriteLine(DateTime.Now.ToString());
+            writer.WriteLine(str);            
+            writer.Dispose();
+        }
     }
 }

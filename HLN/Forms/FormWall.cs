@@ -485,11 +485,11 @@ namespace HLN.Forms
         {
             if (DrawingArea.Contains(Cursor.Position)) // if mouse is moving inside drawing area
             {
-                if (e.Delta < 0)
+                if (e.Delta > 0)
                 {
                     this.MoveBackward(true);
                 }
-                else if (e.Delta > 0)
+                else if (e.Delta < 0)
                 {
                     this.MoveForward(true);
                 }

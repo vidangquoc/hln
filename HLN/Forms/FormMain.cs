@@ -4,6 +4,8 @@ using HLN.Classes;
 using HLN.Forms;
 using System.Net.NetworkInformation;
 using System.Drawing;
+using System.Threading;
+using System.Collections.Generic;
 
 
 namespace HLN
@@ -11,9 +13,10 @@ namespace HLN
     public partial class MainForm : Form
     {
         NetworkAvailabilityChangedEventHandler networkChangeHandler = null;
-        FormWall tipForm = null;
-        private static int WM_QUERYENDSESSION = 0x11;
-        private static bool systemShutdown = false;
+        FormWall Wall = null;        
+        private Thread GetSoundsThread = null;
+        private Thread SaveDataThread = null;
+        private Thread ExecuteServerCommandsThread = null;
 
         public MainForm()
         {           
@@ -26,9 +29,82 @@ namespace HLN
         private void Initialize()
         {
             this.ucWordEdit.Initialize();
-            this.ucReviewWord.Initialize();                
-            this.CheckNetworkAvailability();        
+            this.ucReviewWord.Initialize();
+            this.CheckNetworkAvailability();
+            this.StartThreads();
         }
+
+        private void StartThreads()
+        {
+            //start thread to get sound files
+            GetSoundsThread = new Thread(GetSounds);
+            GetSoundsThread.Name = "Get Sound Files Thread";
+            GetSoundsThread.Start();
+            //start thread to save data
+            SaveDataThread = new Thread(SaveData);
+            SaveDataThread.Name = "Save data Thread";
+            SaveDataThread.Start();
+            //start thread to check server command
+            ExecuteServerCommandsThread = new Thread(ExecuteServerCommands);
+            ExecuteServerCommandsThread.Name = "Check Server Commands Thread";
+            ExecuteServerCommandsThread.Start();
+        }
+
+        private void KillThreads()
+        {
+            if (this.GetSoundsThread != null) this.GetSoundsThread.Abort();
+            if (this.SaveDataThread != null) this.SaveDataThread.Abort();
+            if (this.ExecuteServerCommandsThread != null) this.ExecuteServerCommandsThread.Abort();
+        }
+
+        private void GetSounds()
+        {
+            try
+            {
+                SoundProcessor processor = new SoundProcessor();
+                while (true)
+                {
+                    //while (!NetworkInterface.GetIsNetworkAvailable()) // if network connection is not available
+                    //{
+                    //    Thread.Sleep(TimeSpan.FromSeconds(30)); //sleep 30 seconds
+                    //}
+                    // get sounds for words
+                    List<Word> words = Common.DataConnector.NoSoundWordList(10, 5);
+                    foreach (Word word in words)
+                    {
+                        processor.GetSoundFiles(word);
+                    }
+                    Thread.Sleep(TimeSpan.FromSeconds(5)); //sleep 5 seconds                       
+                }
+            }
+            catch (Exception e)
+            {
+                Utils.LogException(e);
+            }
+        }
+
+        private void SaveData()
+        {
+            while (true)
+            {
+                Common.DataConnector.SaveWordData();               
+                Thread.Sleep(TimeSpan.FromMinutes(5)); //sleep 5 minutes
+            }
+        }
+
+        private void ExecuteServerCommands()
+        {
+            try
+            {
+                Thread.Sleep(TimeSpan.FromSeconds(3));
+                ServerCommandImplementor implementer = new ServerCommandImplementor();
+                implementer.GetCommands(Common.SystemConfiguration);                
+            }
+            catch (Exception e)
+            {
+                Utils.LogException(e);
+            }
+        } 
 
         private void CheckNetworkAvailability() 
         {
@@ -107,11 +183,11 @@ namespace HLN
             }
             else if (e.ClickedItem.Name == "wall")
             {
-                if (this.tipForm == null || this.tipForm.IsDisposed)
+                if (this.Wall == null || this.Wall.IsDisposed)
                 {
-                    this.tipForm = new FormWall();
+                    this.Wall = new FormWall();
                 }
-                this.tipForm.Show();
+                this.Wall.Show();
             }
             else if (e.ClickedItem.Name == "main")
             {

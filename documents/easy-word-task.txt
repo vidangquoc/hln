@@ -13,9 +13,8 @@
   ( . man hinh thay doi do phan giai -> giu nguyen vi tri tuong doi khi khoi dong ( ook ) )
 
 
-+ chuong trinh dang mo -> mo tiep -> loi
-+ wall, review -> neu chu hien thi qua nho -> tat het hieu ung
-+ wall, mousewheel -> dao nguoc
+
++ wall -> khong cho maximize
 + review, xoa sau do tim lai am thanh -> chinh toi lui thi khong nghe duoc am thanh  
 + review, che do vi -> en, xoa 1 tu sau do click vao doc -> khong hien thi tu
 + Wall, review -> Khi xac nhan da thuoc, hoi nguoi dung ( cho chon khong can phai hoi )

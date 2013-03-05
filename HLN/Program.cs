@@ -1,7 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Windows.Forms;
-using System.Threading;
 using System.IO;
 using Microsoft.VisualBasic.ApplicationServices;
 using System.Net.NetworkInformation;
@@ -19,9 +17,7 @@ namespace HLN
         /// </summary>
         [STAThread]
         static void Main(string[] args)
-        {
-            
-
+        {            
             /*try
             {*/
                 //Application.EnableVisualStyles();
@@ -35,35 +31,18 @@ namespace HLN
                 Common.SystemConfiguration.Load();
                 Common.ServerDomain = Common.SystemConfiguration.ServerDomain;
                 //Check data path
-                if (!CheckDataPath()) return;                               
+                if (!CheckDataPath()) return;
 
                 Common.CurrentUser = FormLogin.Show();
-                if (Common.CurrentUser == null) return;                
+                if (Common.CurrentUser == null) return;
 
                 // Check current user's data path
                 CheckUserDataPath();
                 //initialize data connector
-                Common.DataConnector = new XmlConnector();          
-
-                //start thread to get sound files
-                Thread t1 = new Thread(GetSounds);
-                t1.Name = "Get Sound Files Thread";
-                t1.Start();
-                //start thread to save data
-                Thread t2 = new Thread(SaveWordData);
-                t2.Name = "Save data Thread";
-                t2.Start();
-                //start thread to check server command
-                Thread t3 = new Thread(ExecuteServerCommands);
-                t3.Name = "Check Server Commands Thread";
-                t3.Start();
+                Common.DataConnector = new XmlConnector();               
                 //start main UI
                 App myApp = new App();
-                myApp.Run(args);
-                //terminate threads
-                t1.Abort();
-                t2.Abort();
-                t3.Abort();
+                myApp.Run(args);                
                 //save data
                 Common.DataConnector.SaveWordData();
             /*}
@@ -72,57 +51,8 @@ namespace HLN
                 Utils.LogException(ex);
                 throw ex;
             }*/
-        }
-
-        public static void GetSounds() 
-        {    
-            try
-            {
-                SoundProcessor processor = new SoundProcessor();
-                while (true)
-                {
-                    /*while (!NetworkInterface.GetIsNetworkAvailable()) // if network connection is not available
-                    {
-                        Thread.Sleep(TimeSpan.FromSeconds(30)); //sleep 30 seconds
-                    }*/
-                    // get sounds for words
-                    List<Word> words = Common.DataConnector.NoSoundWordList(10, 5);
-                    foreach (Word word in words)
-                    {                                        
-                        processor.GetSoundFiles(word);
-                    }                
-                    Thread.Sleep(TimeSpan.FromSeconds(5)); //sleep 5 seconds            
-                }
-            }
-            catch (Exception e)
-            {
-                Utils.LogException(e);
-            }
-        }
-
-        public static void SaveWordData() 
-        {
-            while (true)
-            {
-                Common.DataConnector.SaveWordData();
-                Thread.Sleep(TimeSpan.FromMinutes(5)); //sleep 5 minutes
-            }
-        }
-
-        public static void ExecuteServerCommands()
-        {
-            try
-            {
-                Thread.Sleep(TimeSpan.FromSeconds(3));
-                ServerCommandImplementor implementer = new ServerCommandImplementor();
-                implementer.GetCommands(Common.SystemConfiguration);
-            }
-            catch (Exception e) 
-            {
-                Utils.LogException(e);
-            }
-        }
-       
+        }        
+         
         public static bool CheckDataPath()
         {            
             if (Common.SystemConfiguration.DataPath == "")

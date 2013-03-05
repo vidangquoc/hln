@@ -208,6 +208,7 @@ namespace HLN.Forms
             this.Controls.Add(this.panelControl);
             this.Controls.Add(this.panelDisplayWord);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "FormWall";
             this.ShowInTaskbar = false;

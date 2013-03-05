@@ -9,17 +9,17 @@
   <review_background_effect_color>-16744193</review_background_effect_color>
   <review_max_number_of_words>50</review_max_number_of_words>
   <review_display_type>1</review_display_type>
-  <wall_position_x>0.46875</wall_position_x>
-  <wall_position_y>0</wall_position_y>
-  <wall_width>0.5302734375</wall_width>
+  <wall_position_x>0.1396484375</wall_position_x>
+  <wall_position_y>0.0054200542005420054</wall_position_y>
+  <wall_width>0.8271484375</wall_width>
   <wall_height>0.34823848238482386</wall_height>
   <wall_pause_time>0</wall_pause_time>
-  <wall_font_size>48</wall_font_size>
-  <wall_fore_color>-1</wall_fore_color>
-  <wall_display_type>0</wall_display_type>
-  <wall_shadow_color>-16777216</wall_shadow_color>
+  <wall_font_size>72</wall_font_size>
+  <wall_fore_color>-65281</wall_fore_color>
+  <wall_display_type>1</wall_display_type>
+  <wall_shadow_color>-8323073</wall_shadow_color>
   <wall_max_number_of_words>10</wall_max_number_of_words>
   <wall_auto_read>true</wall_auto_read>
-  <save_word_default_category>-1</save_word_default_category>
+  <save_word_default_category>1</save_word_default_category>
   <word_max_length>100</word_max_length>
 </configuration>

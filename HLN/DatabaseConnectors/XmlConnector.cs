@@ -150,11 +150,7 @@ namespace HLN.DatabaseConnectors
         }        
         public List<Word> GetRandomWords(int wordNum = 100)
         {
-            List<Word> words = this.TakeRandomWords(this.NeedReviewedWords(), wordNum);
-            if (words.Count < wordNum)
-            {
-                words.AddRange(this.TakeRandomWords(this.NewWords(), wordNum - words.Count));
-            }
+            List<Word> words = this.TakeRandomWords(this.NeedReviewedWords(), wordNum);            
             if (words.Count < wordNum)
             {
                 words.AddRange(this.TakeRandomWords(this.NotNeedReviewedWords(), wordNum - words.Count));
@@ -162,7 +158,11 @@ namespace HLN.DatabaseConnectors
             if (words.Count < wordNum)
             {
                 words.AddRange(this.TakeRandomWords(this.LearntTodayWords(), wordNum - words.Count));
-            }            
+            }
+            if (words.Count == 0)// take new words only when there is no words of other types
+            {
+                words.AddRange(this.TakeRandomWords(this.NewWords(), wordNum - words.Count));
+            }
             return words;
         }
 
@@ -293,7 +293,7 @@ namespace HLN.DatabaseConnectors
         }        
         private Word XlementToWord(XElement wordElem) 
         {
-            Word word = new Word();            
+            Word word = new Word();
             word.Id = XmlUtil.GetIntValue(wordElem,"id");            
             word.CategoryId = XmlUtil.GetIntValue(wordElem,"cid");            
             word.EnglishWord = XmlUtil.GetValue(wordElem, "ew");            
@@ -503,7 +503,7 @@ namespace HLN.DatabaseConnectors
             {
                 return this.XlementToCategory(categoryElem);
             }
-            return null;            
+            return null;
         }
         public bool IsCategoryExist(string categoryName) 
         {
@@ -588,31 +588,28 @@ namespace HLN.DatabaseConnectors
             {
                 int catId = XmlUtil.GetIntValue(wordElem, "cid");
                 DateTime nextReview = XmlUtil.GetDateValue(wordElem, "nr");
-                int effectiveLearntTimes = XmlUtil.GetIntValue(wordElem,"elt");                
+                int effectiveLearntTimes = XmlUtil.GetIntValue(wordElem,"elt");
                 if (!dic.ContainsKey(catId)) 
                 {                    
                     Category cat = this.LoadCategory(catId);
                     if( cat != null ) dic.Add(catId, cat);
                 }
-                if (dic.ContainsKey(catId))
+                //
+                dic[catId].TotalWords++; // update total word counts                                    
+                if( this.NeedReviewed(wordElem) )
                 {
-                    dic[catId].TotalWords++; // update total word counts                
-                    //if (effectiveLearntTimes > 0 && nextReview.CompareTo(today) <= 0)
-                    if( this.NeedReviewed(wordElem) )
-                    {
-                        dic[catId].NeedReviewedWords++; // update number of words that need to be reviewed
-                    }
-
-                    if ( this.New(wordElem) )
-                    {
-                        dic[catId].NewWords++; // update number of words that hasn't been learnt any time
-                    }
-
-                    if ( this.NotNeedReviewed(wordElem))
-                    {
-                        dic[catId].MemorizedWords++; // update number of words that have been learnt but not needed to be reviewed
-                    }
+                    dic[catId].NeedReviewedWords++; // update number of words that need to be reviewed
                 }
+
+                if ( this.New(wordElem) )
+                {
+                    dic[catId].NewWords++; // update number of words that hasn't been learnt any time
+                }
+
+                if ( this.NotNeedReviewed(wordElem) || this.LearntToday(wordElem))
+                {
+                    dic[catId].MemorizedWords++; // update number of words that have been memorized
+                }                
             }
             return dic;
         }
