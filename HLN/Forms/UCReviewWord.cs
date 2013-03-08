@@ -162,31 +162,13 @@ namespace HLN.Forms
                 //load word list
                 ListOfWords = new WordList();
                 Category selectedCategory = (Category)comboBoxCategory.SelectedItem;
-                //Get list of words excluding words that have been learnt in current day                
+                //Get list of words                
                 ListOfWords.GetWords(selectedCategory.Id, "", true, false, Common.configuration.ReviewMaxNumberOfWords);
                 this.CurrentCategoryId = selectedCategory.Id;
                 //Shuffle words
                 ListOfWords.Shuffle();
                 if (ListOfWords.Words.Count == 0)// if no words are found
-                {
-                    /*WordList wordList = new WordList();
-                    //Get list of words including words that have been learnt in current day
-                    wordList.GetWords(selectedCategory.Id, "", true, false, Common.configuration.ReviewMaxNumberOfWords);
-                    if ( wordList.Words.Count > 0 )
-                    {
-                        string message = "Tất cả các từ ";
-                        message += selectedCategory.Id == -1? "" : "trong danh mục '" + selectedCategory.Name + "' ";
-                        message += "đã được học trong ngày hôm nay. Việc học lại chúng lúc này sẽ không đạt hiệu quả tối đa cho việc ghi nhớ. ";
-                        message += " Bạn có muốn tiếp tục?";
-                        if (MyMessageBox.Show(message, buttonYes: true, buttonNO: true) == DialogResult.Yes)
-                        {
-                            ListOfWords = wordList;
-                        }                                                   
-                    }
-                    else 
-                    {
-                        MyMessageBox.Show("Không có từ nào được tìm thấy", buttonOK: true);
-                    }*/
+                {                    
                     MyMessageBox.Show("Không có từ nào được tìm thấy.", buttonOK: true);
                 }                
                 this.DisplayListOfWords();                                
@@ -195,21 +177,17 @@ namespace HLN.Forms
         }
 
         private void DisplayListOfWords(bool drawCongrats = false, bool changeReviewMode = false)
-        {
-            this.SlideStarted = false;
+        {            
             this.StopPlayingSound = true;
             this.buttonPlayPause.Text = "Đọc";            
-            this.EnableReviewButtons();
-            if (changeReviewMode) 
-            {
-                this.SlideStarted = true;
-            }
-            else
+            this.EnableReviewButtons();            
+            if (!changeReviewMode)
             {
                 this.IndexTracker = new WordIndexTracker(this.ListOfWords);
+                this.SlideStarted = false;
             }
             this.DrawWord("");// clear word display
-            //load sound date into memory
+            //load sound data into memory
             this.ListOfWords.GetWordSoundBytes();
             //initialize word datagrid
             dataGridWordList.Columns.Clear();
@@ -525,9 +503,7 @@ namespace HLN.Forms
                         DataGridViewCell cell = row.Cells["Content"];
                         cell.Value = this.wordDisplay(this.ListOfWords.Words[this.EditedWordRealIndex]);
                     }
-                }                
-                // reload sound data
-                this.ListOfWords.Words[this.EditedWordRealIndex].GetWordSoundBytes();
+                }                                
             }
 
             if (this.ExampleBeingShown) //update example
@@ -537,7 +513,10 @@ namespace HLN.Forms
             else// update word drawing
             {
                 this.DrawWord(this.wordDisplay(this.ListOfWords.Words[this.EditedWordRealIndex]));
-            }            
+            }
+
+            // reload sound data
+            this.ListOfWords.Words[this.EditedWordRealIndex].GetWordSoundBytes();
         }
 
         private void buttonPlayPause_Click(object sender, EventArgs e)
@@ -615,15 +594,7 @@ namespace HLN.Forms
             ConfigurationChangeCallBack callback = new ConfigurationChangeCallBack(this.SetConfiguration);
             FormReviewConfig configForm = new FormReviewConfig(callback);
             configForm.Show();
-        }
-
-        /*private void trackBarVolume_Scroll(object sender, EventArgs e)
-        {
-            if (this.CurrentPlayingSound != null)
-            {                
-                this.CurrentSoundVolum = trackBarVolume.Value / 100.0f;
-            }
-        }*/
+        }        
 
         private void dataGridWordList_CellClick(object sender, DataGridViewCellEventArgs e)
         {            
@@ -708,11 +679,8 @@ namespace HLN.Forms
         private void buttonNext_Click(object sender, EventArgs e)
         {            
             if (ListOfWords.Words.Count == 0) return;
-            int WordIndex = this.IndexTracker.Current();
-            if (this.SlideStarted)
-            {
-                WordIndex = this.IndexTracker.Next();
-            }
+            int WordIndex = this.IndexTracker.Current();            
+            WordIndex = this.IndexTracker.Next();            
             this.RedrawRowBackColor(this.IndexTracker.GetNotMemoriedWords());
             this.ManualDisplayWord(this.ListOfWords.Words[WordIndex]);            
             this.IncreaseInstructionImplementTimes("review_next_word");
@@ -730,7 +698,7 @@ namespace HLN.Forms
         {
             if (ListOfWords.Words.Count == 0) return;
             DataGridViewCell cell = dataGridWordList.Rows[dataGridWordList.SelectedCells[0].RowIndex].Cells["Id"];
-            int wordId = Convert.ToInt32(cell.Value);            
+            int wordId = Convert.ToInt32(cell.Value);
             Word word = Word.Load(wordId);
             word.GetWordSoundBytes();
             if (this.ExampleBeingShown) // if example is being shown, hide it and display word
@@ -763,42 +731,7 @@ namespace HLN.Forms
             point.X = Cursor.Position.X - Common.theMainForm.Left + 15;
             point.Y = Cursor.Position.Y - Common.theMainForm.Top;            
             Word word = this.GetSelectedWord();            
-            toolTipRevealWord.Show( this.revealWord(word), Common.theMainForm, point);
-            //show example/image
-            /*if ( (word.Example != "" && word.Image != "") || word.Image != "")
-            {
-                panelWordExample.Visible = true;
-                richTextBoxWordExamplePartial.Visible = true;
-                pictureBoxWordImage.Visible = true;
-                richTextBoxWordExampleFull.Visible = false;
-                this.ExampleBeingShown = true;
-                //
-                richTextBoxWordExamplePartial.Text = word.Example;
-                richTextBoxWordExamplePartial.BackColor = Color.FromArgb(Common.configuration.WordPlayingBackColor);
-                richTextBoxWordExamplePartial.ForeColor = Color.FromArgb(Common.configuration.WordPlayingForeColor);
-                pictureBoxWordImage.Image = Image.FromFile(Path.Combine(Common.LiveDataPath, word.Image));
-            }
-            else if (word.Example != "")
-            {
-                panelWordExample.Visible = true;
-                richTextBoxWordExamplePartial.Visible = false;
-                pictureBoxWordImage.Visible = false;
-                richTextBoxWordExampleFull.Visible = true;
-                this.ExampleBeingShown = true;
-                //                                
-                richTextBoxWordExampleFull.Text = word.Example;
-                richTextBoxWordExampleFull.BackColor = Color.FromArgb(Common.configuration.ReviewBackColor);
-                richTextBoxWordExampleFull.ForeColor = Color.FromArgb(Common.configuration.ReviewForeColor);
-            }
-            else
-            {
-                panelWordExample.Visible = false;
-                if (this.CurrentReviewMode == ReviewMode.ViToEn && !this.EnglishWordShown) 
-                {
-                    this.DrawWord(word.EnglishWord);
-                    this.EnglishWordShown = true;
-                }
-            }*/
+            toolTipRevealWord.Show( this.revealWord(word), Common.theMainForm, point);            
             this.ShowWordExample(word);
             //update no memorized word
             this.IndexTracker.RecordNotMemorizedWord(dataGridWordList.SelectedCells[0].RowIndex);

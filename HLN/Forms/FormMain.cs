@@ -64,10 +64,10 @@ namespace HLN
                 SoundProcessor processor = new SoundProcessor();
                 while (true)
                 {
-                    //while (!NetworkInterface.GetIsNetworkAvailable()) // if network connection is not available
-                    //{
-                    //    Thread.Sleep(TimeSpan.FromSeconds(30)); //sleep 30 seconds
-                    //}
+                    while (!NetworkInterface.GetIsNetworkAvailable()) // if network connection is not available
+                    {
+                        Thread.Sleep(TimeSpan.FromSeconds(30)); //sleep 30 seconds
+                    }
                     // get sounds for words
                     List<Word> words = Common.DataConnector.NoSoundWordList(10, 5);
                     foreach (Word word in words)

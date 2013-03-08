@@ -37,6 +37,8 @@ namespace HLN.Forms
             }
             this.Width = Convert.ToInt32(size.Width);
             this.Height = Convert.ToInt32(size.Height) + 3;
+            if (this.graphics != null) this.graphics.Dispose();
+            this.graphics = this.CreateGraphics();
             //clear graphic interface           
             graphics.Clear(Color.FromArgb(Common.configuration.ReviewBackColor));
             //draw string

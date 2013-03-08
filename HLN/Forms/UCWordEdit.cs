@@ -10,6 +10,7 @@ using System.Windows.Forms;
 using System.Text.RegularExpressions;
 using HLN.Classes;
 using System.Threading;
+using System.Net.NetworkInformation;
 
 namespace HLN.Forms
 {
@@ -118,6 +119,7 @@ namespace HLN.Forms
         {
             if (!this.validateNewWord()) return;
             Regex reg = new Regex(@"\s+");
+            if ( this.CurrentWordId != 0 )this.CurrentWord = Word.Load(this.CurrentWord.Id); // reload word to update changes made by search_sound_files thread
             string oldEnglishWord = this.CurrentWord.EnglishWord;
             this.CurrentWord.EnglishWord = reg.Replace(textEnglishWord.Text, " ").Trim();
             Category selectedCategory = (Category)comboBoxCategory.SelectedItem;
@@ -325,9 +327,19 @@ namespace HLN.Forms
         }        
 
         private void GetSoundFile()
-        {            
-            SoundProcessor processor = new SoundProcessor();
-            bool hasFile = processor.GetSoundFiles(this.CurrentWord, true);
+        {
+            bool hasFile = false;
+            this.CurrentWord = Word.Load(this.CurrentWord.Id); // reload word to update changes made by search_sound_files thread
+            if (this.CurrentWord.Sound1 == "" && this.CurrentWord.Sound2 == "") // if word doesn't have sound files
+            {
+                SoundProcessor processor = new SoundProcessor();
+                hasFile = processor.GetSoundFiles(this.CurrentWord, true);  
+            }
+            else // if word already has sound files
+            {
+                hasFile = true;
+            }
+
             GetSoundCallBack cb = new GetSoundCallBack(this.GetSoundFileResult);
             if (!this.IsDisposed) this.Invoke(cb, hasFile);
         }
@@ -337,7 +349,7 @@ namespace HLN.Forms
             MyMessageBox.CloseMessageBox();            
             if (!hasFile)
             {                
-                MyMessageBox.Show("Không tìm thấy phát âm", buttonOK: true, modal: false, timer: 30,owner: this.ParentForm);
+                MyMessageBox.Show("Không tìm thấy phát âm", buttonOK: true, modal: false, owner: this.ParentForm);
             }
             else
             {                
@@ -380,7 +392,7 @@ namespace HLN.Forms
         {
             if (this.GetSoundThread != null) this.GetSoundThread.Abort();
             this.GetSoundThread = new Thread(GetSoundFile);
-            this.GetSoundThread.Start();
+            this.GetSoundThread.Start();            
             int timer = Convert.ToInt32(Common.GetSoundTimeout / 1000);
             DialogResult result = MyMessageBox.Show("Đang tìm...", buttonCancel: true, modal: true, timer: timer);
             if (result == DialogResult.Cancel)

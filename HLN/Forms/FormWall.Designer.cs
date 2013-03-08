@@ -78,7 +78,7 @@ namespace HLN.Forms
             this.panelControl.Location = new System.Drawing.Point(4, 160);
             this.panelControl.Margin = new System.Windows.Forms.Padding(0);
             this.panelControl.Name = "panelControl";
-            this.panelControl.Size = new System.Drawing.Size(358, 25);
+            this.panelControl.Size = new System.Drawing.Size(374, 25);
             this.panelControl.TabIndex = 1;
             this.panelControl.Visible = false;
             // 
@@ -110,7 +110,7 @@ namespace HLN.Forms
             // buttonShrink
             // 
             this.buttonShrink.BackColor = System.Drawing.SystemColors.Control;
-            this.buttonShrink.Location = new System.Drawing.Point(259, 0);
+            this.buttonShrink.Location = new System.Drawing.Point(207, 1);
             this.buttonShrink.Margin = new System.Windows.Forms.Padding(0);
             this.buttonShrink.Name = "buttonShrink";
             this.buttonShrink.Size = new System.Drawing.Size(36, 23);
@@ -124,7 +124,7 @@ namespace HLN.Forms
             // buttonConfig
             // 
             this.buttonConfig.BackColor = System.Drawing.SystemColors.Control;
-            this.buttonConfig.Location = new System.Drawing.Point(298, 0);
+            this.buttonConfig.Location = new System.Drawing.Point(246, 1);
             this.buttonConfig.Name = "buttonConfig";
             this.buttonConfig.Size = new System.Drawing.Size(56, 23);
             this.buttonConfig.TabIndex = 17;
@@ -138,12 +138,12 @@ namespace HLN.Forms
             this.labelCurrentWordIndex.BackColor = System.Drawing.SystemColors.Control;
             this.labelCurrentWordIndex.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelCurrentWordIndex.ForeColor = System.Drawing.Color.Tomato;
-            this.labelCurrentWordIndex.Location = new System.Drawing.Point(207, 4);
+            this.labelCurrentWordIndex.Location = new System.Drawing.Point(307, 4);
             this.labelCurrentWordIndex.Margin = new System.Windows.Forms.Padding(0);
             this.labelCurrentWordIndex.Name = "labelCurrentWordIndex";
-            this.labelCurrentWordIndex.Size = new System.Drawing.Size(49, 17);
+            this.labelCurrentWordIndex.Size = new System.Drawing.Size(67, 17);
             this.labelCurrentWordIndex.TabIndex = 3;
-            this.labelCurrentWordIndex.Text = "00/00";
+            this.labelCurrentWordIndex.Text = "100/100";
             // 
             // buttonAlreadyMemorized
             // 
@@ -161,7 +161,7 @@ namespace HLN.Forms
             // buttonPrevious
             // 
             this.buttonPrevious.BackColor = System.Drawing.SystemColors.Control;
-            this.buttonPrevious.Location = new System.Drawing.Point(153, 0);
+            this.buttonPrevious.Location = new System.Drawing.Point(153, 1);
             this.buttonPrevious.Name = "buttonPrevious";
             this.buttonPrevious.Size = new System.Drawing.Size(24, 23);
             this.buttonPrevious.TabIndex = 6;
@@ -174,7 +174,7 @@ namespace HLN.Forms
             // buttonNext
             // 
             this.buttonNext.BackColor = System.Drawing.SystemColors.Control;
-            this.buttonNext.Location = new System.Drawing.Point(180, 0);
+            this.buttonNext.Location = new System.Drawing.Point(180, 1);
             this.buttonNext.Name = "buttonNext";
             this.buttonNext.Size = new System.Drawing.Size(24, 23);
             this.buttonNext.TabIndex = 2;
@@ -191,7 +191,7 @@ namespace HLN.Forms
             this.labelWordMeaning.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.labelWordMeaning.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelWordMeaning.ForeColor = System.Drawing.Color.Black;
-            this.labelWordMeaning.Location = new System.Drawing.Point(366, 158);
+            this.labelWordMeaning.Location = new System.Drawing.Point(396, 158);
             this.labelWordMeaning.Name = "labelWordMeaning";
             this.labelWordMeaning.Padding = new System.Windows.Forms.Padding(3);
             this.labelWordMeaning.Size = new System.Drawing.Size(70, 25);
@@ -203,7 +203,7 @@ namespace HLN.Forms
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(441, 187);
+            this.ClientSize = new System.Drawing.Size(478, 187);
             this.Controls.Add(this.labelWordMeaning);
             this.Controls.Add(this.panelControl);
             this.Controls.Add(this.panelDisplayWord);

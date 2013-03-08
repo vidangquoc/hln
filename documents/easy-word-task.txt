@@ -5,72 +5,26 @@
 . form dang ki (ok)
 
 
-+ tao portable chay thu -> gui cho chu Khanh
-
-
 + hien thi 1 tu len man hinh theo 1 khoang thoi gian nhat dinh ( ok )
   ( . Khong cho form nam ngoai man hinh khi khoi dong ( ook ) )
   ( . man hinh thay doi do phan giai -> giu nguyen vi tri tuong doi khi khoi dong ( ook ) )
 
 
+CHUNG CHO 2 PHIEN BAN
 
-+ wall -> khong cho maximize
-+ review, xoa sau do tim lai am thanh -> chinh toi lui thi khong nghe duoc am thanh  
-+ review, che do vi -> en, xoa 1 tu sau do click vao doc -> khong hien thi tu
-+ Wall, review -> Khi xac nhan da thuoc, hoi nguoi dung ( cho chon khong can phai hoi )
-+ Wall, so tu hien thi toi da -> doi ???
-+ Chinh tu, load phat am khi khong co mang -> Ban khong co ket noi internet
-+ Khi xac nhan reload, hoi nguoi dung ( cho chon khong can phai hoi )
-+ dang tim tu -> cancel -> dung cu
-+ dieu chinh tu ( overturn -> overturns ) -> khong xoa file cu (luc co luc khong : Co the la do tu dang duoc list o wall -> file handle )
-+ click next 2 lan o tu dau tien
-+ o che do on tap, dang doc list tu dong -> doc 1 tu -> khong doc tu do ma doc tu ke tiep
-+ xoa, hop nhat thu muc ( -> di chuyen file hinh )
-+ xoa tu -> file hinh
-+ chuyen media file ve dung thu muc khi chuyen thu muc cho tu -> file hinh
-+ on tu -> merge danh muc -> on tu --> list bien mat
-+ Cho chon hinh minh hoa, khi nguoi dung xem nghia cua tu, hien thi luon hinh anh neu co ( dang lam ), xuat, nhap du lieu -> hinh anh
-+ tao file cai dat va cai thu tren cac he dieu hanh khac nhau (windowXP, window7, window8 ( 32, 64 ) bit )
-
-
-
-+ quan ly du lieu
-+ tu dong backup du lieu
-+ huong dan su dung
-+ nhap chuot phai o tab review, tab search word, tab danh muc -> chuyen selection den tu duoc nhap
-+ danh muc tu, khong cho select san danh muc dau tien
-+ them chuc nang lien ket cho tu ( link den trang html )
-+ chinh lai ngay hoc tiep theo doi voi tu duoc hoc truoc ( ? )
++ cau hinh wall -> luu o local
 + hien thi cau chuc mung mot cach ngau nhien
-+ them che do chi nghe, hien thi tieng anh, tieng Viet o chuc nang on tu
-+ doi du lieu qua sqllight
-+ o phan on tu ( on het moi load tu moi, neu khi load sot tu can on < 10, load not nhung tu con lai. Khi on het tu -> on tiep hoac hoc tu moi )
-+ hoi nguoi dung truoc khi xoa tu
-+ luu du lieu tren server ( BIG )
-
++ o che do on tap, dang doc list tu dong -> doc 1 tu -> khong doc tu do ma doc tu ke tiep
 + Minor
+
 - Wall -> Khi form nam o duoi ung dung khac -> disable mouse events
 - Wall -> Win + D -> wall bi dau
-
 + Improvement
+
 - Khi on tu, khong coi nhu tu hoan toan moi du tu do khong duoc nho bao nhieu lan di nua.
 - Tang so ngay on ke tiep cho tu duoc hoc lan dau
 
-
-
-+ o phan on tu ( cho thay doi giua 2 che do , viet -> anh hoac anh -> viet ) (ok)
-+ o che do on tap, xoa tu -> da thuoc -> loi (ok)
-+ o che do on tap, sau khi xoa 1 tu giong voi 1 tu khac -> khong doc duoc phat am khi nhan vao nut 'doc' ( ok )
-+ o che do ( vi -> en ), doc, xem tu -> hien thi tu tieng anh tren screen ( ok )
-+ chuyen che do review -> giu nguyen du lieu hoc(ok)
-+ khi xem vi du, khong cho textarea o che do co the dieu chinh, khi chinh tu xong -> cap nhat vi du dang duoc hien thi (ok)
-+ chuyen che do review, hien thi sai tu hien tai tren man hinh ( tu dau tien thay vi tu hien tai ) (ok)
-
-
-+ tap lenh tu server
-.. doi url lay tu ( tu 1, tu 2, thanh ngu )  ( ok )
-.. thay hinh quang cao ( hinh, link )    ( ok )
-
++ thay hinh quang cao ( hinh, link )
 
 Note:
 1: mo code luu lai loi cua chuong trinh khi releases
@@ -78,6 +32,34 @@ Note:
 3: chinh lai code kiem tra dang nhap
 
 
+PHIEN BAN REMOTE DATA
+
+
++ luu du lieu tren server ( BIG )
++ Cho chon hinh minh hoa, khi nguoi dung xem nghia cua tu, hien thi luon hinh anh neu co ( dang lam ), xuat, nhap du lieu -> hinh anh
++ tao file cai dat va cai thu tren cac he dieu hanh khac nhau (windowXP, window7, window8 ( 32, 64 ) bit )
++ huong dan su dung
++ tap lenh tu server:
+- doi url lay tu ( tu 1, tu 2, thanh ngu ) ( ???? )
+
+
+
+PHIEN BAN LOCAL DATA
+
++ xoa, hop nhat thu muc ( -> di chuyen file hinh )
++ xoa tu -> file hinh
++ chuyen media file ve dung thu muc khi chuyen thu muc cho tu -> file hinh
++ on tu -> merge danh muc -> on tu --> list bien mat
++ quan ly du lieu
++ tu dong backup du lieu
++ nhap chuot phai o tab review, tab search word, tab danh muc -> chuyen selection den tu duoc nhap
++ danh muc tu, khong cho select san danh muc dau tien
++ them chuc nang lien ket cho tu ( link den trang html )
++ chinh lai ngay hoc tiep theo doi voi tu duoc hoc truoc ( ? )
++ tao file cai dat va cai thu tren cac he dieu hanh khac nhau (windowXP, window7, window8 ( 32, 64 ) bit )
++ huong dan su dung
++ tap lenh tu server
+- doi url lay tu ( tu 1, tu 2, thanh ngu )  ( xem lai )
 
 
 
@@ -92,7 +74,6 @@ Note:
 .. tu can phai on: tu chua hoc hoac tu can phai on co so lan hoc hieu qua 1-10
 
 
-
 + Thu tu uu tien:
 
 .. uu tien 1: tu can phai on
@@ -100,11 +81,6 @@ Note:
 .. uu tien 3: tu chua can on
 .. uu tien 4: tu da hoc trong ngay
 
-
-+ Tap lenh tu server
-
-.. doi url lay tu ( tu 1, tu 2, thanh ngu )
-.. thay hinh quang cao ( hinh, link )
 
 
 

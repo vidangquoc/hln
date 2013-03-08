@@ -8,10 +8,10 @@
     <mlm>v. da</mlm>
     <ex>I kick you</ex>
     <lk></lk>
-    <lt>0</lt>
-    <elt>0</elt>
-    <nr>05/03/2013</nr>
-    <ll>05/03/2013</ll>
+    <lt>3</lt>
+    <elt>2</elt>
+    <nr>16/03/2013</nr>
+    <ll>08/03/2013</ll>
     <sn1>sounds\1\kick.mp3</sn1>
     <sn2></sn2>
     <im></im>
@@ -23,18 +23,18 @@
     <eat>0</eat>
   </word>
   <word>
-    <id>5</id>
+    <id>9</id>
     <cid>1</cid>
-    <ew>cancel</ew>
+    <ew>threee</ew>
     <em></em>
-    <mlm>v. huy</mlm>
-    <ex>I canceled her</ex>
+    <mlm>n. ba</mlm>
+    <ex>ba</ex>
     <lk></lk>
-    <lt>0</lt>
-    <elt>0</elt>
-    <nr>05/03/2013</nr>
-    <ll>05/03/2013</ll>
-    <sn1>sounds\1\cancel.mp3</sn1>
+    <lt>3</lt>
+    <elt>2</elt>
+    <nr>16/03/2013</nr>
+    <ll>08/03/2013</ll>
+    <sn1>sounds\1\threee.mp3</sn1>
     <sn2></sn2>
     <im></im>
     <exs></exs>
@@ -42,6 +42,50 @@
     <gws>1</gws>
     <ges>0</ges>
     <at>1</at>
+    <eat>0</eat>
+  </word>
+  <word>
+    <id>10</id>
+    <cid>1</cid>
+    <ew>overturns</ew>
+    <em></em>
+    <mlm>a</mlm>
+    <ex>a</ex>
+    <lk></lk>
+    <lt>1</lt>
+    <elt>1</elt>
+    <nr>12/03/2013</nr>
+    <ll>08/03/2013</ll>
+    <sn1>sounds\1\overturns_1.mp3</sn1>
+    <sn2></sn2>
+    <im></im>
+    <exs></exs>
+    <mls></mls>
+    <gws>1</gws>
+    <ges>0</ges>
+    <at>1</at>
+    <eat>0</eat>
+  </word>
+  <word>
+    <id>11</id>
+    <cid>1</cid>
+    <ew>I don't know why you said goodbye</ew>
+    <em></em>
+    <mlm>Toi khong hieu</mlm>
+    <ex>Toi khong hieu</ex>
+    <lk></lk>
+    <lt>1</lt>
+    <elt>1</elt>
+    <nr>12/03/2013</nr>
+    <ll>08/03/2013</ll>
+    <sn1></sn1>
+    <sn2></sn2>
+    <im></im>
+    <exs></exs>
+    <mls></mls>
+    <gws>0</gws>
+    <ges>0</ges>
+    <at>3</at>
     <eat>0</eat>
   </word>
 </words>
