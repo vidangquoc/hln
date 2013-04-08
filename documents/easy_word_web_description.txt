@@ -15,21 +15,30 @@
   + Dang ki
   + Dang nhap
   + Moi ban
-  + Cap nhat thong tin
+  + Cap nhat thong tin ca nhan
   + Phuc hoi mat khau
-  + Xem du lieu o cap hien tai, nhap du lieu o cap hien tai vao co so du lieu rieng
+  + Xem, Nhap du lieu o cap hien tai vao co so du lieu rieng
   + Thi len cap
   + Xem xep hang
-  + Gui thong diep
+  + Xem danh sach nhung nguoi dung dau
+  + Ket ban
+  + Tim nguoi 
+  + Dieu chinh quyen rieng tu 
+  + Xem thong diep
+  + Xoa thong diep
+  + Gui thong diep  
   + Chat
+  + Dat cau hoi
+  + Tham gia tra loi cau hoi
   + Tao chu de thao luan
-  + Tham gia thao luan
+  + Tim chu de thao luan
+  + Tham gia chu de thao luan
 
 
   B:  
   + Tao, xoa, chinh danh muc
-  + Them, xoa, chinh tu
-  + Hoc, on tu
+  + Them, xoa, chinh diem nho
+  + Hoc, on
 
 
   C:
@@ -48,9 +57,6 @@
   A:
   + Dang ki: Nguoi dung nac danh co the dang ki de tro thanh nguoi dung thuong, khi dang ki nguoi dung can nhap
     dia chi email, bi danh va mat khau. Sau khi dang ki nguoi dung can phai xac nhan thong qua email.
-    . Dia chi email: phai hop le
-    . Bi danh: chi chua cac ki tu alphabet, chu so, khong phan biet hoa thuong
-    . Mat khau:
 
   + Dang nhap: Sau khi xac nhan qua email, nguoi dung co the dang nhap bang email hoac bi danh. 
     Sau khi dang nhap nguoi dung se duoc dan den trang moi ban neu chua moi ban lan nao. Neu da tung moi ban 
@@ -60,16 +66,76 @@
     dung cung co the nhap email truc tiep. Sau khi nguoi dung xac nhan, mot email se duoc gui den nguoi duoc moi. Email
     chua duong dan den website cung voi tham chieu la dia chi email cua nguoi moi ( su dung de thuong ... )
     . Nguoi dung co the bo qua buoc moi ban de vao trang dap ( landing page )
+    . Sau khi nguoi duoc moi dang ki thanh vien, nguoi duoc moi se tu dong vao danh sach ban be cua nguoi dung
 
-  + Cap nhat thong tin: sau khi dang nhap, nguoi dung co the cap nhat thong tin ca nhan ( avatar, ho, ten, ngay sinh, gioi tinh ... )
+  + Cap nhat thong tin ca nhan: sau khi dang nhap, nguoi dung co the cap nhat thong tin ca nhan ( avatar, ho, ten, ngay sinh, gioi tinh ... )
 
   + Phuc hoi mat khau: Neu nguoi dung quen mat khau, nguoi dung co the phuc hoi theo cac buoc
     . Nhap dia chi email va xac nhan
     . Mot email se duoc gui den dia chi mail cua nguoi dung kem voi link de cap nhat mat khau
     . Nguoi dung nhap lai mat khau va xac nhan
     . Sau khi hoan tat nguoi dung duoc dan den trang dap ( landing page )
+
+  + Nhap du lieu o cap hien tai: Nguoi dung co the xem cac goi diem nho ( ngu phap, thanh ngu, tu ...) o cap hien tai. Neu chua nhap
+    tai lieu nguoi dung co the nhap tai lieu vao du lieu rieng. Khi nhap tai lieu he thong can kiem tra xem nguoi dung co phai
+    la thanh vien vip hay khong, neu khong phai thanh vien vip yeu cau nguoi dung chuyen sang thanh vien vip truoc khi nhap.
+    Doi voi cac cap thap ( 1, 2 ) khong can kiem tra thanh vien vip.
     
+    
+  + Thi len cap: Khi nguoi dung thi len cap, bang cau hoi se duoc lay tuy theo cap do hien tai cua nguoi dung. 
+    . Bai kiem gom 50 cau hoi. Thoi gian lam bai tuy thuoc vao do kho, mac dinh la 50 phut 
+    . Ti le %50 phan tram cau hoi lay tu tai lieu cua cap hien tai, 50% lay tu cac cap truoc do.
+    . Khi nguoi dung lam bai thi, co dong ho dem nguoc thoi gian. Neu thoi gian ket thuc truoc khi nguoi dung hoan thanh, bai
+      kiem se duoc tu dong de trinh (submit).
+    . Nguoi dung se dau neu co tu 70% cau tra loi dung tro len, nguoc lai thi rot.
+    . Sau khi vuot qua bai kiem tra, nguoi dung se len cap moi.
+  
+  + Xem xep hang: Nguoi dung co the vao trang ban be de xem thu hang cua minh. Thu hang cua nguoi dung se duoc xep theo cap
+    do hien tai va tong so diem nho nguoi dung da hoc thuoc.
 
+  + Xem danh sach nhung nguoi dung dau
 
+  + Ket ban: Nguoi dung co the ket ban voi nguoi ma ho thich. Khi nguoi dung ket ban, nguoi duoc ket ban se
+    se nhan duoc yeu cau ket ban. Khi nguoi duoc ket ban xac nhan yeu cau, quan he ban duoc thiet lap.
+    . Khi nguoi dung ket ban, 1 email thong bao se duoc gui den nguoi duoc ket ban.    
+  
+  + Tim nguoi: nguoi dung co the tim nguoi bang dia chi email hoac ten. Khi tim nguoi, danh sach nhung nguoi co dia chi email
+    hoac ten trung voi tu khoa se duoc hien thi
 
+  + Dieu chinh quyen rieng tu: Dieu chinh nhan hay khong nhan email thong bao.
+
+  + Xem thong diep: Nguoi dung co the xem thong diep nguoi khac gui cho minh
+
+  + Xoa thong diep: Nguoi dung co the xoa thong diep nguoi khac gui cho minh
+  
+  + Gui thong diep: Nguoi dung co the gui thong diep cho nguoi khac. Nguoi nhan thong diep se duoc gui 1 email thong bao.
+
+  + Chat: Khi dang nhap, danh sach ban dang online se duoc hien thi. Nguoi dung co the chat voi ban dang online
+
+  + Dat cau hoi: nguoi dung co the dat cau hoi de ban be tra loi.
+
+  + Tao chu de thao luan: nguoi dung co the tao chu de thao luan de nguoi khac cung tham gia
+    . Chu de, tai lieu, thoi gian, online or offline. Neu la online thi chon cong cu chat, neu la offline thi nhap dia chi.
+    . Sau khi chu de thao luan ket thuc, chu de tai co quyen nhan xet ve cac thanh vien: co mat hay khong co mat, nghiem tuc
+    hay khong...
+  
+  + Tim chu de thao luan: Nguoi dung co the tim chu de thao luan de tham gia
+  
+  + Tham gia chu de thao luan: nguoi dung co the dang ki tham gia cac chu de thao luan.
+    . Sau khi buoi noi chuyen ket thuc, nguoi dung co the nhan xet ve chu de tai, co mat hay khong, nghiem tuc hay khong...
+
+  B:
+
+  + Tao danh muc: nguoi dung co the tao danh muc
+  + Xoa danh muc: nguoi dung co the xoa danh muc do minh tao ra, khi xoa danh muc cac tu trong danh muc cung se bi xoa. Nguoi dung
+  khong the xoa danh muc chuan.
+  + Chinh danh muc: nguoi dung co the chinh danh muc do minh tao ra, nguoi dung khong the chinh danh muc chuan.
+
+  + Them diem nho: nguoi dung co the them diem nho. Khi them diem nho nguoi dung chi co the chon danh muc do ho tao ra.
+  + Xoa diem nho: nguoi dung co the xoa diem nho do ho tao ra, nguoi dung khong duoc phep xoa diem nho chuan.
+  + Chinh diem nho: nguoi dung co the chinh diem nho do minh tao ra, nguoi dung khong duoc phep chinh diem nho chuan.
+
+  + Hoc, on: 
+
+  
    
