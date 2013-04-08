@@ -1,0 +1,75 @@
+- Muc dich: giup nguoi dung hoc tieng anh mot cach hieu qua
+
+- Cac loai nguoi dung: nac danh, thuong, vip, admin
+
+- Nguoi dung nac danh: co the xem thong tin ve website, xem gioi thieu chuong trinh
+
+- Nguoi dung danh ki: co the dang nhap, hoc va thi nang cap
+
+- Nguoi dung vip: co the su dung tat ca chuc nang
+
+- MO TA CHUC NANG CHINH:
+
+
+  A:
+  + Dang ki
+  + Dang nhap
+  + Moi ban
+  + Cap nhat thong tin
+  + Phuc hoi mat khau
+  + Xem du lieu o cap hien tai, nhap du lieu o cap hien tai vao co so du lieu rieng
+  + Thi len cap
+  + Xem xep hang
+  + Gui thong diep
+  + Chat
+  + Tao chu de thao luan
+  + Tham gia thao luan
+
+
+  B:  
+  + Tao, xoa, chinh danh muc
+  + Them, xoa, chinh tu
+  + Hoc, on tu
+
+
+  C:
+  + Choi tro choi
+  + Upload video, photo, chia se link
+  + Xem feed
+  + Binh luan feed
+  + Gop y
+
+  D: Chuc nang cho admin
+  + 
+
+
+- MO TA CHI TIET CAC CHUC NANG
+
+  A:
+  + Dang ki: Nguoi dung nac danh co the dang ki de tro thanh nguoi dung thuong, khi dang ki nguoi dung can nhap
+    dia chi email, bi danh va mat khau. Sau khi dang ki nguoi dung can phai xac nhan thong qua email.
+    . Dia chi email: phai hop le
+    . Bi danh: chi chua cac ki tu alphabet, chu so, khong phan biet hoa thuong
+    . Mat khau:
+
+  + Dang nhap: Sau khi xac nhan qua email, nguoi dung co the dang nhap bang email hoac bi danh. 
+    Sau khi dang nhap nguoi dung se duoc dan den trang moi ban neu chua moi ban lan nao. Neu da tung moi ban 
+    nguoid dung se duoc dan den trang dap ( landing page )
+
+  + Moi ban: He thong su dung dia chi email cua nguoi dung de lay danh sach ban be cho nguoi dung lua chon. Nguoi
+    dung cung co the nhap email truc tiep. Sau khi nguoi dung xac nhan, mot email se duoc gui den nguoi duoc moi. Email
+    chua duong dan den website cung voi tham chieu la dia chi email cua nguoi moi ( su dung de thuong ... )
+    . Nguoi dung co the bo qua buoc moi ban de vao trang dap ( landing page )
+
+  + Cap nhat thong tin: sau khi dang nhap, nguoi dung co the cap nhat thong tin ca nhan ( avatar, ho, ten, ngay sinh, gioi tinh ... )
+
+  + Phuc hoi mat khau: Neu nguoi dung quen mat khau, nguoi dung co the phuc hoi theo cac buoc
+    . Nhap dia chi email va xac nhan
+    . Mot email se duoc gui den dia chi mail cua nguoi dung kem voi link de cap nhat mat khau
+    . Nguoi dung nhap lai mat khau va xac nhan
+    . Sau khi hoan tat nguoi dung duoc dan den trang dap ( landing page )
+    
+
+
+
+   
