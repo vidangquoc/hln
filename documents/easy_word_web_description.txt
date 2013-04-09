@@ -11,14 +11,14 @@
 - MO TA CHUC NANG CHINH:
 
 
-  A:
+  A: Chuc nang chung
+
   + Dang ki
   + Dang nhap
   + Moi ban
   + Cap nhat thong tin ca nhan
   + Phuc hoi mat khau
-  + Xem, Nhap du lieu o cap hien tai vao co so du lieu rieng
-  + Thi len cap
+  + Xem, Nhap du lieu o cap hien tai vao co so du lieu rieng 
   + Xem xep hang
   + Xem danh sach nhung nguoi dung dau
   + Ket ban
@@ -26,8 +26,7 @@
   + Dieu chinh quyen rieng tu 
   + Xem thong diep
   + Xoa thong diep
-  + Gui thong diep  
-  + Chat
+  + Gui thong diep    
   + Dat cau hoi
   + Tham gia tra loi cau hoi
   + Tao chu de thao luan
@@ -35,13 +34,17 @@
   + Tham gia chu de thao luan
 
 
-  B:  
+  B: Cac chuc nang ho tro hoc tap
+
   + Tao, xoa, chinh danh muc
   + Them, xoa, chinh diem nho
   + Hoc, on
+  + Thi len cap
 
 
-  C:
+  C: Cac chuc nang ho tro tinh tuong tac
+  
+  + Chat
   + Choi tro choi
   + Upload video, photo, chia se link
   + Xem feed
@@ -49,7 +52,14 @@
   + Gop y
 
   D: Chuc nang cho admin
-  + 
+
+  + Them, xoa, chinh cac danh muc chuan
+  + Them, xoa, chinh diem nho chuan
+  + Them, xoa, chinh level
+  + Them, xoa, chinh cac goi du lieu  
+  + Them, xoa, chinh cau hoi
+  + Them, xoa, chinh cau tra loi cho cau hoi
+
 
 
 - MO TA CHI TIET CAC CHUC NANG
@@ -79,16 +89,7 @@
   + Nhap du lieu o cap hien tai: Nguoi dung co the xem cac goi diem nho ( ngu phap, thanh ngu, tu ...) o cap hien tai. Neu chua nhap
     tai lieu nguoi dung co the nhap tai lieu vao du lieu rieng. Khi nhap tai lieu he thong can kiem tra xem nguoi dung co phai
     la thanh vien vip hay khong, neu khong phai thanh vien vip yeu cau nguoi dung chuyen sang thanh vien vip truoc khi nhap.
-    Doi voi cac cap thap ( 1, 2 ) khong can kiem tra thanh vien vip.
-    
-    
-  + Thi len cap: Khi nguoi dung thi len cap, bang cau hoi se duoc lay tuy theo cap do hien tai cua nguoi dung. 
-    . Bai kiem gom 50 cau hoi. Thoi gian lam bai tuy thuoc vao do kho, mac dinh la 50 phut 
-    . Ti le %50 phan tram cau hoi lay tu tai lieu cua cap hien tai, 50% lay tu cac cap truoc do.
-    . Khi nguoi dung lam bai thi, co dong ho dem nguoc thoi gian. Neu thoi gian ket thuc truoc khi nguoi dung hoan thanh, bai
-      kiem se duoc tu dong de trinh (submit).
-    . Nguoi dung se dau neu co tu 70% cau tra loi dung tro len, nguoc lai thi rot.
-    . Sau khi vuot qua bai kiem tra, nguoi dung se len cap moi.
+    Doi voi cac cap thap ( 1, 2 ) khong can kiem tra thanh vien vip.          
   
   + Xem xep hang: Nguoi dung co the vao trang ban be de xem thu hang cua minh. Thu hang cua nguoi dung se duoc xep theo cap
     do hien tai va tong so diem nho nguoi dung da hoc thuoc.
@@ -108,9 +109,7 @@
 
   + Xoa thong diep: Nguoi dung co the xoa thong diep nguoi khac gui cho minh
   
-  + Gui thong diep: Nguoi dung co the gui thong diep cho nguoi khac. Nguoi nhan thong diep se duoc gui 1 email thong bao.
-
-  + Chat: Khi dang nhap, danh sach ban dang online se duoc hien thi. Nguoi dung co the chat voi ban dang online
+  + Gui thong diep: Nguoi dung co the gui thong diep cho nguoi khac. Nguoi nhan thong diep se duoc gui 1 email thong bao.  
 
   + Dat cau hoi: nguoi dung co the dat cau hoi de ban be tra loi.
 
@@ -135,7 +134,48 @@
   + Xoa diem nho: nguoi dung co the xoa diem nho do ho tao ra, nguoi dung khong duoc phep xoa diem nho chuan.
   + Chinh diem nho: nguoi dung co the chinh diem nho do minh tao ra, nguoi dung khong duoc phep chinh diem nho chuan.
 
-  + Hoc, on: 
+  + Hoc, on: Nguoi dung co the hoc diem nho moi, hoac on lai diem nho
+
+  ((
+
+    + Tieu chi quyet dinh tu can phai hoc:
+
+    - Dinh nghia
+
+    .. Ngay can on cua 1 tu la ngay ma tu do can phai duoc on lai, ngay can on duoc quyet dinh theo thuat toan supermemo
+    .. so lan hoc hieu qua cua 1 tu la so lan hoc duoc cho la hieu qua, mot lan hoc hieu qua la lan hoc cach it nhat
+       1 ngay so voi lan hoc cuoi cung.
+    .. tu moi: tu chua duoc hoc lan nao
+    .. tu phai on: tu co ngay on tap nho hon hay bang ngay hien tai
+    .. tu chua can on: tu co so lan hoc hieu qua lon hon 1 va co ngay on tap lon hon ngay hien tai
+    .. tu hoc trong ngay: la tu da duoc hoc trong ngay hien tai  
+
+
+    - Thu tu uu tien:
+
+    .. uu tien 1: tu phai on
+    .. uu tien 2: tu moi
+    .. uu tien 3: tu chua can on
+    .. uu tien 4: tu da hoc trong ngay
+
+  ))
+
+  + Thi len cap: Khi nguoi dung thi len cap, bang cau hoi se duoc lay tuy theo cap do hien tai cua nguoi dung. 
+    . Bai kiem gom 50 cau hoi. Thoi gian lam bai tuy thuoc vao do kho, mac dinh la 50 phut 
+    . Ti le %50 phan tram cau hoi lay tu tai lieu cua cap hien tai, 50% lay tu cac cap truoc do.
+    . Khi nguoi dung lam bai thi, co dong ho dem nguoc thoi gian. Neu thoi gian ket thuc truoc khi nguoi dung hoan thanh, bai
+      kiem se duoc tu dong de trinh (submit).
+    . Nguoi dung se dau neu co tu 70% cau tra loi dung tro len, nguoc lai thi rot.
+    . Sau khi vuot qua bai kiem tra, nguoi dung se len cap moi.
+   
 
   
-   
+  C: Cac chuc nang ho tro tinh tuong tac:
+
+  + Chat: Khi dang nhap, danh sach ban dang online se duoc hien thi. Nguoi dung co the chat voi ban dang online
+  + Choi tro choi: nguoi dung co the cho tro cho de ho tro viec ghi nho cac diem nho
+  + Upload video, photo, chia se link: nguoi dung co the upload video, photo...
+  + Xem feed: nguoi dung co the xem feed tu ban be
+  + Binh luan feed: nguoi dung co the binh luan feed
+  + Gop y: nguoi dung co the gop y de nguoi khac cai thien kien thuc
+

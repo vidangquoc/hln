@@ -66,25 +66,6 @@ PHIEN BAN LOCAL DATA
 
 
 
-+ Tieu chi quyet dinh tu can phai hoc:
-- Dinh nghia
-.. so lan hoc hieu qua la so lan hoc duoc cho la hieu qua, mot lan hoc hieu qua la lan hoc cach it nhat
-1 ngay so voi thoi gian hoc cuoi cung.
-.. tu chua hoc: tu chua duoc hoc lan nao
-.. tu nen on: tu co ngay on tap nho hon ngay hien tai
-.. tu chua can on: tu co so lan hoc hieu qua lon hon 1 va co ngay on tap lon hon ngay hien tai
-- Tieu chi
-.. tu can phai on: tu chua hoc hoac tu can phai on co so lan hoc hieu qua 1-10
-
-
-+ Thu tu uu tien:
-
-.. uu tien 1: tu can phai on
-.. uu tien 2: tu chua hoc
-.. uu tien 3: tu chua can on
-.. uu tien 4: tu da hoc trong ngay
-
-
 
 
 
