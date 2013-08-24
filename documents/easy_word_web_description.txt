@@ -13,12 +13,13 @@
 
   A: Chuc nang chung
 
-  + Dang ki
-  + Dang nhap
-  + Moi ban
-  + Cap nhat thong tin ca nhan
+  + Dang ki ( ok ) 
+  + Dang nhap ( ok )
+  + Moi ban ( ok )
+  + Cap nhat thong tin ca nhan ( dang lam )
+  + View others' profile
   + Phuc hoi mat khau
-  + Xem, Nhap du lieu o cap hien tai vao co so du lieu rieng 
+  + Xem, Nhap du lieu o cap hien tai vao co so du lieu rieng
   + Xem xep hang
   + Xem danh sach nhung nguoi dung dau
   + Ket ban
@@ -178,4 +179,21 @@
   + Xem feed: nguoi dung co the xem feed tu ban be
   + Binh luan feed: nguoi dung co the binh luan feed
   + Gop y: nguoi dung co the gop y de nguoi khac cai thien kien thuc
+
+
+
+
+*** Mo ta hoat dong chinh ***
+
+   + Mot mot muc can nho goi la mot diem nho
+   + Diem nho co the la diem ngu phap, tu vung hoac thanh ngu
+   + Moi diem ngu phap se gan voi mot phan giang nghia, co the o dang video hoac dang text
+   + Moi mot phan giang nghia ngu phap co the co nhieu diem nho ngu phap
+
+   + Moi mot diem nho co the co mot hoac nhieu cau vi du, nhung chi co 1 cau vi du chinh
+   + Cac diem nho se duoc sap xep vao cac bai hoc va danh muc
+   + Moi bai hoc chi thuoc vao mot cap do
+   
+
+
 

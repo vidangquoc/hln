@@ -97,8 +97,7 @@ namespace HLN.Classes
                 else if (NotRecallTimes > 2)
                 {
                     this.EffectiveLearntTimes = 1; // if word is not recalled more than 2 times
-                }
-                //this.EffectiveLearntTimes += 1;                
+                }                
                 this.LastLearnt = System.DateTime.Now;
                 this.UpdateNextReviewDate();
             }

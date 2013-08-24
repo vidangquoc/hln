@@ -12,10 +12,13 @@
 
 CHUNG CHO 2 PHIEN BAN
 
++ Review, mac dinh: bo hieu ung nen, mau nen la mau den
++ Review, mac dinh: en -> vi, khi nguoi dung xac nhan da thuoc chuyen lai en -> vi
 + Review, xem nghia lan dau -> van tinh
 + Xem lai viec cho hoc lai tu phu thuoc vao so lan khong thuoc
 + Review, sumary sai
 + cau hinh wall -> luu o local
++ gioi han so tu theo loai tu ( can on, moi, chua can on, hoc trong ngay ), khong co tu loai nay moi load tu loai kia
 + hien thi cau chuc mung mot cach ngau nhien
 + o che do on tap, dang doc list tu dong -> doc 1 tu -> khong doc tu do ma doc tu ke tiep
 + Minor
