@@ -19,8 +19,10 @@ namespace HLN.Forms
     public partial class UCWordEdit : UserControl
     {
         private delegate void GetSoundCallBack(bool hasFile);
-        private IrrKlang.ISoundEngine SoundEngine;
-        private IrrKlang.ISound CurrentPlayingSound;
+        //private IrrKlang.ISoundEngine SoundEngine;
+        //private IrrKlang.ISound CurrentPlayingSound;
+        private int SoundEngine;
+        private int CurrentPlayingSound;
         private int CurrentWordId = 0;
         private Word CurrentWord = null;
         private Thread GetSoundThread = null;
@@ -43,7 +45,7 @@ namespace HLN.Forms
             {
                 this.CurrentWord = Word.Load(this.CurrentWordId);
             }
-            this.SoundEngine = new IrrKlang.ISoundEngine();
+            //this.SoundEngine = new IrrKlang.ISoundEngine();
             //
             List<Category> categories = Common.DataConnector.GetCategoryList("").OrderBy(c => c.Name, new AlphanumComparator()).ToList<Category>();
             comboBoxCategory.DataSource = categories;
@@ -213,10 +215,10 @@ namespace HLN.Forms
 
         private void buttonSound1_Click(object sender, EventArgs e)
         {            
-            string soundFilePath = Path.Combine(Common.LiveDataPath,this.CurrentWord.Sound1);
+            /*string soundFilePath = Path.Combine(Common.LiveDataPath,this.CurrentWord.Sound1);
             if (CurrentPlayingSound != null) CurrentPlayingSound.Stop();           
             SoundEngine.RemoveAllSoundSources();
-            CurrentPlayingSound = SoundEngine.Play2D(soundFilePath, false);
+            CurrentPlayingSound = SoundEngine.Play2D(soundFilePath, false);*/
         }
 
         private void buttonDeleteSound1_Click(object sender, EventArgs e)
@@ -257,9 +259,9 @@ namespace HLN.Forms
             if (this.CurrentWord.Sound2 != "")
             {
                 string soundFilePath = Path.Combine(Common.LiveDataPath, this.CurrentWord.Sound2);
-                if (CurrentPlayingSound != null) CurrentPlayingSound.Stop();
-                SoundEngine.RemoveAllSoundSources();
-                CurrentPlayingSound = SoundEngine.Play2D(soundFilePath, false);
+                //if (CurrentPlayingSound != null) CurrentPlayingSound.Stop();
+                //SoundEngine.RemoveAllSoundSources();
+                //CurrentPlayingSound = SoundEngine.Play2D(soundFilePath, false);
             }
         }
 

@@ -1,14 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <configuration>
-  <data_path>D:\Projects\HLN3.5\TestData</data_path>
+  <data_path>C:\Projects\HLN3.5\TestData</data_path>
   <server_domain>hoclanho.com</server_domain>
-  <word_sound_url>http://hoclanho.com/windowclient/getsound?word={{{word}}}&amp;act=GetWordSound</word_sound_url>
-  <word_sound_url1>http://hoclanho.com/windowclient/getsound?word={{{word}}}_1&amp;act=GetWordSound</word_sound_url1>
-  <word_sound_url2>http://hoclanho.com/windowclient/getsound?word={{{word}}}_2&amp;act=GetWordSound</word_sound_url2>
+  <word_sound_url>http://ssl.gstatic.com/dictionary/static/sounds/de/0/{{{word}}}.mp3</word_sound_url>
+  <word_sound_url1>http://ssl.gstatic.com/dictionary/static/sounds/de/0/{{{word}}}@1.mp3</word_sound_url1>
+  <word_sound_url2>http://ssl.gstatic.com/dictionary/static/sounds/de/0/{{{word}}}@2.mp3</word_sound_url2>
   <expression_sound_url>http://translate.google.com/translate_tts?ie=UTF-8&amp;q={{{word}}}&amp;tl=en&amp;prev=input</expression_sound_url>
-  <sound_source_change_number>2</sound_source_change_number>
-  <ad_shown>true</ad_shown>
-  <ad_image_src>Images\bar.png</ad_image_src>
-  <ad_link>http://google.com</ad_link>
-  <ad_change_number>1</ad_change_number>
+  <sound_source_change_number>0</sound_source_change_number>
+  <ad_shown>false</ad_shown>
+  <ad_image_src></ad_image_src>
+  <ad_link></ad_link>
+  <ad_change_number>0</ad_change_number>
 </configuration>
